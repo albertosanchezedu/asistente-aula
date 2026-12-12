@@ -104,7 +104,7 @@
 
   /* ---------- conversación ---------- */
   var vp = document.getElementById("vp"), lista = document.getElementById("msgs"), zona = document.getElementById("resps");
-  var cola = Promise.resolve();
+  var cola = Promise.resolve(), anillo = document.getElementById("anillo");
   function abajo() { vp.scrollTo({ top: vp.scrollHeight, behavior: reduce ? "auto" : "smooth" }); }
   function burbuja(de, texto) {
     var li = document.createElement("li"); li.className = "msg msg--" + (de === "yo" ? "out" : "in");
@@ -125,9 +125,10 @@
   function alberto(texto) {
     trozos(texto).forEach(function (tr) {
       cola = cola.then(function () {
-        var li = document.createElement("li"); li.className = "msg msg--in";
+        var li = document.createElement("li"); li.className = "msg msg--in"; anillo.classList.add("habla");
         li.innerHTML = '<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>'; lista.appendChild(li); abajo();
-        return espera(Math.min(1400, 450 + tr.length * 12)).then(function () { lista.removeChild(li); burbuja("al", tr); return espera(220); });
+        return espera(Math.min(1400, 450 + tr.length * 12)).then(function () { lista.removeChild(li); burbuja("al", tr); return espera(220); })
+          .then(function () { anillo.classList.remove("habla"); });
       });
     });
     return cola;
@@ -136,19 +137,20 @@
   function respuestas(rs) {
     zona.innerHTML = "";
     cola.then(function () {
-      zona.innerHTML = "";
+      zona.innerHTML = '<span class="eti">Tu respuesta</span>';
       rs.forEach(function (r, i) {
         var el = document.createElement(r.link ? "a" : "button");
         el.className = "r" + (r.cls ? " " + r.cls : ""); el.style.animationDelay = (i * 0.07) + "s";
         el.textContent = r.txt;
-        if (r.link) { el.href = r.link; el.target = r.top ? "_top" : "_blank"; if (!r.top) el.rel = "noopener"; var f = document.createElement("span"); f.className = "fl"; f.textContent = "↗"; el.appendChild(f); }
-        else { el.type = "button"; el.onclick = function () { r.fn(); }; }
+        if (r.link) { el.href = r.link; el.target = r.top ? "_top" : "_blank"; if (!r.top) el.rel = "noopener"; var f = document.createElement("span"); f.className = "fl"; f.textContent = r.top ? "→" : "↗"; el.appendChild(f); }
+        else { el.type = "button"; el.onclick = function () { r.fn(); }; if (r.flecha) { var a = document.createElement("span"); a.className = "fl"; a.textContent = "→"; el.appendChild(a); } }
         zona.appendChild(el);
       });
     });
   }
-  function gracias() { yo("¡Gracias! 🙌"); alberto("¡A ti! Aquí me tienes para lo que necesites 😊"); respuestas([{ txt: M.respuestasBase.otra, fn: otra }]); }
-  function base() { return [{ txt: "¡Gracias! 🙌", fn: gracias }, { txt: M.respuestasBase.otra, fn: otra }]; }
+  function reaccion(txt) { yo(txt); alberto(azar(M.contestaReaccion)); respuestas([masR()]); }
+  function masR() { var t = azar(M.pideMas); return { txt: t, cls: "prim", flecha: true, fn: function () { otra(t); } }; }
+  function base() { var t = azar(M.reacciones); return [{ txt: t, fn: function () { reaccion(t); } }, masR()]; }
 
   /* qué se puede contestar a cada tipo de mensaje */
   function cuenta(m) {
@@ -164,9 +166,9 @@
       if (a.link) rs.push({ txt: a.txt, link: a.link });
       else if (a.accion === "respira") rs.push({ txt: "Vale, respiramos", fn: function () { yo("Vale, respiramos"); respira(); } });
     });
-    respuestas(rs.length ? rs.concat([{ txt: M.respuestasBase.otra, fn: otra }]) : base());
+    respuestas(rs.length ? rs.concat([masR()]) : base());
   }
-  function otra() { yo(M.respuestasBase.otra); if (Math.random() < .35) alberto(azar(M.otraIntro)); cuenta(elige()); }
+  function otra(t) { yo(typeof t === "string" ? t : azar(M.pideMas)); if (Math.random() < .35) alberto(azar(M.otraIntro)); cuenta(elige()); }
   function comoVas(emo, v) {
     yo(emo); alberto(M.respuestasComo[v]);
     respuestas(v === "mal"
@@ -208,7 +210,6 @@
 
   /* ---------- avatar: tocar para otra cosa; quieto si se pide menos movimiento ---------- */
   var av = document.getElementById("av");
-  av.addEventListener("click", otra);
   if (reduce) { av.removeAttribute("autoplay"); av.pause(); }
 
   /* ---------- arranque ---------- */

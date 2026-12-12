@@ -130,7 +130,11 @@ window.MENSAJES = {
   racha: "Llevas {n} días seguidos entrando. Eso es constancia de la buena 🔥",
 
   /* ---------- Respuestas por defecto (debajo de cualquier mensaje) ---------- */
-  respuestasBase: { otra: "Cuéntame otra 😄", duda: "Tengo una duda" },
+  respuestasBase: { otra: "¿Qué más? 👀", duda: "Tengo una duda" },
+  // lo que puede contestar el alumno (se elige al azar para que no sea siempre igual)
+  reacciones: ["Jajaja, ¡vale! 😂", "¡Me apunto! 💪", "Tomo nota 📝", "¡Gracias! 🙌", "Qué fuerte 😮"],
+  pideMas: ["¿Qué más? 👀", "Cuéntame algo curioso", "Sorpréndeme 😄", "¿Algo más?"],
+  contestaReaccion: ["😊", "¡Así me gusta!", "Jajaja 😄", "¡Eso es! 🙌", "Me alegra leerte 🙂"],
   otraIntro: ["¡Vale! A ver…", "Ahí va otra 👇", "Mmm, déjame pensar…"],
 
   /* ---------- Antes de escribir (se elige uno al azar) ---------- */

@@ -1,89 +1,110 @@
-/* Asistente del aula · sobrio, como un chat de mensajería con la marca de Alberto.
-   Pocos colores: crema de fondo, burbujas blancas (Alberto) y azul marino (alumno). */
+/* Asistente del aula · Alberto como agente que te habla.
+   Línea de la web: crema con halos suaves, Bricolage para el nombre, Inter para el texto, punto naranja. */
 @font-face{font-family:I;font-weight:400;src:url(img/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:I;font-weight:600;src:url(img/inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:B;font-weight:800;src:url(img/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
-:root{--text:#1c1c1f;--muted:#6b6b73;--line:#1c1c1f14;--navy:#2F4FA3;--crema:#f6f5f1}
+:root{--text:#1c1c1f;--muted:#5d5d66;--line:#1c1c1f14;--navy:#2F4FA3;--orange:#E8762B}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:transparent;overflow:hidden}
-body{font-family:I,Inter,system-ui,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;padding:6px 8px 18px}
+body{font-family:I,Inter,system-ui,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;padding:6px 8px 20px}
 
-/* ---------- tarjeta ---------- */
-.chat{position:relative;height:100%;border-radius:24px;background:var(--crema);border:1px solid var(--line);
-  box-shadow:0 1px 2px #1c1c1f0a,0 10px 24px -16px #1c1c1f40;overflow:hidden;
-  display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+/* ---------- tarjeta con los halos de la web ---------- */
+.chat{position:relative;height:100%;border-radius:28px;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(38% 90% at 8% 10%,rgba(207,224,203,.85),transparent 70%),
+    radial-gradient(34% 100% at 96% 20%,rgba(227,216,250,.9),transparent 70%),
+    radial-gradient(40% 80% at 55% 115%,rgba(251,220,194,.8),transparent 70%),
+    #f6f5f1;
+  border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 0 0 1px #1c1c1f12,0 14px 30px -18px #1c1c1f59;
+  display:flex;justify-content:center;gap:34px;padding:16px 28px}
 
-/* ---------- Alberto, a la izquierda ---------- */
-.yo-alb{grid-row:1/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-right:1px solid var(--line)}
-.av{width:72px;height:72px;border-radius:50%;object-fit:cover;display:block;background:#fff;cursor:pointer;
-  border:3px solid #fff;box-shadow:0 6px 16px -8px #1c1c1f59}
-.nom{margin-top:-10px;position:relative;padding:5px 14px;border-radius:999px;background:#fff;font:600 14px/1 I,sans-serif;
-  box-shadow:0 0 0 1px var(--line),0 4px 10px -6px #1c1c1f40}
-
-/* ---------- botón real para escribir (arriba a la derecha) ---------- */
-.esc{grid-column:2;grid-row:1;justify-self:end;margin:12px 14px 0;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
-  background:#fff;color:var(--text);text-decoration:none;font:600 13.5px/1 I,sans-serif;cursor:pointer;border:0;
-  box-shadow:0 0 0 1px var(--line),0 6px 14px -8px #1c1c1f4d;transition:box-shadow .2s,transform .2s}
-.esc:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #1c1c1f26,0 10px 18px -10px #1c1c1f66}
+/* ---------- Alberto, protagonista ---------- */
+.alb{flex:none;width:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.anillo{position:relative;width:150px;height:150px;border-radius:50%;padding:6px;margin-bottom:6px;background:#fff;
+  box-shadow:0 0 0 2px var(--navy),0 14px 30px -14px #1c1c1f73}
+/* cuando habla, el aro azul late suavemente */
+.anillo.habla{animation:late-azul 1.4s ease-in-out infinite}
+@keyframes late-azul{50%{box-shadow:0 0 0 2px var(--navy),0 0 0 8px #2f4fa31f,0 14px 30px -14px #1c1c1f73}}
+.av{position:relative;width:138px;height:138px;border-radius:50%;object-fit:cover;display:block;background:#fff}
+.nom{font:800 24px/1 B,sans-serif;letter-spacing:-.03em}
+.esc{margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 18px;border-radius:999px;
+  background:#1c1c1f;color:#fff;text-decoration:none;font:600 14px/1 I,sans-serif;cursor:pointer;border:1px solid #1c1c1f;
+  box-shadow:inset 0 1px 0 #ffffff26,0 10px 20px -12px #1c1c1fb3;transition:transform .2s,background .2s}
+.esc:hover{transform:translateY(-1px);background:#000}
 .esc svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .esc:focus-visible,.r:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 
-/* ---------- conversación ---------- */
-.vp{position:relative;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%)}
+/* ---------- conversación (columna acotada, para que se vea quién dice qué) ---------- */
+.conv{flex:1 1 auto;max-width:640px;min-width:0;display:flex;flex-direction:column}
+.vp{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
 .vp::-webkit-scrollbar{display:none}
-.msgs{list-style:none;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-height:100%;padding:10px 18px 6px}
-.msg{max-width:78%;display:flex}
+.msgs{list-style:none;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-height:100%;padding:6px 2px}
+.msg{max-width:84%;display:flex}
 .msg--in{align-self:flex-start}
 .msg--out{align-self:flex-end}
-.msg--in+.msg--out,.msg--out+.msg--in{margin-top:7px}
-.bubble{padding:8px 13px;border-radius:18px;font:400 14.5px/1.4 I,sans-serif}
-.msg--in .bubble{background:#fff;box-shadow:0 0 0 1px var(--line)}
-.msg--out .bubble{background:var(--navy);color:#fff}
+.msg--in+.msg--out,.msg--out+.msg--in{margin-top:8px}
+.bubble{padding:9px 14px;border-radius:20px;font:400 15px/1.4 I,sans-serif}
+.msg--in .bubble{background:linear-gradient(150deg,#ffffffeb,#ffffffb8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #fffffff2;box-shadow:inset 0 1px 0 #fff,0 1px 2px #1c1c1f0a,0 8px 20px -12px #1c1c1f47}
+.msg--out .bubble{background:var(--navy);color:#fff;box-shadow:0 6px 14px -10px #2f4fa3}
 .msg--in:last-child .bubble,.msg--in:has(+.msg--out) .bubble{border-bottom-left-radius:6px}
 .msg--out:last-child .bubble,.msg--out:has(+.msg--in) .bubble{border-bottom-right-radius:6px}
-.msg .bubble{animation:pop .4s cubic-bezier(.22,.61,.36,1) both}
+.msg .bubble{animation:pop .42s cubic-bezier(.22,.61,.36,1) both}
 .msg--in .bubble{transform-origin:bottom left}.msg--out .bubble{transform-origin:bottom right}
-@keyframes pop{from{opacity:0;transform:scale(.94) translateY(6px)}}
-.typing{display:inline-flex;gap:4px;padding:11px 13px;background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:18px 18px 18px 6px}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(8px)}}
+.typing{display:inline-flex;gap:4px;padding:12px 14px;background:#fff;border-radius:20px 20px 20px 6px;box-shadow:0 6px 16px -10px #1c1c1f40}
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.45;animation:dot 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{opacity:1}}
 
-/* ---------- respuestas: lo que puedes contestarle (fuera de los mensajes) ---------- */
-.resps{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;padding:4px 18px 14px;min-height:50px;align-items:center}
-.r{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff;color:var(--text);
-  font:600 13.5px/1.1 I,sans-serif;box-shadow:0 0 0 1px var(--line),0 4px 10px -8px #1c1c1f59;transition:box-shadow .2s,transform .15s;
-  animation:pop .35s cubic-bezier(.22,.61,.36,1) both}
-.r:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #1c1c1f2e,0 8px 14px -10px #1c1c1f73}
-.r.emo{font-size:18px;padding:6px 12px}
-.r.prim{background:var(--navy);color:#fff;box-shadow:0 6px 14px -8px #2f4fa3b3}
-.r .fl{opacity:.7}
+/* ---------- tus respuestas: botones de la web (cristal y oscuro), siempre fuera de los mensajes ---------- */
+.resps{flex:none;display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:8px;padding-top:10px;min-height:54px}
+.resps .eti{margin-right:auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.resps .eti::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px #e8762b29;animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{box-shadow:0 0 0 7px #e8762b00}}
+.r{all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;
+  font:600 14.5px/1 I,sans-serif;color:var(--text);
+  background:linear-gradient(150deg,#ffffffd9,#ffffff8c);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+  border:1px solid #1c1c1f1a;box-shadow:inset 0 1px 0 #fff,0 8px 18px -12px #1c1c1f59;
+  transition:transform .2s,background .2s,border-color .2s;animation:sube .4s cubic-bezier(.22,.61,.36,1) both}
+@keyframes sube{from{opacity:0;transform:translateY(8px)}}
+.r:hover{transform:translateY(-1px);background:#fff;border-color:#1c1c1f2e}
+.r.emo{font-size:20px;padding:0 14px}
+.r.prim{background:#1c1c1f;color:#fff;border-color:#1c1c1f;box-shadow:inset 0 1px 0 #ffffff26,0 10px 20px -12px #1c1c1fb3}
+.r.prim:hover{background:#000}
+.r .fl{display:inline-block;transition:transform .2s}
+.r:hover .fl{transform:translateX(3px)}
 
-/* ---------- modo respiración: ocupa toda la tarjeta ---------- */
-.resp{position:absolute;inset:0;z-index:5;display:none;flex-direction:row;align-items:center;justify-content:center;gap:40px;background:var(--crema);padding:16px 80px}
-.resp .txt{display:grid;gap:8px;max-width:46ch}
-.resp.on{display:flex;animation:fade .4s ease both}
+/* ---------- respiración: ocupa toda la tarjeta ---------- */
+.resp{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;gap:40px;padding:16px 80px;
+  background:radial-gradient(45% 90% at 30% 50%,rgba(207,224,203,.9),transparent 70%),radial-gradient(40% 90% at 80% 50%,rgba(227,216,250,.8),transparent 70%),#f6f5f1}
+.resp.on{display:flex;animation:fade .45s ease both}
 @keyframes fade{from{opacity:0}}
-.resp .circ{flex:none;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffffff,#dfe8f6 55%,#b9c8e6);
-  box-shadow:0 0 0 10px #2f4fa310,0 0 0 22px #2f4fa308;transform:scale(.5);transition:transform 4s ease-in-out}
+.resp .circ{flex:none;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#e4ecf8 55%,#bccbe8);
+  box-shadow:0 0 0 12px #ffffff80,0 0 0 26px #ffffff40,0 20px 40px -20px #2f4fa366;transform:scale(.5);transition:transform 4s ease-in-out}
 .resp .circ.in{transform:scale(.88)}.resp .circ.in2{transform:scale(1);transition-duration:2s}.resp .circ.hold{transform:scale(1);transition-duration:.3s}.resp .circ.out{transform:scale(.5);transition-duration:6s}
-.resp .rt{font:600 19px/1.35 I,sans-serif;min-height:2.7em}
-.resp .vu{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-.resp .salir{position:absolute;top:12px;right:14px}
+.resp .txt{display:grid;gap:8px;max-width:44ch}
+.resp .vu{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
+.resp .rt{font:800 22px/1.2 B,sans-serif;letter-spacing:-.02em;min-height:2.4em}
+.resp .salir{position:absolute;top:14px;right:16px}
 
-@media (prefers-reduced-motion:reduce){.msg .bubble,.r,.typing i,.resp.on{animation:none}.resp .circ{transition:none}}
+@media (prefers-reduced-motion:reduce){.msg .bubble,.r,.typing i,.resp.on,.anillo.habla{animation:none}.resp .circ{transition:none}}
 
-/* ---------- móvil ---------- */
-@media (max-width:560px){
+/* ---------- móvil: Alberto arriba en horizontal ---------- */
+@media (max-width:620px){
   body{padding:4px 4px 16px}
-  .chat{grid-template-columns:76px minmax(0,1fr)}
-  .av{width:50px;height:50px;border-width:2px}
-  .nom{font-size:12px;padding:4px 9px;margin-top:-8px}
-  .esc{margin:10px 10px 0;padding:7px 11px;font-size:12.5px}
-  .msgs{padding:8px 12px 4px}
-  .msg{max-width:90%}
-  .bubble{font-size:14px;padding:7px 11px}
-  .resps{padding:4px 12px 12px}
-  .resp{padding:16px 20px;gap:18px}.resp .circ{width:96px;height:96px}.resp .rt{font-size:15px}
+  .chat{flex-direction:column;gap:6px;padding:12px 14px 12px}
+  .alb{width:auto;flex-direction:row;justify-content:flex-start;text-align:left;gap:10px}
+  .anillo{width:66px;height:66px;padding:3px;margin:0;box-shadow:0 0 0 1.5px var(--navy),0 8px 18px -10px #1c1c1f73}
+  .av{width:60px;height:60px}
+  .alb .tx{display:grid;gap:3px}
+  .nom{font-size:19px}
+  .esc{margin:0 0 0 auto;min-height:36px;padding:0 13px;font-size:13px}
+  .conv{max-width:none}
+  .bubble{font-size:14px;padding:8px 12px}
+  .resps .eti{display:none}
+  .r{font-size:13.5px;min-height:38px;padding:0 14px}
+  .resp{flex-direction:column;gap:14px;padding:16px 20px;text-align:center}
+  .resp .circ{width:84px;height:84px;box-shadow:0 0 0 8px #ffffff80,0 0 0 16px #ffffff40}
+  .resp .rt{font-size:15px;min-height:2.6em}
 }
