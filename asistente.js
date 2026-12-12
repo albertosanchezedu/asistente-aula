@@ -197,7 +197,7 @@
 
   /* ---------- registro del día (reto: 2 intentos o 1 ganado) ---------- */
   // Para reiniciar a todos la charla y el reto del día: sube este número (no toca la racha).
-  var REINICIO = 4;
+  var REINICIO = 5;
   var clave = "asistenteReto-v" + REINICIO + "-" + NIVEL, hk = hoy.getFullYear() + "-" + (hoy.getMonth() + 1) + "-" + hoy.getDate(), reg = { d: hk, intentos: 0, ganado: false, vistas: [] };
   try { var g = JSON.parse(localStorage.getItem(clave) || "null"); if (g && g.d === hk && !q.get("reset")) reg = g; } catch (e) {}
   function guarda() { try { localStorage.setItem(clave, JSON.stringify(reg)); } catch (e) {} }
