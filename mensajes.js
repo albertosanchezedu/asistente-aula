@@ -1,0 +1,153 @@
+/* =====================================================================
+   MENSAJES DEL ASISTENTE
+   ---------------------------------------------------------------------
+   n:  a qué nivel va → "todos" (por defecto), "basica", "medio", "superior"
+       (se puede poner una lista: ["medio","superior"])
+   Cada grupo se elige según la fecha y la hora (ver asistente.js).
+   Acciones posibles en un mensaje:
+     { txt: "texto del botón", link: "https://..." }      → abre el enlace
+     { txt: "texto", accion: "respira" | "respuesta" | "escribir" | "como" }
+   ===================================================================== */
+window.MENSAJES = {
+
+  /* ---------- Días de la semana ---------- */
+  lunes: [
+    { t: "Primer día de la semana. Lo más difícil era salir de la cama… así que ya hemos triunfado 🏆" },
+    { t: "Mi única vitamina de los lunes: el Cola Cao de por la mañana. ¿Cuál es la tuya? ☕" },
+    { t: "Lunes. Empezamos de a poquitos y ya está 🙂" }
+  ],
+  miercoles: [
+    { t: "Miércoles. Mitad de semana y yo ya estoy pensando en el viernes… Así que a currar ahora, que el finde es para lo que nos apetezca 😎" }
+  ],
+  viernes: [
+    { t: "Viernes. Hoy toca currar para que mañana estemos libres. Y si ya lo tienes todo… relax, que te lo has ganado 🙌" }
+  ],
+  sabado: [
+    { t: "¿Qué haces conectado en sábado? Eso es constancia… pero descansa también, ¿eh? Por favor 🙏" }
+  ],
+  domingo: [
+    { t: "¿Domingo y por aquí? Ve preparándome un Cola Cao, que yo sigo casi dormido ☕😴" }
+  ],
+
+  /* ---------- Según la hora ---------- */
+  madrugada: [   // de 0:00 a 5:59
+    { t: "¿O sea que eres de estudiar por la noche? 🦉 Espero que no tengas examen mañana… ¡A dormir!" }
+  ],
+  temprano: [    // de 6:00 a 7:59
+    { t: "¿A estas horas? Madrugador nivel experto 🌅" }
+  ],
+  comida: [      // de 13:30 a 14:59
+    { t: "Ya huele a comida… Último esfuerzo, que merece la pena 🍽️" }
+  ],
+  tarde: [       // de 16:00 a 20:59
+    { t: "¿Por aquí por la tarde? Yo creía que por la tarde solo veíais TikTok 😅" }
+  ],
+  noche: [       // de 22:30 a 23:59
+    { t: "Yo ya desconecto, mañana me cuentas si necesitas algo. ¡Chao! 🌙" }
+  ],
+
+  /* ---------- Momentos del curso ---------- */
+  primerDia: [
+    { t: "Soy Alberto, tu profe de Comercio y Marketing. Ojalá este año te vaya genial. Aquí me tienes para lo que necesites ❤️" }
+  ],
+  vuelta: [      // primeros días tras unas vacaciones
+    { t: "¡Bienvenido de vuelta! El primer día cuesta a todos. Empezamos de a poquitos 🙂" }
+  ],
+  antesEvaluacion: [   // la semana antes de los exámenes
+    { t: "Se acerca la evaluación. Revisa que tienes todas las actividades subidas y vamos a por el examen 💪" }
+  ],
+  examenes: [          // durante la semana de exámenes
+    { t: "Semana de exámenes. Si un día los nervios aprietan, respira conmigo un momento 🍃", acciones: [{ txt: "Respirar", accion: "respira" }] },
+    { t: "Vamos a por el examen 💪 Lo que has trabajado está ahí, aunque los nervios digan lo contrario." }
+  ],
+  informes: [          // los días siguientes a la junta de evaluación
+    { t: "Revisa tu informe aquí debajo para ver cómo vamos. Si aún no está, estará al caer. Si quieres que te aclare algo, pregúntamelo en clase y lo vemos juntos." },
+    { t: "Recuerda que las notas dicen dónde estás hoy, no dónde puedes llegar." }
+  ],
+  finTrimestre: {      // los últimos 2-3 días antes de unas vacaciones
+    navidad:   [{ t: "Últimos días antes de Navidad. Gracias por el esfuerzo de este trimestre, de verdad. Disfruta, que te lo has ganado 🎄❤️" }],
+    primavera: [{ t: "Últimos días antes de las vacaciones de primavera. Gracias por el esfuerzo, de verdad. A recargar pilas 🌸" }],
+    verano:    [{ t: "Últimos días de curso. Gracias por todo el esfuerzo de este año, de verdad. ¡Feliz verano! ☀️❤️" }]
+  },
+  vacaciones: {
+    navidad:   [{ t: "Estamos de vacaciones. Desconecta, disfruta y come turrón por los dos 🎄" }],
+    primavera: [{ t: "Estamos de vacaciones de primavera. Desconecta, que te lo has ganado 🌸" }],
+    verano:    [{ t: "¡Vacaciones de verano! Desconecta, disfruta y nos vemos en septiembre ☀️" }],
+    otras:     [{ t: "Hoy no hay clase. Desconecta, que también es parte del trabajo 😉" }]
+  },
+  practicas: [         // las semanas antes de las prácticas (medio y superior)
+    { n: ["medio", "superior"], t: "¡Madre mía, ya no queda nada para las prácticas! Mantra para siempre: todos fuimos nuevos. Nadie espera que lo sepas todo, solo que tengas ganas." },
+    { n: ["medio", "superior"], t: "Se acercan las prácticas. Truquillo: solo hay una oportunidad de causar una primera impresión. Llega un poquito antes, sonríe y pregunta sin miedo." },
+    { n: ["medio", "superior"], t: "Vienen las prácticas. Apunta lo que te explican: además de ayudarte, da muy buena imagen 📝" }
+  ],
+
+  /* ---------- Navidad (magia + logística, apto para todas las edades) ---------- */
+  navidad: [
+    { t: "Esta mañana me han adelantado 85 furgonetas de reparto… Yo creo que no eran todas de paquetería. Los renos están haciendo horas extra 🦌✨" },
+    { t: "Anoche los elfos me reorganizaron el almacén de casa por colores. Precioso… pero no encuentro las llaves 🧝" },
+    { t: "Los Reyes Magos llevan siglos haciendo la logística más difícil del mundo: todas las casas en una noche y sin GPS 👑🐪" },
+    { t: "Papá Noel tiene el mejor control de stock del planeta: sabe exactamente qué regalo va a cada casa 🎅📦" }
+  ],
+
+  /* ---------- Fechas comerciales (curiosidad de temporada) ---------- */
+  comerciales: {
+    rebajasInvierno: [{ t: "Empiezan las rebajas. ¿Sabías que muchas tiendas cambian el escaparate de noche, para que por la mañana parezca otra? 🛍️" }],
+    sanValentin:     [{ t: "Se acerca San Valentín: fíjate en cuántos escaparates se vuelven rojos de golpe. Eso también es planificación ❤️" }],
+    diaLibro:        [{ t: "Día del Libro: las librerías sacan las mesas a la calle porque lo que se ve, se vende 📚" }],
+    rebajasVerano:   [{ t: "Rebajas de verano. Truco de profesional: los carteles de descuento se colocan para que los veas antes que la prenda 😉" }],
+    vueltaCole:      [{ t: "Vuelta al cole: las tiendas preparan esta campaña desde primavera. La logística siempre va meses por delante 🎒" }],
+    halloween:       [{ t: "Halloween: en pocas semanas, los lineales pasan de la vuelta al cole a las calabazas. Y luego… turrones 🎃" }],
+    blackFriday:     [{ t: "Black Friday: algunos almacenes multiplican sus pedidos varias veces en un solo día. Imagínate el picking 📦⚡" }]
+  },
+
+  /* ---------- Ánimo (cualquier día) ---------- */
+  animo: [
+    { t: "Si algo no te sale, no significa que no puedas. Significa que aún no ha salido 😉" },
+    { t: "¿Hay algo que te está costando un poquito más? Acércate y me lo comentas. Siempre voy a intentar ayudarte en lo que pueda." },
+    { t: "Si algo de clase te genera nervios o inseguridad, como exponer, hablar en público o lo que sea, puedes contármelo cuando quieras. Lo trabajamos juntos, a tu ritmo." },
+    { t: "Nadie nace sabiendo hacer un pedido o montar un escaparate. Se aprende haciéndolo, como tú ahora." },
+    { n: "basica", t: "¡Hoy lo vas a hacer genial! Y si no sale a la primera, lo intentamos otra vez 💪😊" }
+  ],
+
+  /* ---------- Interactivos ---------- */
+  como: [
+    { t: "¿Cómo vas hoy?", acciones: [{ txt: "😊", accion: "como", valor: "bien" }, { txt: "😐", accion: "como", valor: "regular" }, { txt: "😓", accion: "como", valor: "mal" }] }
+  ],
+  respuestasComo: {
+    bien:    "¡Así me gusta! Aprovecha la buena racha 🚀",
+    regular: "Hay días así. Empezamos de a poquitos y seguro que mejora 🙂",
+    mal:     "Vaya… Normal, a veces cuesta. ¿Respiramos un momento juntos?"
+  },
+  retos: [
+    { t: "Mini-reto: ¿qué significa FIFO?", r: "First In, First Out: lo primero que entra es lo primero que sale. Así no se queda nada caducado en el almacén 📦" },
+    { t: "Mini-reto: ¿por qué lo más caro suele estar a la altura de tus ojos en el súper?", r: "Porque es donde más se mira. Esa zona del lineal es la que más vende 👀" },
+    { t: "Mini-reto: ¿qué es el picking?", r: "Preparar los pedidos cogiendo cada producto de su ubicación en el almacén 🛒" },
+    { t: "Mini-reto: ¿qué es el PVP?", r: "El Precio de Venta al Público: lo que pagas tú en caja 🏷️" }
+  ],
+  aitana: [
+    { t: "¿Conoces a Aitana? Está montando su tienda y cuenta en sus reels cosas de comercio que verás en clase ✨", acciones: [{ txt: "Ver a @aitanadesdecero", link: "https://www.instagram.com/aitanadesdecero/" }] }
+  ],
+  racha: "Llevas {n} días seguidos entrando. Eso es constancia de la buena 🔥",
+
+  /* ---------- Antes de escribir (se elige uno al azar) ---------- */
+  antesDeEscribir: [
+    "¿Es algo que me puedes preguntar mañana en clase? Seguro que en persona es más fácil y rápido 😊",
+    "Antes de escribirme: si es una duda de clase, mañana la vemos juntos en un minuto. Si no puede esperar, adelante 🙂",
+    "¡Claro que sí! Solo una cosa: si es algo cortito, en clase lo resolvemos al momento. Si es importante, escríbeme sin problema 💬",
+    "Te leo encantado. Y si puede esperar a mañana, en clase te lo explico mejor y con ejemplos 😉"
+  ],
+  antesDeEscribirNoche: "Te contestaré mañana en horario de clase 🌙",
+  mejorEnClase: "¡Genial! Te espero en clase y lo vemos juntos 😊",
+
+  /* ---------- Respiración ---------- */
+  respira: {
+    pasos: [
+      { txt: "Coge aire por la nariz despacio… 1, 2, 3, 4", s: 4, fase: "in" },
+      { txt: "Un poquito más, hasta llenarte del todo", s: 2, fase: "in2" },
+      { txt: "Aguanta… 1, 2, 3, 4", s: 4, fase: "hold" },
+      { txt: "Suelta el aire por la boca, con los labios casi cerrados, como si soplaras por una pajita", s: 6, fase: "out" }
+    ],
+    vueltas: 3,
+    final: "Mejor, ¿verdad? Paso a paso. Y si quieres, lo hablamos en clase 🍃"
+  }
+};
