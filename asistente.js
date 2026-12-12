@@ -195,8 +195,10 @@
   function termina(txt) { fin = true; pend = null; ultimo = null; if (txt) alberto(txt); cola.then(function () { estado("Hasta aquí la charla de hoy 👋"); }); }
 
   /* ---------- registro del día (reto: 2 intentos o 1 ganado) ---------- */
+  // ⚠️ MODO PRUEBAS (solo el 12-12-2026, día real): cada recarga empieza de cero. Quitar después.
+  var _r = new Date(), PRUEBAS = _r.getFullYear() === 2026 && _r.getMonth() === 11 && _r.getDate() === 12;
   var clave = "asistenteReto3-" + NIVEL, hk = hoy.getFullYear() + "-" + (hoy.getMonth() + 1) + "-" + hoy.getDate(), reg = { d: hk, intentos: 0, ganado: false, vistas: [] };
-  try { var g = JSON.parse(localStorage.getItem(clave) || "null"); if (g && g.d === hk && !q.get("reset")) reg = g; } catch (e) {}
+  try { var g = JSON.parse(localStorage.getItem(clave) || "null"); if (g && g.d === hk && !q.get("reset") && !PRUEBAS) reg = g; } catch (e) {}
   function guarda() { try { localStorage.setItem(clave, JSON.stringify(reg)); } catch (e) {} }
   /* racha de retos superados (días de clase seguidos; el fin de semana no la rompe) */
   var sub = document.getElementById("sub"), DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"], MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
