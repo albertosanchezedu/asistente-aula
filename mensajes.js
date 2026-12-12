@@ -156,8 +156,33 @@ window.MENSAJES = {
   trasRespirar: {
     pregunta: "¿Te ha venido bien?",
     si: "Sí, mucho mejor 😌", poco: "Un poquito 🙂",
-    dice: "Me alegro mucho 💙 Si mañana necesitas hablar, búscame en clase. Y si te da cosa decírmelo, mándame un mensaje por el aula virtual y yo te busco 😊"
+    dice: "Me alegro mucho 🫂 Si necesitas hablar, búscame en clase. Y si te da cosa decirlo, mándame un mensaje y te busco al final de la siguiente clase que tengamos 😊",
+    teBusco: "Vale, te busco yo 👍", teEscribo: "Mejor te escribo ✉️",
+    vale: "¡Perfecto! Aquí estoy 😊"
   },
+  // al recargar la página el mismo día (la conversación se mantiene)
+  recarga: [
+    "¿Sigues por aquí? Yo pensaba que por la tarde solo veíais TikTok 😅",
+    "¿Otra vez tú? Me alegra verte 😄",
+    "¿Has vuelto? ¿No estabas viendo una serie? 📺",
+    "¿Tú no estabas pegado a Spotify? 🎧",
+    "¿Otra vez por aquí? Eso es que el aula virtual engancha más que Instagram 😏",
+    "Has recargado la página, ¿eh? Te he pillado 👀",
+    "¿Ya has terminado de jugar a la consola? 🎮",
+    "Pensaba que estabas en el gimnasio 💪",
+    "¿No ibas a merendar? 🥪",
+    "Mira quién ha vuelto 😎",
+    "¿Has dejado WhatsApp a medias para venir aquí? Me siento importante 😌",
+    "¿Otra vez? Me vas a hacer creer que te caigo bien 😄",
+    "¿Ya has visto todos los vídeos de YouTube de hoy? 📱",
+    "¿Te has perdido por el aula virtual? Tranquilo, pasa mucho 😅",
+    "Vuelves justo cuando me iba a por un Cola Cao ☕",
+    "¿No estabas con los amigos? 🛹",
+    "Recargar no hace que el temario se estudie solo, ¿eh? 😏",
+    "¿Otra vez aquí? Esto ya es amistad 🤝",
+    "¿Has vuelto por los retos o por mí? 😎",
+    "¿No estabas durmiendo la siesta? 😴"
+  ],
   dichoEsto: "Dicho esto… ¿seguimos? 😉",
   listoAccion: "Listo. ¡A seguir con lo tuyo! 💪",
   aitana: [
@@ -186,19 +211,17 @@ window.MENSAJES = {
 
   /* ---------- Antes de escribir (se elige uno al azar) ---------- */
   antesDeEscribir: [
-    "¿Es algo que me puedes preguntar mañana en clase? Seguro que en persona es más fácil y rápido 😊",
-    "Antes de escribirme: si es una duda de clase, mañana la vemos juntos en un minuto. Si no puede esperar, adelante 🙂",
-    "¡Claro que sí! Solo una cosa: si es algo cortito, en clase lo resolvemos al momento. Si es importante, escríbeme sin problema 💬",
-    "Te leo encantado. Y si puede esperar a mañana, en clase te lo explico mejor y con ejemplos 😉"
+    "Si es súper urgente, escríbeme por aquí. Si es importante, prefiero que lo hablemos en clase, que es mucho más rápido 😊 O búscame en el departamento.",
+    "Antes de escribirme: si es una duda de clase, la vemos juntos en un minuto. Si es súper urgente, adelante 🙂 También puedes buscarme en el departamento.",
+    "¡Claro! Solo una cosa: si es importante, en clase lo resolvemos mucho más rápido. Si es súper urgente, escríbeme sin problema 💬"
   ],
-  antesDeEscribirNoche: "Te contestaré mañana en horario de clase 🌙",
+  antesDeEscribirNoche: "Te contestaré en horario de clase 🌙",
   mejorEnClase: "¡Genial! Te espero en clase y lo vemos juntos 😊",
-  mejorEnClaseVarias: ["¡Genial! Te espero en clase y lo vemos juntos 😊", "¡Perfecto! Mañana lo vemos en un momento 🙌", "Hecho. Apúntatelo para no olvidarlo y lo vemos en clase 📝"],
-  quieroOtraVez: ["Oye, al final sí quiero escribirte", "Quiero escribirte", "Mejor te escribo 😅"],
-  cambioOpinion: ["¡Anda! ¿Has cambiado de opinión? 😄 Sin problema, escríbeme y te leo.", "Jajaja, vale, vale. Si no puede esperar a clase, adelante 😉", "¿Al final sí? Tranquilo, para eso estoy. Escríbeme 💬"],
-  otraVezEscribir: ["¿Otra vez por aquí? Dime, que te leo 🙂", "Claro. Si es algo cortito, recuerda que en clase lo vemos al momento. Si no, adelante 💬"],
-  respuestasDuda: { clase: "Mejor en clase 👍", escribir: "Es importante, escribo ya" },
-  abroMensajes: "¡Vale! Aquí tienes mis mensajes. Te leo 👇",
+  mejorEnClaseVarias: ["¡Genial! Te espero en clase y lo vemos juntos 😊", "¡Perfecto! En clase lo vemos en un momento 🙌", "Hecho. Apúntatelo para no olvidarlo y lo vemos en clase 📝"],
+  cambioOpinion: ["¡Anda! ¿Has cambiado de opinión? 😄 Sin problema, escríbeme y te leo lo antes que pueda.", "Jajaja, vale, vale. Si no puede esperar a clase, adelante 😉", "¿Al final sí? Tranquilo, para eso estoy. Escríbeme 💬"],
+  otraVezEscribir: ["¿Otra vez por aquí? Dime, que te leo lo antes que pueda 🙂", "Claro. Si es importante, recuerda que en clase lo vemos al momento. Si es súper urgente, adelante 💬"],
+  respuestasDuda: { clase: "Mejor en clase 👍", escribir: "Es urgente, te escribo" },
+  abroMensajes: "¡Vale! Te leo lo antes que pueda 😊 Abre mis mensajes y busca «Alberto Sánchez Cabanillas» 👇",
 
   /* ---------- Respiración ---------- */
   respira: {

@@ -104,7 +104,7 @@
 
   /* ---------- mensajes ---------- */
   var vp = document.getElementById("vp"), lista = document.getElementById("msgs");
-  var rapido = false, cola = Promise.resolve(), anillo = document.getElementById("anillo");
+  var repasando = false, rapido = false, cola = Promise.resolve(), anillo = document.getElementById("anillo");
   var FLECHA = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   function abajo() { vp.scrollTo({ top: vp.scrollHeight, behavior: reduce ? "auto" : "smooth" }); }
   function espera(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
@@ -118,6 +118,7 @@
     }
     lista.appendChild(li);
     while (lista.children.length > 30) lista.removeChild(lista.firstChild);
+    if (!repasando) { reg.chat = (reg.chat || []).concat([[texto, yo ? 1 : 0, enlace || 0]]).slice(-30); guarda(); }
     abajo();
   }
   // Trocea un texto largo en mensajes cortos (por frases)
@@ -339,19 +340,25 @@
       return espera(400).then(function () {
         return new Promise(function (fin_) {
           var R = M.respira, i = 0, v = 0;
-          rt.textContent = ""; capaR.classList.add("on"); circ.className = "circ";
+          rt.textContent = ""; circ.style.transition = "none"; circ.className = "circ out"; capaR.classList.add("on");
+          void circ.offsetWidth; circ.style.transition = "";
           function cerrar() { clearTimeout(tR); capaR.classList.remove("on"); fin_(); }
           document.getElementById("salir").onclick = cerrar;
-          (function paso() {
+          setTimeout(function paso() {
             if (v >= R.vueltas) { cerrar(); return; }
             var s = R.pasos[i]; circ.className = "circ " + s.fase; texto(s.txt); vu.textContent = (v + 1) + " de " + R.vueltas;
             tR = setTimeout(function () { i++; if (i >= R.pasos.length) { i = 0; v++; } paso(); }, reduce ? 1500 : s.s * 1000);
-          })();
+          }, 450);
         });
       });
     });
     var T = M.trasRespirar;
-    function sigue() { alberto(T.dice); if (estabaFin && luego === despues) termina(); else luego(); }
+    function sigue() {
+      alberto(T.dice);
+      function cont() { if (estabaFin && luego === despues) termina(); else luego(); }
+      ofrece([{ txt: T.teBusco, fn: function () { alberto(T.vale); cont(); } },
+              { txt: T.teEscribo, fn: function () { alberto(M.abroMensajes, { link: URL_MENSAJES, txt: "Abrir mis mensajes", top: true }); cont(); } }]);
+    }
     alberto(T.pregunta);
     ofrece([{ txt: T.si, fn: sigue }, { txt: T.poco, fn: sigue }]);
   }
@@ -364,6 +371,17 @@
   /* ---------- arranque ---------- */
   if (q.get("alb") === "blanco") document.documentElement.classList.add("blanco");
   estado("Alberto está escribiendo…");
-  alberto(saludo);
-  cuenta(elige());
+  if (reg.chat && reg.chat.length) {
+    repasando = true;
+    reg.chat.forEach(function (c) { var li = burbuja(c[0], !!c[1], c[2] || null); });
+    repasando = false;
+    lista.querySelectorAll(".bubble,.blink").forEach(function (b) { b.style.animation = "none"; });
+    vp.scrollTop = vp.scrollHeight;
+    cola = cola.then(function () { return espera(500); });
+    alberto(azar(M.recarga));
+    if (hecho()) termina(); else despues();
+  } else {
+    alberto(saludo);
+    cuenta(elige());
+  }
 })();
