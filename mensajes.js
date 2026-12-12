@@ -13,7 +13,7 @@ window.MENSAJES = {
   /* ---------- Días de la semana ---------- */
   lunes: [
     { t: "Primer día de la semana. Lo más difícil era salir de la cama… así que ya hemos triunfado 🏆" },
-    { t: "Mi única vitamina de los lunes: el Cola Cao de por la mañana. ¿Cuál es la tuya? ☕" },
+    { t: "Mi única vitamina de los lunes: el Cola Cao de por la mañana. ¿Cuál es la tuya? ☕", resp: [{ txt: "El café ☕", dice: "Buena elección. Con eso y ganas, no hay lunes que se resista 💪" }, { txt: "Dormir más 😴", dice: "Jajaja, esa también es la mía. Pero ya estamos aquí, ¡así que hemos triunfado! 🏆" }] },
     { t: "Lunes. Empezamos de a poquitos y ya está 🙂" }
   ],
   miercoles: [
@@ -26,7 +26,7 @@ window.MENSAJES = {
     { t: "¿Qué haces conectado en sábado? Eso es constancia… pero descansa también, ¿eh? Por favor 🙏" }
   ],
   domingo: [
-    { t: "¿Domingo y por aquí? Ve preparándome un Cola Cao, que yo sigo casi dormido ☕😴" }
+    { t: "¿Domingo y por aquí? Ve preparándome un Cola Cao, que yo sigo casi dormido ☕😴", resp: [{ txt: "¡Marchando uno! ☕", dice: "Gracias. Sin Cola Cao no soy persona 😂" }] }
   ],
 
   /* ---------- Según la hora ---------- */
@@ -40,7 +40,7 @@ window.MENSAJES = {
     { t: "Ya huele a comida… Último esfuerzo, que merece la pena 🍽️" }
   ],
   tarde: [       // de 16:00 a 20:59
-    { t: "¿Por aquí por la tarde? Yo creía que por la tarde solo veíais TikTok 😅" }
+    { t: "¿Por aquí por la tarde? Yo creía que por la tarde solo veíais TikTok 😅", resp: [{ txt: "Después lo veo 😏", dice: "Jajaja, me parece un trato justo. Primero esto y luego TikTok 😉" }] }
   ],
   noche: [       // de 22:30 a 23:59
     { t: "Yo ya desconecto, mañana me cuentas si necesitas algo. ¡Chao! 🌙" }
@@ -129,6 +129,10 @@ window.MENSAJES = {
   ],
   racha: "Llevas {n} días seguidos entrando. Eso es constancia de la buena 🔥",
 
+  /* ---------- Respuestas por defecto (debajo de cualquier mensaje) ---------- */
+  respuestasBase: { otra: "Cuéntame otra 😄", duda: "Tengo una duda" },
+  otraIntro: ["¡Vale! A ver…", "Ahí va otra 👇", "Mmm, déjame pensar…"],
+
   /* ---------- Antes de escribir (se elige uno al azar) ---------- */
   antesDeEscribir: [
     "¿Es algo que me puedes preguntar mañana en clase? Seguro que en persona es más fácil y rápido 😊",
@@ -138,6 +142,7 @@ window.MENSAJES = {
   ],
   antesDeEscribirNoche: "Te contestaré mañana en horario de clase 🌙",
   mejorEnClase: "¡Genial! Te espero en clase y lo vemos juntos 😊",
+  respuestasDuda: { clase: "Mejor en clase", escribir: "Escribir ahora" },
 
   /* ---------- Respiración ---------- */
   respira: {

@@ -3,26 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asistente del aula · Alberto Sánchez Cabanillas</title>
-<!-- Uso en Moodle: index.html?nivel=basica|medio|superior&n={firstname}
-     Para probar fechas y horas: &fecha=2026-12-14&hora=9 -->
+<title>Alberto · Asistente del aula</title>
+<!-- Uso: albertoideando.com/asistente/basica|medio|superior?n={firstname}
+     (o index.html?nivel=basica&n=…). Para probar: &fecha=2026-12-14&hora=9 -->
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<div class="w">
-  <div class="bar">
+<section class="chat" aria-label="Conversación con Alberto">
+  <header class="head">
     <div class="av">
-      <video id="av" src="img/avatar.mp4" poster="img/avatar-poster.jpg" autoplay muted loop playsinline title="Toca para otro mensaje" aria-label="Alberto, tu profe"></video>
+      <video id="av" src="img/avatar.mp4" poster="img/avatar-poster.jpg" autoplay muted loop playsinline title="Toca para que te cuente otra cosa" aria-label="Alberto"></video>
       <button class="hoja" id="hoja" type="button" title="Respira conmigo" aria-label="Respira conmigo">🍃</button>
     </div>
-    <div class="bo" id="bo" aria-live="polite">
-      <p class="hi" id="hi">¡Hola!</p>
-      <p class="msg" id="msg"></p>
-      <div class="acc" id="acc"></div>
-    </div>
-    <a class="btn" id="esc" href="https://aulavirtual33.educa.madrid.org/ies.luisbraille.coslada/message/index.php" target="_top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>Escríbeme</a>
-  </div>
-</div>
+    <p class="nom">Alberto</p>
+    <p class="est"><i aria-hidden="true"></i><span id="est">En línea</span></p>
+  </header>
+  <div class="vp" id="vp"><ol class="msgs" id="msgs" aria-live="polite"></ol></div>
+  <div class="resps" id="resps"></div>
+</section>
 <script src="calendario.js"></script>
 <script src="mensajes.js"></script>
 <script src="asistente.js"></script>
