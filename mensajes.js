@@ -196,6 +196,23 @@ window.MENSAJES = {
     "Revancha: preguntas nuevas, mismo reloj. Cuando estés listo, empezamos 💪",
     "Segunda oportunidad: 3 preguntas nuevas en 30 segundos. Tú mandas ⏱️"
   ],
+  insisteReto: [
+    "¿Seguro? Venga, hombre, pruébalo aunque sea una vez. Son 30 segundos 😄",
+    "Anda, que son 30 segunditos de nada… ¿una vez? 🙏",
+    "¿De verdad? Te prometo que es rapidísimo ⏱️",
+    "Venga, una sola vez y te dejo tranquilo 😇",
+    "¿Ni un intentito? Tu racha te lo agradecería 🔥",
+    "Piénsalo: 30 segundos y ya has calentado la cabeza para clase 🧠"
+  ],
+  aceptaTrasInsistir: ["Venga, vale 🙂", "Bueno, va, una vez 😅", "Vale, me has convencido 😄"],
+  noOtraVez: ["Que no, de verdad 🙈", "Hoy paso, en serio", "No, gracias 🙂"],
+  yaNoMolesto: [
+    "Vale, vale, ya no te molesto más 😇",
+    "Entendido. Me callo, prometido 🤐",
+    "Ok, ok. No insisto más, palabra 🤞",
+    "Perfecto, te dejo tranquilo 🙂"
+  ],
+  ultimaOportunidad: ["Bueno, venga… te doy una oportunidad 😏", "Vale, probemos lo de la racha 🔥", "Va, una oportunidad y ya 😄"],
   listoReto: ["¡A por ello! 🔥", "¡Listo! 💪", "¡Vamos allá! ⚡", "¡Preparado! 😎", "¡Dale! 🚀"],
   ordinal: ["Primera pregunta:", "Segunda pregunta:", "Última pregunta:"],
   aciertoCorto: ["¡Bien! ✅", "¡Eso es! ✅", "¡Correcto! ✅"],

@@ -197,7 +197,7 @@
 
   /* ---------- registro del día (reto: 2 intentos o 1 ganado) ---------- */
   // Para reiniciar a todos la charla y el reto del día: sube este número (no toca la racha).
-  var REINICIO = 5;
+  var REINICIO = 6;
   var clave = "asistenteReto-v" + REINICIO + "-" + NIVEL, hk = hoy.getFullYear() + "-" + (hoy.getMonth() + 1) + "-" + hoy.getDate(), reg = { d: hk, intentos: 0, ganado: false, vistas: [] };
   try { var g = JSON.parse(localStorage.getItem(clave) || "null"); if (g && g.d === hk && !q.get("reset")) reg = g; } catch (e) {}
   function guarda() { try { localStorage.setItem(clave, JSON.stringify(reg)); } catch (e) {} }
@@ -230,7 +230,7 @@
     var lst = reg.dijoNo ? M.invitaTrasNo : reg.invitado ? M.invitaRetoOtraVez : M.invitaReto;
     reg.invitado = (reg.invitado || 0) + 1; guarda();
     pregunta(azar(lst), [{ txt: azar(["¡Vamos! 🔥", "¡Venga! 💪", "¡Acepto! 😎", "¡Dale! ⚡"]), fn: explica },
-      { txt: azar(["Hoy no", "Ahora no", "Mejor luego"]), fn: function () { reg.dijoNo = true; guarda(); termina(azar(M.noReto)); } }]);
+      { txt: azar(["Hoy no", "Ahora no", "Mejor luego"]), fn: rechaza }]);
   }
   function responde(texto, enlace) { alberto(texto, enlace); despues(); }
 
@@ -254,11 +254,21 @@
     var out = []; for (var m = 0; m < 6; m++) out.push(orden[(ini + m) % N]);
     return out;
   }
+  // si dice que no: Alberto insiste una vez; si vuelve a decir que no, lo deja… pero deja la puerta abierta
+  function rechaza() {
+    reg.dijoNo = true; guarda();
+    pregunta(azar(M.insisteReto), [
+      { txt: azar(M.aceptaTrasInsistir), fn: explica },
+      { txt: azar(M.noOtraVez), fn: function () {
+        alberto(azar(M.yaNoMolesto));
+        ofrece([{ txt: azar(M.ultimaOportunidad), fn: explica }]);
+      } }]);
+  }
   // antes de empezar, Alberto explica las reglas y espera a que el alumno diga que está listo (sin reloj)
   function explica() {
     pregunta(azar(reg.intentos === 0 ? M.reglasReto : M.reglasRevancha), [
       { txt: azar(M.listoReto), fn: juego },
-      { txt: azar(["Mejor luego", "Ahora no"]), fn: function () { reg.dijoNo = true; guarda(); termina(azar(M.noReto)); } }]);
+      { txt: azar(["Mejor luego", "Ahora no"]), fn: rechaza }]);
   }
   function juego() {
     reg.intentos++; guarda();
