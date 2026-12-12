@@ -335,8 +335,10 @@ window.MENSAJES = {
   ],
   // «Fechas importantes» (solo lo de los próximos 15 días)
   fechasPide: "¿Qué fechas importantes vienen? 📅",
-  fechasIntro: "En los próximos 15 días:",
-  fechasNada: "En los próximos 15 días no hay nada importante en el calendario. ¡Aprovecha para ir al día! 😉",
+  fechasMira: ["Pues… déjame mirarlo un momento 🤔", "Pues… espera, que lo miro 👀", "Pues… un segundito, que miro el calendario 📅", "Pues… déjame que lo mire 🤔"],
+  fechasIntro: ["En las próximas dos semanas tienes:", "En los próximos 15 días:", "Esto es lo que viene en las próximas dos semanas:", "Para los próximos 15 días, apunta:"],
+  fechasApunta: ["Apúntatelo para que no se te olvide 📝", "Apúntatelo en la agenda, ¿eh? 📝", "Que no se te olvide 😉", "Anótalo en algún sitio, que luego vienen las prisas 📝"],
+  fechasNada: ["En las próximas dos semanas no hay nada importante en el calendario. ¡Aprovecha para ir al día! 😉", "Pues en los próximos 15 días, nada destacado. Buen momento para ponerte al día 😉", "Nada importante en las próximas dos semanas. ¡A aprovecharlas! 💪"],
   rachaAviso: "Ojo: tu racha solo se guarda en este ordenador. Si entras desde otro, no cuenta.",
   // reacción del alumno a un mensaje que no pide respuesta (según el tono)
   reaccionApoyo: ["Gracias 🙂", "¡Gracias, Alberto!", "Lo intentaré 💪", "Vale 👍"],

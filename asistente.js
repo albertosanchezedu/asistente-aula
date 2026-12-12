@@ -415,8 +415,9 @@
       var antes = ultimo;
       if (b.dataset.a === "fechas") dice(M.fechasPide, function () {
         var l = fechasImportantes();
-        if (!l.length) alberto(M.fechasNada);
-        else { alberto(M.fechasIntro); l.forEach(function (x) { alberto(x); }); }
+        alberto(azar(M.fechasMira)); cola = cola.then(function () { return espera(700); });
+        if (!l.length) alberto(azar(M.fechasNada));
+        else { alberto(azar(M.fechasIntro)); l.forEach(function (x) { alberto(x); }); alberto(azar(M.fechasApunta)); }
         retoma(antes);
       });
       else if (b.dataset.a === "racha") dice(M.rachaPide, function () {
