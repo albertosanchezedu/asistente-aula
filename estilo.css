@@ -331,7 +331,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .sub{transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
 .anillo{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 .anillo:hover{transform:scale(1.04)}
-.anillo:active{transform:scale(.98)}
+.anillo:not(.aprieta):hover:active,.anillo:active{transform:scale(.98)}
 .anillo.aprieta,.anillo.suelta{transform:none;animation:none}
 .menu:not(.saliendo) .mbtn{transition:opacity .3s ease,transform .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
 .mbtn svg:first-child{transition:transform .3s var(--ease)}
