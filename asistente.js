@@ -489,12 +489,8 @@
   var av = document.getElementById("av");
   if (reduce) { av.removeAttribute("autoplay"); av.pause(); }
 
-  /* ---------- tocar la cara de Alberto: solo se hunde y rebota ---------- */
-  function aprieta() { anillo.classList.remove("suelta"); anillo.classList.add("aprieta"); }
-  function suelta() { if (!anillo.classList.contains("aprieta")) return; anillo.classList.remove("aprieta"); void anillo.offsetWidth; anillo.classList.add("suelta"); }
-  anillo.addEventListener("pointerdown", aprieta);
-  ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { anillo.addEventListener(ev, suelta); });
-  anillo.addEventListener("animationend", function (e) { if (e.animationName === "rebote") anillo.classList.remove("suelta"); });
+  /* la cara solo reacciona por CSS (hover y pulsar); al acabar las animaciones del reto se limpian */
+  anillo.addEventListener("animationend", function (e) { if (/^(bien|mal|gana)$/.test(e.animationName)) anillo.classList.remove("bien", "mal", "gana"); });
 
   /* ---------- que no se copien las preguntas ---------- */
   ["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach(function (ev) {

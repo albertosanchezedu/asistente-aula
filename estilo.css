@@ -325,3 +325,13 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .mi:hover{background:#1c1c1f0f}
 .mpanel{-webkit-backdrop-filter:none;backdrop-filter:none}
 .der.menu-abierto .vp,.der.menu-abierto .pie{filter:saturate(.8);opacity:.4}
+
+/* ---------- misma reacción suave en fecha, cara y Acciones (no son botones, salvo Acciones) ---------- */
+.sub,.anillo,.mbtn{--ease:cubic-bezier(.25,.8,.35,1)}
+.sub{transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease)}
+.anillo{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.anillo:hover{transform:scale(1.04)}
+.anillo:active{transform:scale(.98)}
+.anillo.aprieta,.anillo.suelta{transform:none;animation:none}
+.menu:not(.saliendo) .mbtn{transition:opacity .3s ease,transform .3s var(--ease),background .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
+.mbtn svg:first-child{transition:transform .3s var(--ease)}
