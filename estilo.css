@@ -277,3 +277,14 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .sub:hover{background:#ffffff4d;border-color:#ffffff99;transform:scale(1.04);box-shadow:0 4px 12px -6px #0000004d}
 .sub:active{transform:scale(.98)}
 @media (prefers-reduced-motion:reduce){.sub,.sub:hover{transition:none;transform:none}}
+
+/* cara de Alberto y botón de Acciones: misma reacción suave al pasar el cursor que la fecha */
+.anillo:not(.aprieta):hover{transform:scale(1.04)}
+.anillo:hover .av{filter:brightness(1.04)}
+.anillo{transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.mbtn{transition:opacity .3s,transform .25s cubic-bezier(.34,1.56,.64,1),background .25s,box-shadow .25s,border-color .25s}
+.menu:not(.jugando) .mbtn:hover{transform:scale(1.04);background:#fff;border-color:#1c1c1f2e;box-shadow:inset 0 1px 0 #fff,0 8px 18px -8px #1c1c1f66}
+.mbtn:active{transform:scale(.98)}
+.mbtn:hover svg:first-child{transform:rotate(18deg)}
+.mbtn svg:first-child{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+@media (prefers-reduced-motion:reduce){.anillo:hover,.mbtn:hover,.mbtn:hover svg:first-child{transform:none}}
