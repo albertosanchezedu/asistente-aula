@@ -328,7 +328,7 @@ window.MENSAJES = {
     "Acho, ¿te pago para que pares? 💸",
     "Treinta veces… Esto lo cuento mañana en clase 😏",
     "Mi cabeza ya ha pedido la baja, jajaja 🤒",
-    "Ya está bien, chiquillo. ¡Que soy tu profe, no un antiestrés! 😂",
+    "Ya está bien, chiquillo 😂",
     "Récord desbloqueado: aplastacabezas oficial 🏅",
     "Acho, que me la vas a dejar como un palé 📦",
     "Vale, me has encontrado el secreto. Ahora, ¡a trabajar! 😄"
