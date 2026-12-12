@@ -587,6 +587,11 @@
   } else {
     alberto(saludo);
     // si hay examen o aviso, va primero (todos juntos)
-    cuenta(avisosHoy.length ? { t: avisosHoy.map(function (a) { return a.t; }).join(" "), tono: avisosHoy.some(function (a) { return a.tono === "apoyo"; }) ? "apoyo" : "info" } : elige());
+    if (avisosHoy.length) {
+      var hayHoy = false;
+      var txts = avisosHoy.map(function (a) { var t = a.t; if (/^Recuerda, hoy:/.test(t)) { if (hayHoy) t = t.replace("Recuerda, hoy:", "Y hoy también:"); hayHoy = true; } return t; });
+      txts.slice(0, -1).forEach(function (t) { alberto(t); });
+      cuenta({ t: txts[txts.length - 1], tono: avisosHoy.some(function (a) { return a.tono === "apoyo"; }) ? "apoyo" : "info" });
+    } else cuenta(elige());
   }
 })();
