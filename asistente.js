@@ -195,12 +195,12 @@
   function termina(txt) { fin = true; pend = null; ultimo = null; if (txt) alberto(txt); cola.then(function () { estado("Hasta aquí la charla de hoy 👋"); }); }
 
   /* ---------- registro del día (reto: 2 intentos o 1 ganado) ---------- */
-  var clave = "asistenteReto", hk = hoy.getFullYear() + "-" + (hoy.getMonth() + 1) + "-" + hoy.getDate(), reg = { d: hk, intentos: 0, ganado: false, vistas: [] };
+  var clave = "asistenteReto2-" + NIVEL, hk = hoy.getFullYear() + "-" + (hoy.getMonth() + 1) + "-" + hoy.getDate(), reg = { d: hk, intentos: 0, ganado: false, vistas: [] };
   try { var g = JSON.parse(localStorage.getItem(clave) || "null"); if (g && g.d === hk && !q.get("reset")) reg = g; } catch (e) {}
   function guarda() { try { localStorage.setItem(clave, JSON.stringify(reg)); } catch (e) {} }
   /* racha de retos superados (días de clase seguidos; el fin de semana no la rompe) */
   var sub = document.getElementById("sub"), DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"], MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-  function leeRacha() { try { return JSON.parse(localStorage.getItem("asistenteRachaReto") || "null") || { n: 0 }; } catch (e) { return { n: 0 }; } }
+  function leeRacha() { try { return JSON.parse(localStorage.getItem("asistenteRacha2-" + NIVEL) || "null") || { n: 0 }; } catch (e) { return { n: 0 }; } }
   function sigueViva(r) {
     if (!r.ult) return false; if (dias(D(r.ult), hoy) === 0) return true;
     var p = lectivoAnterior(hoy); return !!p && dias(D(r.ult), p) === 0;   // superado el último día lectivo
@@ -213,7 +213,7 @@
     var r = leeRacha(), hoyS = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0") + "-" + String(hoy.getDate()).padStart(2, "0");
     if (r.ult === hoyS) return;
     r.n = sigueViva(r) ? r.n + 1 : 1; r.ult = hoyS;
-    try { localStorage.setItem("asistenteRachaReto", JSON.stringify(r)); } catch (e) {}
+    try { localStorage.setItem("asistenteRacha2-" + NIVEL, JSON.stringify(r)); } catch (e) {}
     pintaSub(true);
   }
   pintaSub(false);
