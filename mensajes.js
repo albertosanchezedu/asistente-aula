@@ -296,7 +296,7 @@ window.MENSAJES = {
     "Que me vas a aplastar la cabeza, acho, jajaja 🙃",
     "Jajaja, ¿quieres comprobar si rebota? Spoiler: poco 😂",
     "Si estudiaras con la insistencia con la que me aplastas la cabeza, sacabas un 10 😮‍💨",
-    "Si hicieras las tareas con esta rapidez, ibas sobrado de nota 😂",
+    "Si hicieras las tareas con tanta insistencia como haces clic, ibas sobrado de nota 😂",
     "Esa constancia en el temario y te veo con matrícula de honor 🏅",
     "Acho, si clicaras así en Moodle para entregar las tareas… 😮‍💨",
     "Con esta energía, ¿cuántas actividades habrías entregado ya? 🤔",
