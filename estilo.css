@@ -271,3 +271,9 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .anillo.suelta{animation:rebote .4s cubic-bezier(.34,1.56,.64,1)}
 @keyframes rebote{0%{transform:scale(.965)}60%{transform:scale(1.012)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.anillo.suelta{animation:none}}
+
+/* la fecha reacciona al pasar el cursor (no es un botón) */
+.sub{cursor:default;transition:background .25s,border-color .25s,transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.sub:hover{background:#ffffff4d;border-color:#ffffff99;transform:scale(1.04);box-shadow:0 4px 12px -6px #0000004d}
+.sub:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.sub,.sub:hover{transition:none;transform:none}}
