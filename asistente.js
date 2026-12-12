@@ -509,6 +509,15 @@
   if (reduce) { av.removeAttribute("autoplay"); av.pause(); }
 
   /* la cara solo reacciona por CSS (hover y pulsar); al acabar las animaciones del reto se limpian */
+  // Easter egg: a los 10 y 30 toques del día, Alberto protesta (se reinicia cada día)
+  var toques = 0, claveT = "asistenteToques-" + NIVEL;
+  try { var t0 = JSON.parse(localStorage.getItem(claveT) || "null"); if (t0 && t0.d === hk) toques = t0.n; } catch (e) {}
+  anillo.addEventListener("click", function () {
+    toques++; try { localStorage.setItem(claveT, JSON.stringify({ d: hk, n: toques })); } catch (e) {}
+    if (enJuego) return;
+    if (toques === 10) alberto(azarSinRepetir(M.cabeza10));
+    else if (toques === 30) alberto(azarSinRepetir(M.cabeza30));
+  });
   anillo.addEventListener("animationend", function (e) { if (/^(bien|mal|gana)$/.test(e.animationName)) anillo.classList.remove("bien", "mal", "gana"); });
 
   /* ---------- que no se copien las preguntas ---------- */
