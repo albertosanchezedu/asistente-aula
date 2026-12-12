@@ -301,7 +301,7 @@ window.MENSAJES = {
     "Acho, si clicaras así en Moodle para entregar las tareas… 😮‍💨",
     "Con esta energía, ¿cuántas actividades habrías entregado ya? 🤔",
     "Si repasaras los apuntes tantas veces como me tocas la cabeza, aprobado seguro 📚",
-    "Qué dedo más rápido… ¿y para escribir los ejercicios no? 😂",
+    "Vaya insistencia… pa hacer los ejercicios no, ¿eh? 😂",
     "Si pusieras este empeño en clase, me tendría que inventar notas nuevas 😮‍💨",
     "Esa velocidad de clic la quiero ver en el próximo reto, ¿eh? ⏱️",
     "Si te leyeras el tema con estas ganas, ¡madre mía qué examen! 😂",
