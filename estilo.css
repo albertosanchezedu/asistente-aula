@@ -241,15 +241,15 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .der.urge{animation:bombea .9s ease-in-out infinite}
 @keyframes bombea{50%{box-shadow:0 0 0 6px #d93a2b40,0 0 26px 4px #d93a2b4d}}
 /* cronómetro: esfera con anillo que se vacía */
-.crono{position:absolute;top:-6px;right:-4px;width:64px;height:70px;display:grid;place-items:center;opacity:0;transform:scale(.5) rotate(-20deg);pointer-events:none;
+.crono{position:absolute;top:0;right:-2px;width:64px;height:64px;display:grid;place-items:center;opacity:0;transform:scale(.5) rotate(-20deg);pointer-events:none;
   transition:opacity .35s,transform .55s cubic-bezier(.34,1.56,.64,1)}
-.crono svg{position:absolute;inset:0;width:64px;height:70px;overflow:visible;filter:drop-shadow(0 8px 14px #1c1c1f40)}
+.crono svg{position:absolute;inset:0;width:64px;height:64px;overflow:visible;filter:drop-shadow(0 8px 14px #1c1c1f40)}
 .crono .fondo{fill:#fff;stroke:#1c1c1f14;stroke-width:5}
-.crono .prog{fill:none;stroke:var(--tc);stroke-width:5;stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:0;transform:rotate(-90deg);transform-origin:32px 38px;
+.crono .prog{fill:none;stroke:var(--tc);stroke-width:5;stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:0;transform:rotate(-90deg);transform-origin:32px 32px;
   transition:stroke-dashoffset .2s linear,stroke .8s ease}
 .crono .pulsador{fill:var(--tc);transition:fill .8s}
 .crono .asa{stroke:var(--tc);stroke-width:4;stroke-linecap:round;transition:stroke .8s}
-.crono b{position:relative;top:4px;font:800 22px/1 B,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--text)}
+.crono b{position:relative;font:800 22px/1 B,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--text)}
 .menu.jugando .crono{opacity:1;transform:none}
 .der.urge .crono b{color:#d93a2b;animation:late-r .45s ease-in-out infinite alternate}
 @keyframes late-r{to{transform:scale(1.15)}}
