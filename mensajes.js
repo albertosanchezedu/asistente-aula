@@ -14,7 +14,7 @@ window.MENSAJES = {
   lunes: [
     { t: "Primer día de la semana. Lo más difícil era salir de la cama… así que ya hemos triunfado 🏆" },
     { t: "Mi única vitamina de los lunes: el Cola Cao de por la mañana. ¿Cuál es la tuya? ☕", resp: [{ txt: "El café ☕", dice: "Buena elección. Con eso y ganas, no hay lunes que se resista 💪" }, { txt: "Dormir más 😴", dice: "Jajaja, esa también es la mía. Pero ya estamos aquí, ¡así que hemos triunfado! 🏆" }] },
-    { t: "Lunes. Empezamos de a poquitos y ya está 🙂" }
+    { t: "Lunes. Empezamos de a poquitos y ya está 🙂", tono: "apoyo" }
   ],
   miercoles: [
     { t: "Miércoles. Mitad de semana y yo ya estoy pensando en el viernes… Así que a currar ahora, que el finde es para lo que nos apetezca 😎" }

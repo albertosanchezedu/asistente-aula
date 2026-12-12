@@ -299,7 +299,7 @@
       } else if (a.link) ops.push({ txt: a.txt, fn: function () { responde("Aquí lo tienes 👇", { link: a.link, txt: a.txt }); } });
     });
     if (!ops.length) {   // no pide respuesta: una reacción que encaje con el tono
-      var ap = APOYO.indexOf(m) >= 0;
+      var ap = APOYO.indexOf(m) >= 0 || m.tono === "apoyo";
       ops.push({ txt: azar(ap ? M.reaccionApoyo : M.reaccionRisa), fn: function () { responde(azar(ap ? M.contestaApoyo : M.contestaRisa)); } });
     }
     return ops;

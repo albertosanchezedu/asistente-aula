@@ -196,11 +196,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 @keyframes destello{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 @media (prefers-reduced-motion:reduce){.msg.yo .bubble,.op.llama,.op.llama::after{animation:none}}
 
-/* ---------- prueba: marco exterior con el color de la portada de cada nivel (?marco=1) ---------- */
-.marco .chat{border:0;box-shadow:0 12px 26px -14px #1c1c1f66}
-.marco.nv-superior .chat{background:radial-gradient(70% 140% at 0% 0%,#ffffff2e,transparent 60%),linear-gradient(160deg,#3a5cb6 0%,#2f4fa3 45%,#1e3472 100%)}
-.marco.nv-medio .chat{background:radial-gradient(70% 140% at 0% 0%,#ffffff33,transparent 60%),linear-gradient(160deg,#f29a52 0%,#e8762b 45%,#c9473a 100%)}
-.marco.nv-basica .chat{background:radial-gradient(70% 140% at 0% 0%,#ffffff33,transparent 60%),linear-gradient(160deg,#aec5ab 0%,#8fa98c 45%,#58795a 100%)}
-.marco .der{border-color:#ffffff80;box-shadow:0 10px 24px -14px #0b173a80}
-.marco .alb{box-shadow:inset 0 1px 0 #ffffff59,0 10px 24px -14px #0b173a99}
-.marco.nv-medio .alb{background:radial-gradient(120% 70% at 30% 0%,#ffffff40,transparent 70%),linear-gradient(170deg,#ffffff26,#ffffff0d);border:1px solid #ffffff59}
+/* ---------- prueba: marco exterior con el tono de la portada de cada nivel, muy suave (?marco=1) ---------- */
+.marco .chat{border:1px solid #fff;box-shadow:0 0 0 1px #1c1c1f12,0 10px 22px -14px #1c1c1f40}
+.marco.nv-superior .chat{background:radial-gradient(60% 140% at 0% 0%,#ffffffcc,transparent 60%),linear-gradient(160deg,#f1f4fc 0%,#e2e9f8 50%,#cfdaf2 100%)}
+.marco.nv-medio .chat{background:radial-gradient(60% 140% at 0% 0%,#ffffffcc,transparent 60%),linear-gradient(160deg,#fff6ef 0%,#fde8d8 50%,#f9d6c6 100%)}
+.marco.nv-basica .chat{background:radial-gradient(60% 140% at 0% 0%,#ffffffcc,transparent 60%),linear-gradient(160deg,#f3f7f2 0%,#e4ede2 50%,#d3e1d1 100%)}
