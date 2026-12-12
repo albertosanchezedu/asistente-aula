@@ -102,96 +102,107 @@
     return (ultimo = m);
   }
 
-  /* ---------- conversación ---------- */
-  var vp = document.getElementById("vp"), lista = document.getElementById("msgs"), zona = document.getElementById("resps");
+  /* ---------- lo que dice Alberto (arriba) ---------- */
+  var vp = document.getElementById("vp"), lista = document.getElementById("msgs"), barra = document.getElementById("barra");
   var cola = Promise.resolve(), anillo = document.getElementById("anillo");
   function abajo() { vp.scrollTo({ top: vp.scrollHeight, behavior: reduce ? "auto" : "smooth" }); }
-  function burbuja(de, texto) {
-    var li = document.createElement("li"); li.className = "msg msg--" + (de === "yo" ? "out" : "in");
+  function burbuja(texto) {
+    var li = document.createElement("li"); li.className = "msg";
     var b = document.createElement("div"); b.className = "bubble"; b.textContent = texto;
     li.appendChild(b); lista.appendChild(li);
     while (lista.children.length > 24) lista.removeChild(lista.firstChild);
     abajo();
   }
   function espera(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
-  // Trocea un texto largo en mensajes cortos (por frases), como se escribe en un chat
+  // Trocea un texto largo en mensajes cortos (por frases)
   function trozos(t) {
     var fr = t.match(/[^.!?…]+(?:[.!?…]+|$)(?:\s*[\u{1F300}-\u{1FAFF}☀-➿️‍]+)*/gu) || [t], out = [], cur = "";
     fr.forEach(function (f) { f = f.trim(); if (!f) return; if (cur && (cur + " " + f).length > 80) { out.push(cur); cur = f; } else cur = cur ? cur + " " + f : f; });
     if (cur) out.push(cur);
     return out;
   }
-  // Alberto escribe (puntitos) y van saliendo sus mensajes, uno detrás de otro
   function alberto(texto) {
     trozos(texto).forEach(function (tr) {
       cola = cola.then(function () {
-        var li = document.createElement("li"); li.className = "msg msg--in"; anillo.classList.add("habla");
+        var li = document.createElement("li"); li.className = "msg"; anillo.classList.add("habla");
         li.innerHTML = '<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>'; lista.appendChild(li); abajo();
-        return espera(Math.min(1400, 450 + tr.length * 12)).then(function () { lista.removeChild(li); burbuja("al", tr); return espera(220); })
+        return espera(Math.min(1400, 450 + tr.length * 12)).then(function () { lista.removeChild(li); burbuja(tr); return espera(220); })
           .then(function () { anillo.classList.remove("habla"); });
       });
     });
     return cola;
   }
-  function yo(texto) { zona.innerHTML = ""; burbuja("yo", texto); }
-  function respuestas(rs) {
-    zona.innerHTML = "";
-    cola.then(function () {
-      zona.innerHTML = '<span class="eti">Tu respuesta</span>';
-      rs.forEach(function (r, i) {
-        var el = document.createElement(r.link ? "a" : "button");
-        el.className = "r" + (r.cls ? " " + r.cls : ""); el.style.animationDelay = (i * 0.07) + "s";
-        el.textContent = r.txt;
-        if (r.link) { el.href = r.link; el.target = r.top ? "_top" : "_blank"; if (!r.top) el.rel = "noopener"; var f = document.createElement("span"); f.className = "fl"; f.textContent = r.top ? "→" : "↗"; el.appendChild(f); }
-        else { el.type = "button"; el.onclick = function () { r.fn(); }; if (r.flecha) { var a = document.createElement("span"); a.className = "fl"; a.textContent = "→"; el.appendChild(a); } }
-        zona.appendChild(el);
-      });
-    });
-  }
-  function reaccion(txt) { yo(txt); alberto(azar(M.contestaReaccion)); respuestas([masR()]); }
-  function masR() { var t = azar(M.pideMas); return { txt: t, cls: "prim", flecha: true, fn: function () { otra(t); } }; }
-  function base() { var t = azar(M.reacciones); return [{ txt: t, fn: function () { reaccion(t); } }, masR()]; }
 
-  /* qué se puede contestar a cada tipo de mensaje */
-  function cuenta(m) {
-    alberto(m.t);
-    if (m.r) return respuestas([
-      { txt: "Ni idea 🤔", fn: function () { yo("Ni idea 🤔"); alberto(m.r); respuestas(base()); } },
-      { txt: "¡Lo sé! 💡", fn: function () { yo("¡Lo sé! 💡"); alberto("A ver si coincide… " + m.r); respuestas(base()); } }]);
-    if (m.acciones && m.acciones.some(function (a) { return a.accion === "como"; })) return respuestas(m.acciones.map(function (a) {
-      return { txt: a.txt, cls: "emo", fn: function () { comoVas(a.txt, a.valor); } }; }));
-    var rs = [];
-    (m.resp || []).forEach(function (r) { rs.push({ txt: r.txt, fn: function () { yo(r.txt); alberto(r.dice); respuestas(base()); } }); });
-    (m.acciones || []).forEach(function (a) {
-      if (a.link) rs.push({ txt: a.txt, link: a.link });
-      else if (a.accion === "respira") rs.push({ txt: "Vale, respiramos", fn: function () { yo("Vale, respiramos"); respira(); } });
+  /* ---------- barra de acciones (abajo) ---------- */
+  var IC = {
+    msg: '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>',
+    viento: '<svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg>',
+    resp: '<svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
+    volver: '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
+    ext: '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>'
+  };
+  function chip(o, i) {
+    var el = document.createElement(o.link ? "a" : "button");
+    el.className = "chip" + (o.cls ? " " + o.cls : ""); el.style.animationDelay = (i * 0.06) + "s";
+    el.innerHTML = (o.ic ? IC[o.ic] : "") + "<span></span>" + (o.link ? IC.ext : "");
+    el.querySelector("span").textContent = o.txt;
+    if (o.link) { el.href = o.link; el.target = o.top ? "_top" : "_blank"; if (!o.top) el.rel = "noopener"; }
+    else { el.type = "button"; el.onclick = o.fn; }
+    return el;
+  }
+  var ctx = null;   // respuestas posibles al último mensaje de Alberto
+  function pinta(lista) { barra.innerHTML = ""; lista.forEach(function (o, i) { if (o === "|") { var s = document.createElement("span"); s.className = "sep"; barra.appendChild(s); } else barra.appendChild(chip(o, i)); }); }
+  function acciones() {
+    cola.then(function () {
+      var l = [{ txt: "Escríbeme", ic: "msg", fn: escribir }, { txt: "Respirar", ic: "viento", fn: respira }];
+      if (ctx) l.push("|", { txt: "Responder", ic: "resp", cls: "resp-ctx", fn: function () { opciones(ctx); } });
+      pinta(l);
     });
-    respuestas(rs.length ? rs.concat([masR()]) : base());
   }
-  function otra(t) { yo(typeof t === "string" ? t : azar(M.pideMas)); if (Math.random() < .35) alberto(azar(M.otraIntro)); cuenta(elige()); }
-  function comoVas(emo, v) {
-    yo(emo); alberto(M.respuestasComo[v]);
-    respuestas(v === "mal"
-      ? [{ txt: "Ahora no", fn: function () { yo("Ahora no"); alberto("Vale. Aquí estoy si me necesitas 🙂"); respuestas(base()); } }, { txt: "Vale, respiramos", cls: "prim", fn: function () { yo("Vale, respiramos"); respira(); } }]
-      : base());
+  function opciones(ops) { cola.then(function () { pinta([{ txt: "", ic: "volver", cls: "volver", fn: acciones }].concat(ops)); barra.firstChild.setAttribute("aria-label", "Volver"); }); }
+  function despues(texto) { ctx = null; alberto(texto); acciones(); }
+
+  /* qué se puede responder a cada mensaje (solo si tiene sentido) */
+  function cuenta(m) {
+    alberto(m.t); ctx = null;
+    if (m.r) ctx = [
+      { txt: "Ni idea 🤔", fn: function () { despues(m.r); } },
+      { txt: "¡Lo sé! 💡", fn: function () { despues("A ver si coincide… " + m.r); } }];
+    else if (m.acciones && m.acciones.some(function (a) { return a.accion === "como"; }))
+      ctx = m.acciones.map(function (a) { return { txt: a.txt, cls: "emo", fn: function () { comoVas(a.valor); } }; });
+    else {
+      var rs = [];
+      (m.resp || []).forEach(function (r) { rs.push({ txt: r.txt, fn: function () { despues(r.dice); } }); });
+      (m.acciones || []).forEach(function (a) {
+        if (a.link) rs.push({ txt: a.txt, link: a.link });
+        else if (a.accion === "respira") rs.push({ txt: "Vale, respiramos", fn: respira });
+      });
+      if (rs.length) ctx = rs;
+    }
+    acciones();
   }
-  // Botón «Escríbeme»: antes de abrir la mensajería, el paso amable (y reacciona si cambias de opinión)
+  function comoVas(v) {
+    ctx = null; alberto(M.respuestasComo[v]);
+    if (v === "mal") ctx = [{ txt: "Vale, respiramos", fn: respira }, { txt: "Ahora no", fn: function () { despues("Vale. Aquí estoy si me necesitas 🙂"); } }];
+    if (ctx) opciones(ctx); else acciones();
+  }
+
+  /* «Escríbeme»: antes de abrir la mensajería, el paso amable (y reacciona si cambias de opinión) */
   var veces = 0, eligioClase = false;
-  document.getElementById("esc").onclick = function () {
+  function escribir() {
     veces++;
     var noche = (H >= 21 || H < 7) ? " " + M.antesDeEscribirNoche : "";
-    if (eligioClase) { yo(azar(M.quieroOtraVez)); alberto(azar(M.cambioOpinion) + noche); }
-    else if (veces > 1) { yo(azar(M.quieroOtraVez)); alberto(azar(M.otraVezEscribir) + noche); }
-    else { yo("Quiero escribirte"); alberto(azar(M.antesDeEscribir) + noche); }
-    respuestas([
-      { txt: M.respuestasDuda.clase, fn: function () { eligioClase = true; yo(M.respuestasDuda.clase); alberto(azar(M.mejorEnClaseVarias)); respuestas(base()); } },
-      { txt: M.respuestasDuda.escribir, link: URL_MENSAJES, top: true, cls: "prim" }]);
-  };
+    alberto((eligioClase ? azar(M.cambioOpinion) : veces > 1 ? azar(M.otraVezEscribir) : azar(M.antesDeEscribir)) + noche);
+    ctx = [
+      { txt: M.respuestasDuda.clase, fn: function () { eligioClase = true; despues(azar(M.mejorEnClaseVarias)); } },
+      { txt: M.respuestasDuda.escribir, link: URL_MENSAJES, top: true, cls: "prim" }];
+    opciones(ctx);
+  }
 
   /* ---------- respiración: ocupa toda la tarjeta ---------- */
   var capa = document.getElementById("resp"), circ = document.getElementById("circ"), rt = document.getElementById("rt"), vu = document.getElementById("vu"), tR;
   function respira() {
-    zona.innerHTML = "";
+    barra.innerHTML = ""; ctx = null;
     cola = cola.then(function () {
       return espera(500).then(function () {
         return new Promise(function (fin) {
@@ -207,7 +218,7 @@
         });
       });
     });
-    alberto(M.respira.final); respuestas(base());
+    alberto(M.respira.final); acciones();
   }
 
   window.asistenteRespira = respira;   // para probar
