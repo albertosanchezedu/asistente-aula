@@ -247,6 +247,51 @@ window.MENSAJES = {
     [10, "¡{n} días! Madre mía, eres una leyenda 🏆"],
     [20, "¡{n} días seguidos! Esto ya es otro nivel 👑"]
   ],
+  /* ---------- Acciones: variantes para que no repita siempre lo mismo ---------- */
+  pideEscribir: ["Quiero escribirte por el aula virtual ✉️", "Quería escribirte ✉️", "¿Te puedo escribir? ✉️", "Necesito escribirte ✉️", "Te quiero mandar un mensaje ✉️"],
+  pideRespirar: ["Necesito respirar un momento 🌬️", "Quiero respirar un poco 🌬️", "¿Respiramos un momento? 🌬️", "Necesito parar un segundo 🌬️", "Me vendría bien respirar 🌬️"],
+  pideRacha: ["¿Cuántos días llevo de racha? 🔥", "¿Cómo va mi racha? 🔥", "¿Qué tal voy de racha? 🔥", "Enséñame mi racha 🔥", "¿Cuánto llevo seguido? 🔥"],
+  pideFechas: ["¿Qué fechas importantes vienen? 📅", "¿Qué hay estas semanas? 📅", "¿Tengo algo importante pronto? 📅", "¿Qué se viene? 📅", "Dime las fechas importantes 📅"],
+  // si repite la misma acción en la misma visita
+  otraVezAccion: ["¿Otra vez? 😄 Vale.", "Jajaja, ¿de nuevo? Venga.", "Te lo repito, sin problema 🙂", "¿Se te ha olvidado ya? 😂 Ahí va.", "Vale, otra vez 😄", "Claro, te lo vuelvo a decir 🙂"],
+  vamosRespirarVarias: [
+    "Vamos a ello. Sigue el círculo 🌬️", "Vamos a ello, despacito 🌬️", "Perfecto. Mira el círculo y sigue el ritmo 🌬️",
+    "Claro. Un minuto y verás qué bien 🌬️", "Muy buena idea. Vamos a ello 🌬️", "Venga. Suelta los hombros y sigue el círculo 🌬️",
+    "Hecho. Despacito y sin prisa 🌬️", "Vamos allá. Solo tienes que seguir el círculo 🌬️", "Bien pensado. Un momento para ti 🌬️",
+    "Venga, paramos un minuto 🌬️", "Vale. Ponte cómodo y sigue el círculo 🌬️", "Perfecto. Sin prisa, a tu ritmo 🌬️",
+    "Claro que sí. Vamos a ello 🌬️", "Buena decisión. Respira con el círculo 🌬️", "Vamos a ello. Un minuto y seguimos 🌬️",
+    "Venga. Deja todo un momento y respira 🌬️", "Perfecto. Mira el círculo y nada más 🌬️", "Vale. Tranquilidad, que hay tiempo 🌬️",
+    "Venga, que esto ayuda mucho 🌬️", "Claro. A tu ritmo 🌬️"
+  ],
+  trasRespirarVarias: {
+    pregunta: ["¿Te ha venido bien?", "¿Qué tal ahora?", "¿Cómo te sientes?", "¿Mejor?", "¿Te ha ayudado?", "¿Cómo estás ahora?"],
+    si: ["Sí, mucho mejor 😌", "Mejor, gracias 😌", "Sí, bastante 😌", "Mucho mejor 😌"],
+    poco: ["Un poquito 🙂", "Algo mejor 🙂", "Un poco, sí 🙂"],
+    dice: [
+      "Me alegro mucho 🫂 Si necesitas hablar, búscame en clase. Y si te da cosa decirlo, mándame un mensaje y te busco al final de la siguiente clase que tengamos 😊",
+      "Me alegro 🫂 Si quieres hablarlo, búscame en clase. Y si te cuesta decirlo en persona, escríbeme y te busco al final de la próxima clase 😊",
+      "Genial 🫂 Recuerda que puedes contármelo en clase. Y si prefieres, mándame un mensaje y te busco cuando acabe la siguiente clase 😊",
+      "Poco a poco 🫂 Si necesitas hablar, aquí estoy en clase. Y si te da apuro, mándame un mensaje y te busco al final de la próxima 😊",
+      "Me alegra leerlo 🫂 Si algo te preocupa, búscame en clase. O escríbeme y te busco yo al terminar la próxima clase 😊"
+    ],
+    teBusco: ["Vale, te busco yo 👍", "Vale, ya te busco 👍", "Te busco en clase 👍"],
+    teEscribo: ["Mejor te escribo ✉️", "Prefiero escribirte ✉️", "Te escribo ✉️"],
+    vale: ["¡Perfecto! Aquí estoy 😊", "Genial, te espero 😊", "Hecho. Aquí me tienes 😊", "Perfecto, cuando quieras 😊"]
+  },
+  rachaDiceVarias: [
+    [0, ["Aún no tienes racha. Supera el reto de hoy y empiezas 🔥", "Todavía no hay racha… pero hoy puedes empezarla 🔥", "Racha a cero. ¡Hoy es buen día para empezar! 💪", "Aún nada, pero con un reto superado arrancas 🔥"]],
+    [1, ["Llevas 1 día. Todo empieza por uno 💪", "1 día de racha. ¡Buen comienzo! 🔥", "Primer día conseguido. A por el segundo 💪", "Llevas 1. ¡Mañana a por el 2! 🔥"]],
+    [2, ["Llevas {n} días seguidos. ¡Vas bien! 🔥", "{n} días seguidos. ¡Así se hace! 💪", "Racha de {n} días. ¡Sigue así! 🔥", "{n} días. Esto empieza a tener buena pinta 😎"]],
+    [5, ["¡{n} días seguidos! Pedazo de máquina 🚀", "¡{n} días! Esto ya es constancia de la buena 🔥", "¡{n} días seguidos! Qué nivel 🙌", "{n} días sin fallar. Respeto 🫡"]],
+    [10, ["¡{n} días! Madre mía, eres una leyenda 🏆", "¡{n} días seguidos! Esto no lo hace cualquiera 🏆", "¡{n}! Ya puedes presumir en clase 😎", "¡{n} días! Me quito el sombrero 🎩"]],
+    [20, ["¡{n} días seguidos! Esto ya es otro nivel 👑", "¡{n} días! Leyenda total del aula 👑", "¡{n}! No sé ni qué decirte, crack 👑"]]
+  ],
+  rachaAvisoVarias: [
+    "Ojo: tu racha solo se guarda en este ordenador. Si entras desde otro, no cuenta.",
+    "Recuerda: la racha se guarda en este ordenador. Desde otro no cuenta 💻",
+    "Un detalle: si entras desde otro ordenador o móvil, la racha empieza de cero 💻",
+    "Tu racha vive en este ordenador. Cuídala 😉"
+  ],
   // si sigue charlando después de terminar (2.ª y 3.ª vez)
   charlaSigue: [
     "Cómo te gusta la charla, ¿eh? 😄 Venga, a currar.",
@@ -542,14 +587,25 @@ window.MENSAJES = {
     "Si es algo de clase, mejor lo vemos en persona en la próxima clase: es mucho más rápido y fácil 😊 Si es urgente, escríbeme y te contesto en cuanto pueda.",
     "¿Es una duda de clase? Guárdala para la próxima clase y la vemos juntos en persona, en un minuto 🙂 Si es algo urgente, adelante.",
     "Antes de escribir: lo de clase se resuelve mucho mejor en persona, en la próxima clase. Si no puede esperar, escríbeme y te leo cuando pueda 💬",
-    "Si es de clase, te lo explico en persona la próxima vez que nos veamos, que es mucho más rápido 😉 Si es urgente, escríbeme."
+    "Si es de clase, te lo explico en persona la próxima vez que nos veamos, que es mucho más rápido 😉 Si es urgente, escríbeme.",
+    "Claro. Si es una duda de clase, en persona te la resuelvo en un momento en la próxima clase. Si es urgente, escríbeme 🙂",
+    "Vale. Una cosa: lo de clase se explica mucho mejor en persona. Si no puede esperar, escríbeme y te contesto en cuanto pueda 💬",
+    "Por supuesto. Si es de clase, apúntatelo y me lo preguntas en la próxima: es más rápido. Si es urgente, adelante ✉️",
+    "Sin problema. Si es algo del temario, en clase lo vemos con ejemplos y mucho más rápido. Si es urgente, escríbeme 🙂",
+    "Claro que sí. Lo de clase, mejor en persona en la próxima clase. Lo urgente, por mensaje 💬",
+    "Vale 🙂 Si es de clase, en la próxima te lo explico en dos minutos. Si es otra cosa urgente, escríbeme."
   ],
   antesDeEscribirNoche: "Ten en cuenta que te contestaré en horario de clase 🌙",
   mejorEnClase: "¡Genial! Me lo comentas en la próxima clase y lo vemos juntos 😊",
   mejorEnClaseVarias: [
     "¡Genial! Me lo comentas en la próxima clase y lo vemos juntos en un momento 😊",
     "Perfecto. En la próxima clase, en persona, lo resolvemos rapidísimo 🙌",
-    "Hecho. Apúntatelo para que no se te olvide y me lo preguntas en clase 📝"
+    "Hecho. Apúntatelo para que no se te olvide y me lo preguntas en clase 📝",
+    "¡Bien! En clase lo vemos en dos minutos 😊",
+    "Perfecto. Tráelo apuntado y lo vemos en la próxima clase 📝",
+    "Genial. Así te lo explico con ejemplos 🙌",
+    "Muy bien. En la próxima clase me lo recuerdas, ¿vale? 😉",
+    "Perfecto 👍 En persona es mucho más fácil."
   ],
   quieroOtraVez: ["Oye, al final sí quiero escribirte", "Quiero escribirte", "Mejor te escribo 😅"],
   cambioOpinion: [
@@ -559,10 +615,19 @@ window.MENSAJES = {
   ],
   otraVezEscribir: [
     "¿Otra vez? Recuerda: si es de clase, en persona en la próxima clase es mucho más rápido 🙂 Si es urgente, escríbeme.",
-    "Claro. Si es algo de clase, lo vemos juntos en la próxima. Si es urgente, adelante 💬"
+    "Claro. Si es algo de clase, lo vemos juntos en la próxima. Si es urgente, adelante 💬",
+    "¿Otra cosa? Lo de clase, en persona; lo urgente, por mensaje 😉",
+    "Sin problema 🙂 Ya sabes: si es de clase, mejor en la próxima clase. Si es urgente, escríbeme.",
+    "Vale, otra vez 😄 Si puede esperar a clase, mejor en persona. Si no, escríbeme.",
+    "Claro. Te recuerdo: en clase te lo resuelvo más rápido. Si es urgente, adelante ✉️"
   ],
   respuestasDuda: { clase: "Vale, en la próxima clase 👍", escribir: "Es urgente, te escribo" },
-  abroMensajes: "Vale. Abre mis mensajes y busca «Alberto Sánchez Cabanillas» 👇 Te contestaré en cuanto pueda (este Alberto de aquí no lee los mensajes 😉).",
+  abroMensajes: [
+    "Vale. Abre mis mensajes y busca «Alberto Sánchez Cabanillas» 👇 Te contestaré en cuanto pueda (este Alberto de aquí no lee los mensajes 😉).",
+    "Perfecto. Busca «Alberto Sánchez Cabanillas» en los mensajes 👇 Te contestaré en cuanto pueda (este Alberto no lee mensajes 😉).",
+    "Venga. En mensajes, busca «Alberto Sánchez Cabanillas» 👇 Te leo en cuanto pueda (por aquí no me llegan 😉).",
+    "Claro. Pulsa abajo y busca «Alberto Sánchez Cabanillas» 👇 Te contesto en cuanto pueda (este Alberto virtual no lee mensajes 😉)."
+  ],
 
   /* ---------- Respiración ---------- */
   respira: {

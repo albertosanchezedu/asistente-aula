@@ -20,7 +20,7 @@
   function entre(d, a, b) { return d >= D(a) && d <= D(b); }
   function paraMi(m) { var n = m.n || "todos"; if (n === "todos" || NIVEL === "todos") return true; return [].concat(n).indexOf(NIVEL) >= 0; }
   function filtra(l) { return (l || []).filter(paraMi); }
-  var _usadas = {}, postFin = 0;
+  var _usadas = {}, postFin = 0, vecesAccion = {};
   function azarSinRepetir(l) {    // no repite hasta haber usado todas
     var k = l[0], u = _usadas[k] = _usadas[k] || [], libres = l.filter(function (x) { return u.indexOf(x) < 0; });
     if (!libres.length) { u.length = 0; libres = l.slice(); }
@@ -203,7 +203,7 @@
 
   /* ---------- registro del día (reto: 2 intentos o 1 ganado) ---------- */
   // Para reiniciar a todos la charla y el reto del día: sube este número (no toca la racha).
-  var REINICIO = 7;
+  var REINICIO = 8;
   var clave = "asistenteReto-v" + REINICIO + "-" + NIVEL, hk = hoy.getFullYear() + "-" + (hoy.getMonth() + 1) + "-" + hoy.getDate(), reg = { d: hk, intentos: 0, ganado: false, vistas: [] };
   try { var g = JSON.parse(localStorage.getItem(clave) || "null"); if (g && g.d === hk && !q.get("reset")) reg = g; } catch (e) {}
   function guarda() { try { localStorage.setItem(clave, JSON.stringify(reg)); } catch (e) {} }
@@ -413,20 +413,25 @@
     b.onclick = function () {
       abre(false); if (enJuego) return;
       var antes = ultimo;
-      if (b.dataset.a === "fechas") dice(M.fechasPide, function () {
+      vecesAccion[b.dataset.a] = (vecesAccion[b.dataset.a] || 0) + 1;
+      var repite = vecesAccion[b.dataset.a] > 1;
+      function quizas() { if (repite) alberto(azarSinRepetir(M.otraVezAccion)); }
+      if (b.dataset.a === "fechas") dice(azarSinRepetir(M.pideFechas), function () {
+        quizas();
         var l = fechasImportantes();
         alberto(azar(M.fechasMira)); cola = cola.then(function () { return espera(700); });
         if (!l.length) alberto(azar(M.fechasNada));
         else { alberto(azar(M.fechasIntro)); l.forEach(function (x) { alberto(x); }); alberto(azar(M.fechasApunta)); }
         retoma(antes);
       });
-      else if (b.dataset.a === "racha") dice(M.rachaPide, function () {
-        var nn = nRacha(), txt = M.rachaDice[0][1];
-        M.rachaDice.forEach(function (x) { if (nn >= x[0]) txt = x[1]; });
-        alberto(txt.replace("{n}", nn)); alberto(M.rachaAviso); retoma(antes);
+      else if (b.dataset.a === "racha") dice(azarSinRepetir(M.pideRacha), function () {
+        quizas();
+        var nn = nRacha(), txt = M.rachaDiceVarias[0][1];
+        M.rachaDiceVarias.forEach(function (x) { if (nn >= x[0]) txt = x[1]; });
+        alberto(azarSinRepetir(txt).replace("{n}", nn)); if (!repite) alberto(azarSinRepetir(M.rachaAvisoVarias)); retoma(antes);
       });
-      else if (b.dataset.a === "escribir") dice("Quiero escribirte por el aula virtual ✉️", function () { escribir(function () { retoma(antes); }); });
-      else dice("Necesito respirar un momento 🌬️", function () { alberto(azar(M.vamosRespirar)); respira(function () { retoma(antes); }); });
+      else if (b.dataset.a === "escribir") dice(azarSinRepetir(M.pideEscribir), function () { escribir(function () { retoma(antes); }); });
+      else dice(azarSinRepetir(M.pideRespirar), function () { quizas(); alberto(azarSinRepetir(M.vamosRespirarVarias)); respira(function () { retoma(antes); }); });
     };
   });
   /* «Fechas importantes»: solo lo que pasa en los próximos 15 días */
@@ -466,10 +471,10 @@
   function escribir(luego) {
     veces++; fin = false;
     var noche = (H >= 21 || H < 7) ? " " + M.antesDeEscribirNoche : "";
-    alberto((eligioClase ? azar(M.cambioOpinion) : veces > 1 ? azar(M.otraVezEscribir) : azar(M.antesDeEscribir)) + noche);
+    alberto((eligioClase ? azarSinRepetir(M.cambioOpinion) : veces > 1 ? azarSinRepetir(M.otraVezEscribir) : azarSinRepetir(M.antesDeEscribir)) + noche);
     ofrece([
-      { txt: M.respuestasDuda.clase, fn: function () { eligioClase = true; alberto(azar(M.mejorEnClaseVarias)); luego(); } },
-      { txt: M.respuestasDuda.escribir, fn: function () { alberto(M.abroMensajes, { link: URL_MENSAJES, txt: "Abrir mis mensajes", top: true }); luego(); } }]);
+      { txt: M.respuestasDuda.clase, fn: function () { eligioClase = true; alberto(azarSinRepetir(M.mejorEnClaseVarias)); luego(); } },
+      { txt: M.respuestasDuda.escribir, fn: function () { alberto(azarSinRepetir(M.abroMensajes), { link: URL_MENSAJES, txt: "Abrir mis mensajes", top: true }); luego(); } }]);
   }
 
   /* ---------- respiración: ocupa toda la tarjeta; el círculo no se mueve, el texto cambia suave ---------- */
@@ -493,15 +498,15 @@
         });
       });
     });
-    var T = M.trasRespirar;
+    var T = M.trasRespirarVarias;
     function sigue() {
-      alberto(T.dice);
+      alberto(azarSinRepetir(T.dice));
       function cont() { if (estabaFin && luego === despues) termina(); else luego(); }
-      ofrece([{ txt: T.teBusco, fn: function () { alberto(T.vale); cont(); } },
-              { txt: T.teEscribo, fn: function () { alberto(M.abroMensajes, { link: URL_MENSAJES, txt: "Abrir mis mensajes", top: true }); cont(); } }]);
+      ofrece([{ txt: azar(T.teBusco), fn: function () { alberto(azarSinRepetir(T.vale)); cont(); } },
+              { txt: azar(T.teEscribo), fn: function () { alberto(azarSinRepetir(M.abroMensajes), { link: URL_MENSAJES, txt: "Abrir mis mensajes", top: true }); cont(); } }]);
     }
-    alberto(T.pregunta);
-    ofrece([{ txt: T.si, fn: sigue }, { txt: T.poco, fn: sigue }]);
+    alberto(azarSinRepetir(T.pregunta));
+    ofrece([{ txt: azar(T.si), fn: sigue }, { txt: azar(T.poco), fn: sigue }]);
   }
   window.asistenteRespira = function () { var a = ultimo; respira(function () { retoma(a); }); };   // para probar
 
