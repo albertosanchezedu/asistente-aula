@@ -403,7 +403,28 @@ window.MENSAJES = {
     ]
   },
   dichoEsto: "Dicho esto… ¿seguimos? 😉",
-  listoAccion: "Listo. ¡A seguir con lo tuyo! 💪",
+  listoAccion: [
+    "Listo. ¡A seguir con lo tuyo! 💪",
+    "Hecho 👍 Sigue a tope.",
+    "Pues ya está. ¡A darle! 🚀",
+    "Aquí me tienes para lo que necesites 🙂",
+    "Perfecto. Vuelve a lo tuyo, que vas bien 💪",
+    "Apuntado ✅ ¡Venga, al lío!",
+    "Ya lo tienes. ¡Ánimo con lo que estés haciendo! 🙌",
+    "Listo. Si necesitas algo más, ya sabes dónde estoy 😉",
+    "Genial. ¡Sigue así! 🔥",
+    "Ahí lo tienes 🙂 ¡A seguir!",
+    "Hecho. Y no te olvides de beber agua 💧",
+    "Pues nada, ¡a por todas! 💪",
+    "Todo tuyo. ¡Dale caña! ⚡",
+    "Listo 😄 Sigo por aquí si me necesitas.",
+    "Perfecto. Paso a paso 👣",
+    "Ya está. ¡Que vaya genial! 🍀",
+    "Hecho 👌 Tú a lo tuyo, que yo vigilo el aula 👀",
+    "Listo. Un poquito cada día, ¿eh? 📚",
+    "Ok 👍 ¡A seguir dándolo todo!",
+    "Ya sabes: cualquier cosa, botón de Acciones 😉"
+  ],
   aitana: [
     { t: "En una de mis clases estamos ayudando a Aitana, una clienta, a abrir su tienda. 🛍️ En su Insta cuenta todo lo que aprendemos, para que no caigas en las trampas del comercio 😉",
       resp: [

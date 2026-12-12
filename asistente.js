@@ -20,6 +20,12 @@
   function entre(d, a, b) { return d >= D(a) && d <= D(b); }
   function paraMi(m) { var n = m.n || "todos"; if (n === "todos" || NIVEL === "todos") return true; return [].concat(n).indexOf(NIVEL) >= 0; }
   function filtra(l) { return (l || []).filter(paraMi); }
+  var _usadas = {};
+  function azarSinRepetir(l) {    // no repite hasta haber usado todas
+    var k = l[0], u = _usadas[k] = _usadas[k] || [], libres = l.filter(function (x) { return u.indexOf(x) < 0; });
+    if (!libres.length) { u.length = 0; libres = l.slice(); }
+    var x = libres[Math.floor(Math.random() * libres.length)]; u.push(x); return x;
+  }
   function azar(l) { return l[Math.floor(Math.random() * l.length)]; }
 
   /* ---------- nombre y saludo según la hora ---------- */
@@ -447,7 +453,7 @@
   }
   // al terminar una acción: si había una pregunta a medias, la repite; si la charla acabó, cierra
   function retoma(antes) {
-    if (fin || !antes) { termina(M.listoAccion); return; }
+    if (fin || !antes) { termina(azarSinRepetir(M.listoAccion)); return; }
     alberto(M.dichoEsto); pregunta(antes.t, antes.ops);
   }
 
