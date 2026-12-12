@@ -247,6 +247,32 @@ window.MENSAJES = {
     [10, "¡{n} días! Madre mía, eres una leyenda 🏆"],
     [20, "¡{n} días seguidos! Esto ya es otro nivel 👑"]
   ],
+  // si sigue charlando después de terminar (2.ª y 3.ª vez)
+  charlaSigue: [
+    "Cómo te gusta la charla, ¿eh? 😄 Venga, a currar.",
+    "Jajaja, ¿otra vez por aquí? ¡A seguir con lo tuyo! 💪",
+    "Tú lo que quieres es no trabajar, ¿eh? 😏 Venga, a lo tuyo.",
+    "Me encanta la charla, pero toca currar 💪",
+    "Vaya, hoy estás hablador 😄 ¡Venga, a seguir!",
+    "Esto ya parece un chat de WhatsApp 😂 ¡A currar!",
+    "¿Más? Jajaja, venga, que hay que trabajar 💪",
+    "Te veo con ganas de charla 😄 Luego seguimos, ¿vale?",
+    "Bueno, bueno… ¡a lo tuyo, que te veo! 👀",
+    "Jajaja, qué peligro tienes. ¡A currar! 💪"
+  ],
+  // si insiste mucho (4.ª vez o más)
+  charlaMucho: [
+    "Oye, que al final me van a pagar por charlar contigo 😂 ¡A currar!",
+    "Vale, ya está bien, ¿eh? 😄 ¡A trabajar!",
+    "Esto es una trampa para no trabajar y lo sé 😏",
+    "Si sigues así, mañana te pongo yo el reto doble 😂",
+    "Venga, que te estoy viendo… ¡a lo tuyo! 👀",
+    "Último aviso: ¡a currar! 😄",
+    "Me lo paso genial, pero de verdad: ¡a trabajar! 💪",
+    "¿Sabes lo que tiene que pasar ahora? Que te pongas a currar 😂",
+    "Jajaja, me rindo. Pero tú, ¡a lo tuyo! 🙌",
+    "Vale, eres el campeón de la charla. Ahora, a por la tarea 🏆"
+  ],
   // «Fechas importantes» (solo lo de los próximos 15 días)
   fechasPide: "¿Qué fechas importantes vienen? 📅",
   fechasIntro: "En los próximos 15 días:",

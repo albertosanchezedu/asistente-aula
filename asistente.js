@@ -20,7 +20,7 @@
   function entre(d, a, b) { return d >= D(a) && d <= D(b); }
   function paraMi(m) { var n = m.n || "todos"; if (n === "todos" || NIVEL === "todos") return true; return [].concat(n).indexOf(NIVEL) >= 0; }
   function filtra(l) { return (l || []).filter(paraMi); }
-  var _usadas = {};
+  var _usadas = {}, postFin = 0;
   function azarSinRepetir(l) {    // no repite hasta haber usado todas
     var k = l[0], u = _usadas[k] = _usadas[k] || [], libres = l.filter(function (x) { return u.indexOf(x) < 0; });
     if (!libres.length) { u.length = 0; libres = l.slice(); }
@@ -453,7 +453,10 @@
   }
   // al terminar una acción: si había una pregunta a medias, la repite; si la charla acabó, cierra
   function retoma(antes) {
-    if (fin || !antes) { termina(azarSinRepetir(M.listoAccion)); return; }
+    if (fin || !antes) {      // cuanto más sigue charlando después de terminar, más le «echa» Alberto (con cariño)
+      postFin++;
+      termina(azarSinRepetir(postFin <= 1 ? M.listoAccion : postFin <= 3 ? M.charlaSigue : M.charlaMucho)); return;
+    }
     alberto(M.dichoEsto); pregunta(antes.t, antes.ops);
   }
 
