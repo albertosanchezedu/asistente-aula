@@ -770,7 +770,7 @@ window.MENSAJES = {
     { t: "En una de mis clases estamos ayudando a Aitana, una clienta, a abrir su tienda. 🛍️ En su Insta cuenta todo lo que aprendemos, para que no caigas en las trampas del comercio 😉",
       resp: [
         { txt: "¿Cuál es su cuenta?", dice: "Es @aitanadesdecero. Échale un ojo antes de las próximas rebajas 😉", link: "https://www.instagram.com/aitanadesdecero/", linkTxt: "Ver su Instagram" },
-        { txt: "Ya la sigo 😎", dice: "¡Crack! Así no te engañan en las rebajas 😎" }] }
+        { txt: "Ya la sigo 😎", dice: "¡Crack! Por si acaso, te la dejo aquí: @aitanadesdecero 😉", link: "https://www.instagram.com/aitanadesdecero/", linkTxt: "Ver su Instagram" }] }
   ],
   /* respuestas del alumno a «¿Cómo vas hoy?» */
   comoTxt: { bien: "Bien 😊", regular: "Regular 😐", mal: "Uf, mal 😓" },
