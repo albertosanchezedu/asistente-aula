@@ -118,12 +118,21 @@ window.MENSAJES = {
     regular: "Hay días así. Empezamos de a poquitos y seguro que mejora 🙂",
     mal:     "Vaya… Normal, a veces cuesta. ¿Respiramos un momento juntos?"
   },
+  // retos tipo test: o = opciones, c = la correcta (empieza en 0), r = explicación corta
   retos: [
-    { t: "Mini-reto: ¿qué significa FIFO?", r: "First In, First Out: lo primero que entra es lo primero que sale. Así no se queda nada caducado en el almacén 📦" },
-    { t: "Mini-reto: ¿por qué lo más caro suele estar a la altura de tus ojos en el súper?", r: "Porque es donde más se mira. Esa zona del lineal es la que más vende 👀" },
-    { t: "Mini-reto: ¿qué es el picking?", r: "Preparar los pedidos cogiendo cada producto de su ubicación en el almacén 🛒" },
-    { t: "Mini-reto: ¿qué es el PVP?", r: "El Precio de Venta al Público: lo que pagas tú en caja 🏷️" }
+    { t: "Reto 🎯 ¿Qué significa FIFO en un almacén?", o: ["Lo primero que entra, primero sale", "Lo último que entra, primero sale", "Lo más caro sale antes"], c: 0, r: "First In, First Out: así no se queda nada caducado 📦" },
+    { t: "Reto 🎯 En el súper, ¿por qué lo más caro suele estar a la altura de los ojos?", o: ["Porque es donde más se mira", "Porque pesa menos", "Por orden alfabético"], c: 0, r: "Es la zona del lineal que más vende 👀" },
+    { t: "Reto 🎯 ¿Qué es el picking?", o: ["Preparar pedidos cogiendo cada producto", "Hacer inventario", "Colocar el escaparate"], c: 0, r: "Recoger de su ubicación lo que lleva cada pedido 🛒" },
+    { t: "Reto 🎯 ¿Qué es el PVP?", o: ["El precio que pagas en caja", "El precio al que compra la tienda", "Un tipo de descuento"], c: 0, r: "Precio de Venta al Público 🏷️" },
+    { t: "Reto 🎯 Si algo costaba 50 € y ahora 40 €, ¿qué descuento tiene?", o: ["10 %", "20 %", "25 %"], c: 1, r: "Bajan 10 € de 50 €: 10 ÷ 50 = 20 % 🧮" },
+    { t: "Reto 🎯 ¿Para qué sirve el stock de seguridad?", o: ["Para no quedarte sin producto si algo se retrasa", "Para guardar lo que no se vende", "Para las devoluciones"], c: 0, r: "Es el colchón por si la demanda sube o el proveedor se retrasa 🛟" }
   ],
+  invitaReto: ["¿Jugamos a un reto rápido? 🎯", "Oye, ¿te atreves con un reto de comercio? 😏", "Te propongo algo: un reto de 10 segundos. ¿Vamos? ⏱️"],
+  quieroReto: ["¿Jugamos a un reto? 🎯", "Ponme un reto 😏", "¿Me retas a algo? 🎯"],
+  acierto: ["¡Correcto! 🎉", "¡Toma ya! 🙌", "¡Eso es! Crack 😎"],
+  gracias: ["¡Gracias, Alberto! 🙌", "¡Vale, gracias! 😊"],
+  deNada: ["¡A ti! Que tengas un buen día 😊", "Para eso estoy. ¡Nos vemos en clase! 👋"],
+  vamosRespirar: ["Claro. Vamos a hacerlo juntos, sigue el círculo 🌬️", "Muy buena idea. Despacito, conmigo 🌬️"],
   aitana: [
     { t: "En una de mis clases estamos ayudando a Aitana, una clienta, a abrir su tienda. 🛍️ En su Insta cuenta todo lo que aprendemos, para que no caigas en las trampas del comercio 😉",
       resp: [
