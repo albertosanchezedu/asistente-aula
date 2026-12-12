@@ -1,71 +1,89 @@
-/* Asistente del aula · mismo lenguaje que el chat de «Sobre mí» de albertoideando.com */
+/* Asistente del aula · sobrio, como un chat de mensajería con la marca de Alberto.
+   Pocos colores: crema de fondo, burbujas blancas (Alberto) y azul marino (alumno). */
 @font-face{font-family:I;font-weight:400;src:url(img/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:I;font-weight:600;src:url(img/inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:B;font-weight:800;src:url(img/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
-:root{--text:#1c1c1f;--muted:#5d5d66;--line:#1c1c1f14;--navy:#2F4FA3;--orange:#EF8A3C;
-  --crystal-bg:linear-gradient(150deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.4) 55%,rgba(255,255,255,.58) 100%);
-  --crystal-edge:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.55);
-  --crystal-tint:radial-gradient(60% 120% at 100% 0%,rgba(227,216,250,.75),transparent 70%),
-    radial-gradient(50% 110% at 0% 100%,rgba(251,220,194,.65),transparent 70%),
-    radial-gradient(40% 90% at 0% 0%,rgba(207,224,203,.6),transparent 70%)}
+:root{--text:#1c1c1f;--muted:#6b6b73;--line:#1c1c1f14;--navy:#2F4FA3;--crema:#f6f5f1}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:transparent;overflow:hidden}
-body{font-family:I,Inter,system-ui,sans-serif;color:var(--text);padding:16px 22px 26px;display:flex;justify-content:center}
+body{font-family:I,Inter,system-ui,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;padding:6px 8px 18px}
 
-/* ---------- tarjeta de cristal ---------- */
-.chat{position:relative;isolation:isolate;width:100%;max-width:760px;height:100%;display:flex;flex-direction:column;border-radius:28px;overflow:hidden;
-  background:var(--crystal-tint),var(--crystal-bg);border:1px solid rgba(255,255,255,.95);
-  box-shadow:var(--crystal-edge),0 0 0 1px #1c1c1f12,0 1px 2px rgba(28,28,31,.05),0 12px 26px -16px rgba(28,28,31,.35)}
+/* ---------- tarjeta ---------- */
+.chat{position:relative;height:100%;border-radius:24px;background:var(--crema);border:1px solid var(--line);
+  box-shadow:0 1px 2px #1c1c1f0a,0 10px 24px -16px #1c1c1f40;overflow:hidden;
+  display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
 
-/* ---------- cabecera: Alberto en el centro ---------- */
-.head{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 16px 6px;text-align:center}
-.av{position:relative;width:54px;height:54px}
-.av video{width:54px;height:54px;border-radius:50%;object-fit:cover;display:block;background:#fff;cursor:pointer;
-  border:2px solid #fff;box-shadow:0 0 0 1.5px var(--navy),0 6px 14px -8px #1c1c1f66}
-.hoja{all:unset;position:absolute;right:-8px;bottom:-4px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
-  background:#fff;font-size:12px;box-shadow:0 0 0 1px #1c1c1f14,0 3px 8px -3px #1c1c1f66;transition:transform .2s}
-.hoja:hover{transform:scale(1.12)}
-.hoja:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.nom{font:600 15px/1.1 I,sans-serif;letter-spacing:-.01em}
-.est{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted)}
-.est i{width:7px;height:7px;border-radius:50%;background:#34c759}
+/* ---------- Alberto, a la izquierda ---------- */
+.yo-alb{grid-row:1/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-right:1px solid var(--line)}
+.av{width:72px;height:72px;border-radius:50%;object-fit:cover;display:block;background:#fff;cursor:pointer;
+  border:3px solid #fff;box-shadow:0 6px 16px -8px #1c1c1f59}
+.nom{margin-top:-10px;position:relative;padding:5px 14px;border-radius:999px;background:#fff;font:600 14px/1 I,sans-serif;
+  box-shadow:0 0 0 1px var(--line),0 4px 10px -6px #1c1c1f40}
+
+/* ---------- botón real para escribir (arriba a la derecha) ---------- */
+.esc{grid-column:2;grid-row:1;justify-self:end;margin:12px 14px 0;display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;
+  background:#fff;color:var(--text);text-decoration:none;font:600 13.5px/1 I,sans-serif;cursor:pointer;border:0;
+  box-shadow:0 0 0 1px var(--line),0 6px 14px -8px #1c1c1f4d;transition:box-shadow .2s,transform .2s}
+.esc:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #1c1c1f26,0 10px 18px -10px #1c1c1f66}
+.esc svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.esc:focus-visible,.r:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 
 /* ---------- conversación ---------- */
-.vp{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 42%);mask-image:linear-gradient(to bottom,transparent 0,#000 42%)}
+.vp{position:relative;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%)}
 .vp::-webkit-scrollbar{display:none}
-.msgs{list-style:none;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:100%;padding:8px 18px 8px}
-.msg{max-width:82%}
+.msgs{list-style:none;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-height:100%;padding:10px 18px 6px}
+.msg{max-width:78%;display:flex}
 .msg--in{align-self:flex-start}
-.msg--out{align-self:flex-end;margin-top:4px}
-.bubble{padding:8px 13px;border-radius:18px;font-size:14.5px;line-height:1.4}
-.msg--in .bubble{background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 2px rgba(28,28,31,.05),0 4px 14px -8px rgba(28,28,31,.18);border-bottom-left-radius:6px}
-.msg--out .bubble{background:var(--navy);color:#fff;border-bottom-right-radius:6px}
-.msg .bubble{animation:pop .45s cubic-bezier(.22,.61,.36,1) both}
+.msg--out{align-self:flex-end}
+.msg--in+.msg--out,.msg--out+.msg--in{margin-top:7px}
+.bubble{padding:8px 13px;border-radius:18px;font:400 14.5px/1.4 I,sans-serif}
+.msg--in .bubble{background:#fff;box-shadow:0 0 0 1px var(--line)}
+.msg--out .bubble{background:var(--navy);color:#fff}
+.msg--in:last-child .bubble,.msg--in:has(+.msg--out) .bubble{border-bottom-left-radius:6px}
+.msg--out:last-child .bubble,.msg--out:has(+.msg--in) .bubble{border-bottom-right-radius:6px}
+.msg .bubble{animation:pop .4s cubic-bezier(.22,.61,.36,1) both}
 .msg--in .bubble{transform-origin:bottom left}.msg--out .bubble{transform-origin:bottom right}
-@keyframes pop{from{opacity:0;transform:scale(.92) translateY(8px)}}
-.typing{display:inline-flex;gap:4px;padding:11px 13px;background:#fff;border:1px solid var(--line);border-radius:18px 18px 18px 6px}
-.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.5;animation:dot 1s infinite}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(6px)}}
+.typing{display:inline-flex;gap:4px;padding:11px 13px;background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:18px 18px 18px 6px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.45;animation:dot 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{opacity:1}}
 
-/* respiración dentro de una burbuja */
-.resp{display:flex;align-items:center;gap:12px}
-.circ{flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eef6ec,#9DB59A);box-shadow:0 0 0 5px #9db59a2e;
-  transform:scale(.55);transition:transform 4s ease-in-out}
-.circ.in{transform:scale(1)}.circ.in2{transform:scale(1.15);transition-duration:2s}.circ.hold{transform:scale(1.15);transition-duration:.3s}.circ.out{transform:scale(.55);transition-duration:6s}
+/* ---------- respuestas: lo que puedes contestarle (fuera de los mensajes) ---------- */
+.resps{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;padding:4px 18px 14px;min-height:50px;align-items:center}
+.r{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff;color:var(--text);
+  font:600 13.5px/1.1 I,sans-serif;box-shadow:0 0 0 1px var(--line),0 4px 10px -8px #1c1c1f59;transition:box-shadow .2s,transform .15s;
+  animation:pop .35s cubic-bezier(.22,.61,.36,1) both}
+.r:hover{transform:translateY(-1px);box-shadow:0 0 0 1px #1c1c1f2e,0 8px 14px -10px #1c1c1f73}
+.r.emo{font-size:18px;padding:6px 12px}
+.r.prim{background:var(--navy);color:#fff;box-shadow:0 6px 14px -8px #2f4fa3b3}
+.r .fl{opacity:.7}
 
-/* ---------- respuestas (lo que puedes contestar a Alberto) ---------- */
-.resps{flex:none;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:6px 14px 14px;min-height:50px}
-.r{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:999px;font:600 13.5px/1.2 I,sans-serif;
-  color:var(--navy);background:#ffffffd9;box-shadow:inset 0 0 0 1.5px #2f4fa359,0 4px 12px -8px #1c1c1f66;transition:background .2s,transform .15s,color .2s;
-  animation:pop .4s cubic-bezier(.22,.61,.36,1) both}
-.r:hover{background:var(--navy);color:#fff;transform:translateY(-1px)}
-.r:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.r.emo{font-size:18px;padding:5px 12px}
-.r.osc{background:var(--navy);color:#fff;box-shadow:0 6px 14px -8px #2f4fa3}
-.r.osc:hover{background:#243f86}
-.r svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- modo respiración: ocupa toda la tarjeta ---------- */
+.resp{position:absolute;inset:0;z-index:5;display:none;flex-direction:row;align-items:center;justify-content:center;gap:40px;background:var(--crema);padding:16px 80px}
+.resp .txt{display:grid;gap:8px;max-width:46ch}
+.resp.on{display:flex;animation:fade .4s ease both}
+@keyframes fade{from{opacity:0}}
+.resp .circ{flex:none;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffffff,#dfe8f6 55%,#b9c8e6);
+  box-shadow:0 0 0 10px #2f4fa310,0 0 0 22px #2f4fa308;transform:scale(.5);transition:transform 4s ease-in-out}
+.resp .circ.in{transform:scale(.88)}.resp .circ.in2{transform:scale(1);transition-duration:2s}.resp .circ.hold{transform:scale(1);transition-duration:.3s}.resp .circ.out{transform:scale(.5);transition-duration:6s}
+.resp .rt{font:600 19px/1.35 I,sans-serif;min-height:2.7em}
+.resp .vu{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.resp .salir{position:absolute;top:12px;right:14px}
 
-@media (prefers-reduced-motion:reduce){.msg .bubble,.r,.typing i{animation:none}.circ{transition:none}}
-@media (max-width:560px){body{padding:12px 12px 22px}.msg{max-width:90%}.bubble{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.msg .bubble,.r,.typing i,.resp.on{animation:none}.resp .circ{transition:none}}
+
+/* ---------- móvil ---------- */
+@media (max-width:560px){
+  body{padding:4px 4px 16px}
+  .chat{grid-template-columns:76px minmax(0,1fr)}
+  .av{width:50px;height:50px;border-width:2px}
+  .nom{font-size:12px;padding:4px 9px;margin-top:-8px}
+  .esc{margin:10px 10px 0;padding:7px 11px;font-size:12.5px}
+  .msgs{padding:8px 12px 4px}
+  .msg{max-width:90%}
+  .bubble{font-size:14px;padding:7px 11px}
+  .resps{padding:4px 12px 12px}
+  .resp{padding:16px 20px;gap:18px}.resp .circ{width:96px;height:96px}.resp .rt{font-size:15px}
+}
