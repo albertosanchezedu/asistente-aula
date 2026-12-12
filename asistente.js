@@ -188,8 +188,10 @@
   function sigueViva(r) { if (!r.ult) return false; var dd = dias(D(r.ult), hoy); return dd === 0 || dd === 1 || (dd <= 3 && hoy.getDay() === 1); }
   function pintaSub(anima) {
     var r = leeRacha(), n = sigueViva(r) ? r.n : 0;
-    sub.textContent = n >= 1 ? "🔥 Racha: " + n + (n === 1 ? " día" : " días") : DIAS[hoy.getDay()] + ", " + hoy.getDate() + " " + MESES[hoy.getMonth()];
-    if (anima) { sub.classList.remove("sube"); void sub.offsetWidth; sub.classList.add("sube"); }
+    var rc = document.getElementById("racha");
+    sub.textContent = DIAS[hoy.getDay()] + ", " + hoy.getDate() + " " + MESES[hoy.getMonth()];
+    rc.textContent = n >= 1 ? "🔥 " + n + (n === 1 ? " día de racha" : " días de racha") : "¡Empieza tu racha! 🔥";
+    if (anima) { rc.classList.remove("sube"); void rc.offsetWidth; rc.classList.add("sube"); }
   }
   function sumaRacha() {
     var r = leeRacha(), hoyS = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0") + "-" + String(hoy.getDate()).padStart(2, "0");
