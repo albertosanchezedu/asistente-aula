@@ -297,7 +297,7 @@ window.MENSAJES = {
     "Jajaja, ¿quieres comprobar si rebota? Spoiler: poco 😂"
   ],
   cabeza30: [
-    "¿Y dale con la cabeza, eh? Déjala quieta, quillo 😂",
+    "¿Y dale con la cabeza, eh? Déjala quieta, chiquillo 😂",
     "Treinta toques ya… ¿no tienes nada mejor que hacer? 😏",
     "Acho, la cabeza ya la tengo plana del todo 🥞",
     "Vale, has ganado: me rindo 🏳️ Jajaja",
@@ -313,7 +313,7 @@ window.MENSAJES = {
     "Acho, ¿te pago para que pares? 💸",
     "Treinta veces… Esto lo cuento mañana en clase 😏",
     "Mi cabeza ya ha pedido la baja, jajaja 🤒",
-    "Ya está bien, quillo. ¡Que soy tu profe, no un antiestrés! 😂",
+    "Ya está bien, chiquillo. ¡Que soy tu profe, no un antiestrés! 😂",
     "Récord desbloqueado: aplastacabezas oficial 🏅",
     "Acho, que me la vas a dejar como un palé 📦",
     "Vale, me has encontrado el secreto. Ahora, ¡a trabajar! 😄"
