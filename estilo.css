@@ -123,7 +123,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
   .av{width:44px;height:44px}
   .nom{font-size:17px}
   .blanco .alb{border-right:0;border-bottom:1px solid var(--line)}
-  .menu{position:absolute;top:-52px;right:12px}
+  .menu{top:8px;right:8px}
   .mbtn span{display:none}
   .mbtn{padding:0 10px}
   .msgs{padding:12px 14px 8px}
@@ -203,3 +203,18 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .nv-superior .chat,.nv-medio .chat,.nv-basica .chat{background:linear-gradient(160deg,var(--m1),var(--m2));border:1px solid var(--mb);box-shadow:inset 0 1px 0 #ffffff80,0 10px 22px -14px #1c1c1f40}
 .nv-superior .der,.nv-medio .der,.nv-basica .der{border-color:var(--mb);box-shadow:0 1px 0 #fff inset,0 6px 18px -12px #1c1c1f59}
 .nv-superior .alb,.nv-medio .alb,.nv-basica .alb{box-shadow:0 0 0 1px #c9602233,inset 0 1px 0 #ffffff59,0 6px 18px -12px #a8460fa6}
+
+/* ---------- pastilla de Alberto con el color de la portada de cada nivel ---------- */
+.nv-superior .alb{background:radial-gradient(120% 70% at 30% 0%,#ffffff2e,transparent 70%),linear-gradient(170deg,#3a5cb6,#2f4fa3 50%,#1e3472)}
+.nv-medio .alb{background:radial-gradient(120% 70% at 30% 0%,#ffffff33,transparent 70%),linear-gradient(170deg,#f29a52,#e8762b 50%,#c9473a)}
+.nv-basica .alb{background:radial-gradient(120% 70% at 30% 0%,#ffffff33,transparent 70%),linear-gradient(170deg,#aec5ab,#8fa98c 50%,#58795a)}
+.nv-superior .alb{box-shadow:0 0 0 1px #1e347233,inset 0 1px 0 #ffffff40,0 6px 18px -12px #1e3472b3}
+.nv-basica .alb{box-shadow:0 0 0 1px #58795a33,inset 0 1px 0 #ffffff59,0 6px 18px -12px #58795ab3}
+.nv-superior .nom,.nv-basica .nom{text-shadow:0 1px 8px #0b173a40}
+.alb .tx{display:flex;flex-direction:column;align-items:center;gap:6px}
+.sub{font:600 11.5px/1 I,sans-serif;color:#fff;padding:5px 10px;border-radius:999px;background:#ffffff2e;border:1px solid #ffffff4d;white-space:nowrap;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sub:empty{display:none}
+.sub.sube{animation:subPop .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes subPop{from{transform:scale(.6);opacity:0}}
+@media (max-width:620px){.alb .tx{align-items:flex-start;gap:4px}.sub{font-size:11px;padding:4px 8px}}

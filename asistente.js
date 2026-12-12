@@ -182,6 +182,23 @@
   var clave = "asistenteReto", hk = hoy.getFullYear() + "-" + (hoy.getMonth() + 1) + "-" + hoy.getDate(), reg = { d: hk, intentos: 0, ganado: false, vistas: [] };
   try { var g = JSON.parse(localStorage.getItem(clave) || "null"); if (g && g.d === hk && !q.get("reset")) reg = g; } catch (e) {}
   function guarda() { try { localStorage.setItem(clave, JSON.stringify(reg)); } catch (e) {} }
+  /* racha de retos superados (días de clase seguidos; el fin de semana no la rompe) */
+  var sub = document.getElementById("sub"), DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"], MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  function leeRacha() { try { return JSON.parse(localStorage.getItem("asistenteRachaReto") || "null") || { n: 0 }; } catch (e) { return { n: 0 }; } }
+  function sigueViva(r) { if (!r.ult) return false; var dd = dias(D(r.ult), hoy); return dd === 0 || dd === 1 || (dd <= 3 && hoy.getDay() === 1); }
+  function pintaSub(anima) {
+    var r = leeRacha(), n = sigueViva(r) ? r.n : 0;
+    sub.textContent = n >= 1 ? "🔥 Racha: " + n + (n === 1 ? " día" : " días") : DIAS[hoy.getDay()] + ", " + hoy.getDate() + " " + MESES[hoy.getMonth()];
+    if (anima) { sub.classList.remove("sube"); void sub.offsetWidth; sub.classList.add("sube"); }
+  }
+  function sumaRacha() {
+    var r = leeRacha(), hoyS = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0") + "-" + String(hoy.getDate()).padStart(2, "0");
+    if (r.ult === hoyS) return;
+    r.n = sigueViva(r) ? r.n + 1 : 1; r.ult = hoyS;
+    try { localStorage.setItem("asistenteRachaReto", JSON.stringify(r)); } catch (e) {}
+    pintaSub(true);
+  }
+  pintaSub(false);
   function hecho() { return reg.ganado || reg.intentos >= 2; }
 
   /* ---------- tras la respuesta del alumno: invitar al reto o cerrar ---------- */
@@ -251,7 +268,7 @@
     else termina(M.finDia);
   }
   function gana() {
-    para(); pend = null; estado(""); reg.ganado = true; guarda();
+    para(); pend = null; estado(""); reg.ganado = true; guarda(); setTimeout(sumaRacha, 1200);
     anilloHace("gana"); destello("oro", "🏆 ¡3 de 3!"); premio();
     cola = cola.then(function () { return espera(1600); });
     salJuego();
