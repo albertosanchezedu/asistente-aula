@@ -22,6 +22,12 @@ window.CALENDARIO = {
   // Festivos sueltos (nacionales, autonómicos y local de Coslada)
   festivos: ["2026-10-12", "2026-11-02", "2026-12-07", "2026-12-08", "2027-06-14"],
 
+  // Exámenes que pone el profe en cada grupo. Alberto los cuenta en «Fechas importantes»
+  // (solo los de los próximos 15 días). nivel: "basica" | "medio" | "superior"
+  // Ejemplo: { nivel: "medio", grupo: "1.º B", modulo: "Técnicas de almacén", fecha: "2026-12-17" },
+  examenesGrupo: [
+  ],
+
   porNivel: {
     gmgs: {
       // sesiones de evaluación (2.º y 1.º)
@@ -35,10 +41,7 @@ window.CALENDARIO = {
         { desde: "2027-06-09", hasta: "2027-06-16", extra: true }    // extraordinaria
       ],
       ffe: ["2027-02-01", "2027-03-02", "2027-04-27"],              // inicios de prácticas (FFE)
-      proyecto: { inicio: "2026-10-01", fin: ["2027-02-26", "2027-05-21"] },
-      convalidaciones: { desde: "2026-09-15", hasta: "2026-09-30" },
-      renuncia: "2027-04-30",
-      reclamaciones: [["2027-06-02", "2027-06-04"], ["2027-06-08", "2027-06-10"], ["2027-06-21", "2027-06-23"]]
+      proyecto: { inicio: "2026-10-01", fin: ["2027-02-26", "2027-05-21"] }
     },
     gb: {
       evaluaciones: [
@@ -51,9 +54,7 @@ window.CALENDARIO = {
         { desde: "2027-06-09", hasta: "2027-06-16", extra: true }
       ],
       ffe: ["2027-04-06", "2027-04-13"],
-      proyecto: { inicio: "2026-10-01", fin: ["2027-04-02", "2027-04-09"] },
-      renuncia: "2027-04-30",
-      reclamaciones: [["2027-06-04", "2027-06-07"], ["2027-06-09", "2027-06-11"], ["2027-06-21", "2027-06-23"]]
+      proyecto: { inicio: "2026-10-01", fin: ["2027-04-02", "2027-04-09"] }
     }
   }
 };

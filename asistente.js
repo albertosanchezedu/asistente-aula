@@ -71,9 +71,6 @@
       if (cerca(NV.proyecto.inicio, 3, 3)) add(M.proyectoInicio, 8);
       (NV.proyecto.fin || []).forEach(function (f) { var x = dias(hoy, D(f)); if (x >= 1 && x <= 7) add(M.proyectoFin, 6); });
     }
-    if (NV.convalidaciones && entre(hoy, NV.convalidaciones.desde, NV.convalidaciones.hasta)) add(M.convalidaciones, 5);
-    if (NV.renuncia) { var xr = dias(hoy, D(NV.renuncia)); if (xr >= 0 && xr <= 10) add(M.renuncia, 6); }
-    (NV.reclamaciones || []).forEach(function (r) { if (entre(hoy, r[0], r[1])) add(M.reclamaciones, 8); });
   }
 
   // Navidad (1 dic – 6 ene)
@@ -235,8 +232,14 @@
   var menu = document.getElementById("menu"), seg = document.getElementById("seg"), tbar = document.getElementById("tbar"), aviso = document.getElementById("aviso");
   var enJuego = false, tJ, fJ, n = 0, tanda = [];
   function azarSemilla(s) { return function () { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function poolPreguntas() {
+    var B = window.PREGUNTAS || {};
+    var l = NIVEL === "basica" ? [B.general, B.basica] : NIVEL === "superior" ? [B.medio, B.superior] : [B.general, B.medio];
+    return [].concat.apply([], l.map(function (x) { return x || []; }));
+  }
+  var POOL = null;
   function preguntasDelDia() {
-    var P = window.PREGUNTAS, N = P.length, k = 0, x = new Date(D(C.inicioCurso));
+    var P = poolPreguntas(), N = P.length, k = 0, x = new Date(D(C.inicioCurso));
     while (x < hoy) { if (lectivo(x)) k++; x.setDate(x.getDate() + 1); }      // nº de día lectivo del curso
     if (!lectivo(hoy)) k += 500 + hoy.getDate();                              // fines de semana y festivos: otra tanda
     var ini = k * 6, ciclo = Math.floor(ini / N), r = azarSemilla(ciclo * 7919 + (NIVEL === "basica" ? 1 : NIVEL === "medio" ? 2 : 3));
@@ -249,7 +252,7 @@
     reg.intentos++; guarda();
     var hoyP = preguntasDelDia(), r2 = Math.random;
     tanda = (reg.intentos === 1 ? hoyP.slice(0, 3) : hoyP.slice(3, 6)).map(function (i) {
-      var p = window.PREGUNTAS[i], ops = [p[1], p[2], p[3]].sort(function () { return r2() - .5; });
+      var p = (POOL = POOL || poolPreguntas())[i], ops = [p[1], p[2], p[3]].sort(function () { return r2() - .5; });
       return { t: p[0], o: ops, c: ops.indexOf(p[1]) };
     });
     n = 0; enJuego = true; rapido = true; ultimo = null;
@@ -372,7 +375,13 @@
     b.onclick = function () {
       abre(false); if (enJuego) return;
       var antes = ultimo;
-      if (b.dataset.a === "racha") dice(M.rachaPide, function () {
+      if (b.dataset.a === "fechas") dice(M.fechasPide, function () {
+        var l = fechasImportantes();
+        if (!l.length) alberto(M.fechasNada);
+        else { alberto(M.fechasIntro); l.forEach(function (x) { alberto(x); }); }
+        retoma(antes);
+      });
+      else if (b.dataset.a === "racha") dice(M.rachaPide, function () {
         var nn = nRacha(), txt = M.rachaDice[0][1];
         M.rachaDice.forEach(function (x) { if (nn >= x[0]) txt = x[1]; });
         alberto(txt.replace("{n}", nn)); alberto(M.rachaAviso); retoma(antes);
@@ -381,6 +390,29 @@
       else dice("Necesito respirar un momento 🌬️", function () { alberto(azar(M.vamosRespirar)); respira(function () { retoma(antes); }); });
     };
   });
+  /* «Fechas importantes»: solo lo que pasa en los próximos 15 días */
+  function fd(s) { var d = D(s); return DIAS[d.getDay()] + " " + d.getDate() + " " + MESES[d.getMonth()]; }
+  function falta(s) { var x = dias(hoy, D(s)); return x === 0 ? " (hoy)" : x === 1 ? " (mañana)" : " (en " + x + " días)"; }
+  function fechasImportantes() {
+    var out = [], lim = 15;
+    function pronto(s) { var x = dias(hoy, D(s)); return x >= 0 && x <= lim; }
+    function solapa(a, b) { return dias(hoy, D(b)) >= 0 && dias(hoy, D(a)) <= lim; }
+    var NOMV = { navidad: "🎄 Vacaciones de Navidad", febrero: "🙌 Puente de febrero", primavera: "🌸 Vacaciones de Semana Santa", verano: "☀️ Vacaciones de verano" };
+    (C.examenesGrupo || []).filter(function (e) { return (e.nivel === NIVEL || NIVEL === "todos") && pronto(e.fecha); })
+      .sort(function (a, b) { return D(a.fecha) - D(b.fecha); })
+      .forEach(function (e) { out.push("📝 Si eres de " + e.grupo + ": examen de " + e.modulo + " el " + fd(e.fecha) + falta(e.fecha)); });
+    (NV.examenes || []).forEach(function (e) { if (solapa(e.desde, e.hasta)) out.push("📝 Exámenes de la convocatoria " + (e.extra ? "extraordinaria" : "ordinaria") + ": del " + fd(e.desde) + " al " + fd(e.hasta)); });
+    (NV.evaluaciones || []).forEach(function (e) { var js = e.juntas.filter(pronto); if (js.length) out.push("📋 Sesiones de evaluación: " + js.map(fd).join(" y ") + ". Las notas, poco después"); });
+    (NV.ffe || []).forEach(function (f) { if (pronto(f)) out.push("💼 Empiezan prácticas en empresa (FFE): " + fd(f) + falta(f)); });
+    ((NV.proyecto || {}).fin || []).forEach(function (f) { if (pronto(f)) out.push("🧩 Fin del Proyecto intermodular: " + fd(f) + falta(f)); });
+    (C.festivos || []).forEach(function (f) { if (pronto(f)) out.push("📌 Festivo, no hay clase: " + fd(f) + falta(f)); });
+    (C.vacaciones || []).forEach(function (v) {
+      if (entre(hoy, v.desde, v.hasta)) out.push((NOMV[v.nombre] || "Vacaciones") + ": estás de vacaciones hasta el " + fd(v.hasta));
+      else if (pronto(v.desde)) out.push((NOMV[v.nombre] || "Vacaciones") + ": del " + fd(v.desde) + " al " + fd(v.hasta) + falta(v.desde));
+    });
+    if (pronto(C.finClases)) out.push("🏁 Último día de clase: " + fd(C.finClases) + falta(C.finClases));
+    return out;
+  }
   // al terminar una acción: si había una pregunta a medias, la repite; si la charla acabó, cierra
   function retoma(antes) {
     if (fin || !antes) { termina(M.listoAccion); return; }
@@ -446,7 +478,8 @@
     lista.querySelectorAll(".bubble,.blink").forEach(function (b) { b.style.animation = "none"; });
     vp.scrollTop = vp.scrollHeight;
     cola = cola.then(function () { return espera(500); });
-    alberto(azar(M.recarga));
+    var libre = !lectivo(hoy), fr = H < 6.5 || H >= 21 ? "noche" : H < 14.5 ? "manana" : "tarde";
+    alberto(azar(M.recarga[libre ? "finde" + fr.charAt(0).toUpperCase() + fr.slice(1) : fr]));
     if (hecho()) termina(); else despues();
   } else {
     alberto(saludo);

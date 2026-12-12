@@ -3,12 +3,19 @@
    ---------------------------------------------------------------------
    Formato: [pregunta, respuesta correcta, incorrecta, incorrecta]
    (las opciones se barajan al mostrarse).
-   Cada día lectivo usa 6 preguntas seguidas (3 del 1.er intento y 3 de
-   la revancha), todos los alumnos del mismo nivel las mismas. Cuando se
-   acaba el banco vuelve a empezar con otro orden, así no se repiten días.
-   Se pueden añadir preguntas al final sin tocar nada más.
+   Bancos: general (comercio para todos), basica (FPB Servicios
+   Comerciales), medio (GM Actividades Comerciales) y superior (mezcla de
+   Gestión de Ventas y Espacios Comerciales, Transporte y Logística,
+   Comercio Internacional y Marketing y Publicidad).
+   Qué banco usa cada nivel:  básica = general + basica
+                              medio  = general + medio
+                              superior = medio + superior
+   Cada día lectivo usa 6 preguntas (3 del 1.er intento y 3 de la
+   revancha), las mismas para todo el nivel. Al acabar el banco vuelve a
+   empezar con otro orden. Se pueden añadir preguntas sin tocar nada más.
    ===================================================================== */
-window.PREGUNTAS = [
+window.PREGUNTAS = window.PREGUNTAS || {};
+window.PREGUNTAS.general = [
   // ---------- almacén y logística ----------
   ["¿Qué significa FIFO en un almacén?", "Lo primero que entra, sale primero", "Lo último que entra, sale primero", "Lo más caro sale antes"],
   ["¿Qué es el picking?", "Preparar pedidos cogiendo productos", "Hacer inventario", "Montar el escaparate"],

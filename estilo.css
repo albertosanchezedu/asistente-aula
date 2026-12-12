@@ -220,3 +220,14 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .racha.sube{animation:subPop .6s cubic-bezier(.34,1.56,.64,1)}
 @keyframes subPop{from{transform:scale(.6);opacity:0}}
 @media (max-width:620px){.alb .tx{display:grid;grid-template-columns:auto auto;justify-items:start;align-items:center;gap:4px 8px}.nom{grid-column:1/3}.sub{font-size:11px;padding:4px 8px}}
+
+/* ---------- menú compacto (caben más acciones) ---------- */
+.mpanel{width:238px;padding:5px;margin-top:6px}
+.mi{gap:9px;padding:6px 8px;border-radius:12px}
+.mi i{width:28px;height:28px;border-radius:9px}
+.mi i svg{width:15px;height:15px}
+.mi b{font-size:13px;line-height:1.15}
+.mi small{font-size:11px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi span{min-width:0}
+.mi:nth-child(4) i{background:#edf5ec;color:#4f7a52}
+.menu.on .mi:nth-child(4){transition-delay:.26s,.26s,.26s}
