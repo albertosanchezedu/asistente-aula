@@ -6,64 +6,112 @@
 :root{--text:#1c1c1f;--muted:#5d5d66;--line:#1c1c1f14;--navy:#2F4FA3;--orange:#E8762B}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:transparent;overflow:hidden}
-body{font-family:I,Inter,system-ui,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;padding:6px 12px 30px}
+body{padding:6px 12px 30px;font-family:I,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
-/* ---------- tarjeta con los halos de la web ---------- */
-.chat{position:relative;height:100%;border-radius:28px;overflow:hidden;isolation:isolate;
-  background:
-    radial-gradient(38% 90% at 8% 10%,rgba(207,224,203,.5),transparent 70%),
-    radial-gradient(34% 100% at 96% 20%,rgba(227,216,250,.5),transparent 70%),
-    radial-gradient(40% 80% at 55% 115%,rgba(251,220,194,.45),transparent 70%),
-    #f6f5f1;
-  border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 0 0 1px #1c1c1f12,0 10px 22px -14px #1c1c1f40;
+/* ---------- tarjeta ---------- */
+.chat{position:relative;height:100%;border-radius:28px;overflow:hidden;isolation:isolate;background:#fff;
+  border:1px solid #fff;box-shadow:0 0 0 1px #1c1c1f12,0 10px 22px -14px #1c1c1f40;
   display:grid;grid-template-columns:168px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 
-/* ---------- Alberto (izquierda) con divisor ---------- */
-.alb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-right:1px solid #1c1c1f14;
-  background:linear-gradient(180deg,#ffffff40,#ffffff14)}
+/* ---------- Alberto: panel naranja de la marca ---------- */
+.alb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#fff;
+  background:radial-gradient(120% 70% at 30% 0%,#f6a768,transparent 70%),linear-gradient(170deg,#ef8a3c,#e2702a)}
+.blanco .alb{color:var(--text);background:#fff;border-right:1px solid var(--line)}
 .anillo{position:relative;width:112px;height:112px;border-radius:50%;padding:5px;background:#fff;
-  box-shadow:0 0 0 2px var(--navy),0 12px 26px -14px #1c1c1f73}
-.anillo.habla{animation:late-azul 1.4s ease-in-out infinite}
-@keyframes late-azul{50%{box-shadow:0 0 0 2px var(--navy),0 0 0 8px #2f4fa31f,0 12px 26px -14px #1c1c1f73}}
+  box-shadow:0 0 0 2px var(--navy),0 14px 26px -12px #7a3510a6}
+.anillo.habla{animation:late 1.4s ease-in-out infinite}
+@keyframes late{50%{box-shadow:0 0 0 2px var(--navy),0 0 0 8px #ffffff59,0 14px 26px -12px #7a3510a6}}
 .av{width:102px;height:102px;border-radius:50%;object-fit:cover;display:block;background:#fff}
-.nom{font:800 20px/1 B,sans-serif;letter-spacing:-.03em}
+.nom{font:800 20px/1 B,sans-serif;letter-spacing:-.03em;text-shadow:0 1px 8px #a8460f40}
+.blanco .nom{text-shadow:none}
 
-/* ---------- derecha: arriba lo que dice Alberto, abajo las acciones ---------- */
-.der{display:flex;flex-direction:column;min-width:0;min-height:0}
+/* ---------- derecha ---------- */
+.der{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
+/* mensajes: aquí van los halos de la web */
 .vp{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 24px);mask-image:linear-gradient(to bottom,transparent 0,#000 24px)}
+  background:
+    radial-gradient(40% 90% at 6% 10%,rgba(207,224,203,.55),transparent 70%),
+    radial-gradient(36% 100% at 98% 8%,rgba(227,216,250,.55),transparent 70%),
+    radial-gradient(45% 80% at 55% 112%,rgba(251,220,194,.5),transparent 70%),#f6f5f1;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22px);mask-image:linear-gradient(to bottom,transparent 0,#000 22px)}
 .vp::-webkit-scrollbar{display:none}
-.msgs{list-style:none;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-height:100%;padding:14px 22px 12px}
-.msg{max-width:min(92%,720px);display:flex;align-self:flex-start}
+.msgs{list-style:none;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;min-height:100%;padding:16px 22px 12px}
+.msg{max-width:min(88%,700px);display:flex;flex-direction:column;align-items:flex-start;align-self:flex-start}
 .bubble{padding:8px 13px;border-radius:18px;font:400 14.5px/1.4 I,sans-serif;
-  background:linear-gradient(150deg,#ffffffeb,#ffffffc2);border:1px solid #fffffff2;box-shadow:inset 0 1px 0 #fff,0 1px 2px #1c1c1f0a,0 6px 16px -12px #1c1c1f47}
-.msg:last-child .bubble{border-bottom-left-radius:6px}
+  background:linear-gradient(150deg,#ffffffeb,#ffffffc7);border:1px solid #fffffff2;box-shadow:inset 0 1px 0 #fff,0 1px 2px #1c1c1f0a,0 6px 16px -12px #1c1c1f47}
 .msg .bubble{animation:pop .42s cubic-bezier(.22,.61,.36,1) both;transform-origin:bottom left}
+.msg.yo{align-self:flex-end;align-items:flex-end}
+.msg.yo .bubble{background:var(--navy);color:#fff;border-color:var(--navy);border-bottom-right-radius:6px;transform-origin:bottom right;box-shadow:0 8px 18px -12px #2f4fa3cc}
+.msg:not(.yo)+.msg.yo,.msg.yo+.msg:not(.yo){margin-top:5px}
+.blink{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 12px 7px 14px;border-radius:999px;background:#1c1c1f;color:#fff;
+  font:600 13px/1 I,sans-serif;text-decoration:none;box-shadow:0 8px 16px -10px #1c1c1fb3;animation:pop .42s .1s cubic-bezier(.22,.61,.36,1) both}
+.blink svg{width:14px;height:14px}
+.blink:hover{background:#000}
 @keyframes pop{from{opacity:0;transform:scale(.92) translateY(8px)}}
 .typing{display:inline-flex;gap:4px;padding:11px 13px;background:#fff;border-radius:18px 18px 18px 6px;box-shadow:0 6px 16px -12px #1c1c1f47}
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.45;animation:dot 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{opacity:1}}
 
-/* barra de acciones separada (al estilo de las sugerencias de una app de chat) */
-.barra{flex:none;display:flex;align-items:center;gap:8px;padding:10px 18px;border-top:1px solid #1c1c1f14;background:#ffffff59;
-  overflow-x:auto;scrollbar-width:none;min-height:58px}
-.barra::-webkit-scrollbar{display:none}
-.chip{all:unset;flex:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px 0 12px;border-radius:999px;
-  font:600 13.5px/1 I,sans-serif;color:var(--text);background:linear-gradient(150deg,#ffffffe6,#ffffffa6);
-  border:1px solid #1c1c1f1a;box-shadow:inset 0 1px 0 #fff,0 4px 12px -8px #1c1c1f59;transition:transform .18s,background .2s,border-color .2s;
+/* ---------- menú «Acciones» (arriba a la derecha) ---------- */
+.menu{position:absolute;top:12px;right:14px;z-index:3;display:flex;flex-direction:column;align-items:flex-end}
+.mbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px 0 12px;border-radius:999px;
+  font:600 13px/1 I,sans-serif;color:var(--text);background:#ffffffb8;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
+  border:1px solid #1c1c1f17;box-shadow:inset 0 1px 0 #fff,0 6px 16px -10px #1c1c1f66;transition:background .2s,box-shadow .2s}
+.mbtn:hover,.menu.on .mbtn{background:#fff;box-shadow:inset 0 1px 0 #fff,0 10px 22px -12px #1c1c1f80}
+.mbtn:focus-visible,.mi:focus-visible,.env:focus-visible,.op:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.mbtn svg{width:16px;height:16px;color:var(--orange)}
+.mbtn .chev{width:14px;height:14px;color:var(--muted);transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.menu.on .chev{transform:rotate(180deg)}
+.mpanel{margin-top:8px;width:248px;padding:6px;border-radius:20px;background:#ffffffe0;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid #fff;box-shadow:0 0 0 1px #1c1c1f12,0 18px 40px -18px #1c1c1f80;
+  transform-origin:top right;opacity:0;transform:translateY(-8px) scale(.9);clip-path:inset(0 0 100% 0 round 20px);visibility:hidden;
+  transition:opacity .25s ease,transform .4s cubic-bezier(.22,.61,.36,1),clip-path .4s cubic-bezier(.22,.61,.36,1),visibility 0s .4s}
+.menu.on .mpanel{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 20px);visibility:visible;transition-delay:0s}
+.mi{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:14px;
+  opacity:0;transform:translateY(-4px);transition:background .2s,opacity .25s,transform .35s cubic-bezier(.22,.61,.36,1)}
+.menu.on .mi{opacity:1;transform:none}
+.menu.on .mi:nth-child(1){transition-delay:.08s,.08s,.08s}.menu.on .mi:nth-child(2){transition-delay:.14s,.14s,.14s}
+.mi:hover{background:#1c1c1f0d}
+.mi i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#fdeee2;color:var(--orange)}
+.mi:nth-child(2) i{background:#eef2fb;color:var(--navy)}
+.mi i svg{width:18px;height:18px}
+.mi b{display:block;font:600 13.5px/1.2 I,sans-serif}
+.mi small{display:block;font:400 12px/1.3 I,sans-serif;color:var(--muted)}
+
+/* ---------- caja de respuesta tipo WhatsApp ---------- */
+.comp{flex:none;display:flex;align-items:center;gap:8px;padding:9px 14px 9px 16px;border-top:1px solid var(--line);background:#fff}
+.campo{position:relative;flex:1;min-width:0;height:42px;display:flex;align-items:center;border-radius:999px;background:#f3f2ee;border:1px solid #1c1c1f12;
+  padding:0 6px 0 16px;transition:background .25s,border-color .25s}
+.campo.lista{background:#fff;border-color:#2f4fa359}
+.sug{display:none;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;margin-left:-10px;padding:2px 0}
+.sug::-webkit-scrollbar{display:none}
+.campo.elige .sug{display:flex}
+.op{all:unset;flex:none;cursor:pointer;height:30px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:#fff;
+  border:1px solid #1c1c1f1f;font:600 13px/1 I,sans-serif;box-shadow:0 2px 6px -4px #1c1c1f59;transition:border-color .2s,transform .2s,background .2s;
   animation:sube .35s cubic-bezier(.22,.61,.36,1) both}
+.op:hover{border-color:var(--navy);color:var(--navy);transform:translateY(-1px)}
 @keyframes sube{from{opacity:0;transform:translateY(6px)}}
-.chip:hover{transform:translateY(-1px);background:#fff;border-color:#1c1c1f2e}
-.chip:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
-.chip svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.chip.prim{background:#1c1c1f;color:#fff;border-color:#1c1c1f;box-shadow:inset 0 1px 0 #ffffff26,0 8px 16px -10px #1c1c1fb3}
-.chip.prim:hover{background:#000}
-.chip.resp-ctx{color:var(--navy);border-color:#2f4fa366;background:#eef2fbd9}
-.chip.emo{font-size:19px;padding:0 13px}
-.chip.volver{padding:0 12px;color:var(--muted)}
-.barra .sep{flex:none;width:1px;height:22px;background:#1c1c1f1f;margin:0 2px}
-.barra .q{flex:none;font-size:12.5px;color:var(--muted);margin-right:2px}
+.esc{display:none;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 14.5px/1 I,sans-serif}
+.campo.lista .esc{display:block}
+.esc::after{content:"";display:inline-block;width:1.5px;height:1.05em;margin-left:1px;vertical-align:-2px;background:var(--navy);animation:cur 1s steps(1) infinite}
+@keyframes cur{50%{opacity:0}}
+.ph{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 14px/1 I,sans-serif;color:#8d8d96}
+.campo.elige .ph,.campo.lista .ph{display:none}
+.borra{all:unset;cursor:pointer;display:none;place-items:center;width:28px;height:28px;border-radius:50%;color:var(--muted);flex:none}
+.borra svg{width:15px;height:15px}
+.borra:hover{background:#1c1c1f0d}
+.campo.lista .borra{display:grid}
+.env{all:unset;flex:none;cursor:pointer;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#e6e5e1;color:#a5a5ad;
+  transition:background .25s,color .25s,transform .2s,box-shadow .25s}
+.env svg{width:19px;height:19px;margin:1px 2px 0 0}
+.env:disabled{cursor:default}
+.env.lista{background:var(--navy);color:#fff;box-shadow:0 8px 18px -8px #2f4fa3e6;animation:llama 1.6s ease-in-out infinite}
+.env.lista:hover{transform:scale(1.06)}
+@keyframes llama{50%{box-shadow:0 8px 18px -8px #2f4fa3e6,0 0 0 6px #2f4fa31f}}
+.env.vuela svg{animation:vuela .5s cubic-bezier(.5,0,.75,0) both}
+@keyframes vuela{to{transform:translate(18px,-18px);opacity:0}}
 
 /* ---------- respiración: ocupa toda la tarjeta ---------- */
 .resp{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;gap:40px;padding:16px 80px;
@@ -78,22 +126,26 @@ body{font-family:I,Inter,system-ui,sans-serif;color:var(--text);-webkit-font-smo
 .resp .rt{font:800 22px/1.2 B,sans-serif;letter-spacing:-.02em;min-height:2.4em}
 .resp .salir{position:absolute;top:14px;right:16px}
 
-@media (prefers-reduced-motion:reduce){.msg .bubble,.chip,.typing i,.resp.on,.anillo.habla{animation:none}.resp .circ{transition:none}}
+.resp .salir{all:unset;cursor:pointer;position:absolute;top:14px;right:16px;height:34px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid #1c1c1f1a;font:600 13px/34px I,sans-serif}
+@media (prefers-reduced-motion:reduce){.msg .bubble,.op,.blink,.typing i,.resp.on,.anillo.habla,.env.lista,.esc::after{animation:none}.resp .circ,.mpanel,.mi{transition:none}}
 
-/* ---------- móvil: Alberto arriba en horizontal, divisor debajo ---------- */
+/* ---------- móvil: Alberto arriba en horizontal ---------- */
 @media (max-width:620px){
   body{padding:4px 8px 26px}
   .chat{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
-  .alb{flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 14px;border-right:0;border-bottom:1px solid #1c1c1f14}
-  .anillo{width:48px;height:48px;padding:2px;box-shadow:0 0 0 1.5px var(--navy),0 6px 14px -8px #1c1c1f73}
+  .alb{flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 14px}
+  .anillo{width:48px;height:48px;padding:2px;box-shadow:0 0 0 1.5px var(--navy),0 6px 14px -8px #7a3510a6}
   .av{width:44px;height:44px}
   .nom{font-size:17px}
-  .msgs{padding:10px 14px 8px}
+  .blanco .alb{border-right:0;border-bottom:1px solid var(--line)}
+  .menu{position:absolute;top:-52px;right:12px}
+  .mbtn span{display:none}
+  .mbtn{padding:0 10px}
+  .msgs{padding:12px 14px 8px}
+  .msg{max-width:92%}
   .bubble{font-size:14px;padding:7px 12px}
-  .barra{padding:8px 10px;min-height:52px;gap:5px}
-  .barra .sep{display:none}
-  .chip{height:36px;font-size:12.5px;padding:0 11px 0 9px;gap:6px}
-  .chip svg{width:15px;height:15px}
+  .comp{padding:8px 10px}
+  .mpanel{width:min(248px,calc(100vw - 40px))}
   .resp{flex-direction:column;gap:14px;padding:16px 20px;text-align:center}
   .resp .circ{width:84px;height:84px;box-shadow:0 0 0 8px #ffffff80,0 0 0 16px #ffffff40}
   .resp .rt{font-size:15px;min-height:2.6em}

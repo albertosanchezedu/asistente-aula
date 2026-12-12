@@ -125,7 +125,18 @@ window.MENSAJES = {
     { t: "Mini-reto: ¿qué es el PVP?", r: "El Precio de Venta al Público: lo que pagas tú en caja 🏷️" }
   ],
   aitana: [
-    { t: "¿Conoces a Aitana? Está montando su tienda y cuenta en sus reels cosas de comercio que verás en clase ✨", acciones: [{ txt: "Ver a @aitanadesdecero", link: "https://www.instagram.com/aitanadesdecero/" }] }
+    { t: "En una de mis clases estamos ayudando a Aitana, una clienta, a abrir su tienda. 🛍️ En su Insta cuenta todo lo que aprendemos, para que no caigas en las trampas del comercio 😉",
+      resp: [
+        { txt: "¿Cuál es su cuenta?", dice: "Es @aitanadesdecero. Échale un ojo antes de las próximas rebajas 😉", link: "https://www.instagram.com/aitanadesdecero/", linkTxt: "Ver su Instagram" },
+        { txt: "Ya la sigo 😎", dice: "¡Crack! Así no te la cuelan en las rebajas 😎" }] }
+  ],
+  /* respuestas del alumno a «¿Cómo vas hoy?» */
+  comoTxt: { bien: "Bien 😊", regular: "Regular 😐", mal: "Uf, mal 😓" },
+  // a los 3 intercambios Alberto cierra la charla (el alumno puede seguir usando «Acciones»)
+  cierre: [
+    "Bueno, hasta aquí la charla de hoy. ¡A trabajar! 💪",
+    "Venga, que ya está bien de charla 😄 ¡Manos a la obra!",
+    "Me encanta hablar contigo, pero toca currar. ¡Ánimo! 🚀"
   ],
   racha: "Llevas {n} días seguidos entrando. Eso es constancia de la buena 🔥",
 
@@ -150,7 +161,8 @@ window.MENSAJES = {
   quieroOtraVez: ["Oye, al final sí quiero escribirte", "Quiero escribirte", "Mejor te escribo 😅"],
   cambioOpinion: ["¡Anda! ¿Has cambiado de opinión? 😄 Sin problema, escríbeme y te leo.", "Jajaja, vale, vale. Si no puede esperar a clase, adelante 😉", "¿Al final sí? Tranquilo, para eso estoy. Escríbeme 💬"],
   otraVezEscribir: ["¿Otra vez por aquí? Dime, que te leo 🙂", "Claro. Si es algo cortito, recuerda que en clase lo vemos al momento. Si no, adelante 💬"],
-  respuestasDuda: { clase: "Mejor en clase", escribir: "Escribir ahora" },
+  respuestasDuda: { clase: "Mejor en clase 👍", escribir: "Es importante, escribo ya" },
+  abroMensajes: "¡Vale! Aquí tienes mis mensajes. Te leo 👇",
 
   /* ---------- Respiración ---------- */
   respira: {

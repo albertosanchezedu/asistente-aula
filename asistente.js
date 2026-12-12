@@ -102,18 +102,24 @@
     return (ultimo = m);
   }
 
-  /* ---------- lo que dice Alberto (arriba) ---------- */
-  var vp = document.getElementById("vp"), lista = document.getElementById("msgs"), barra = document.getElementById("barra");
+  /* ---------- mensajes ---------- */
+  var vp = document.getElementById("vp"), lista = document.getElementById("msgs");
   var cola = Promise.resolve(), anillo = document.getElementById("anillo");
+  var FLECHA = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   function abajo() { vp.scrollTo({ top: vp.scrollHeight, behavior: reduce ? "auto" : "smooth" }); }
-  function burbuja(texto) {
-    var li = document.createElement("li"); li.className = "msg";
-    var b = document.createElement("div"); b.className = "bubble"; b.textContent = texto;
-    li.appendChild(b); lista.appendChild(li);
-    while (lista.children.length > 24) lista.removeChild(lista.firstChild);
+  function espera(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
+  function burbuja(texto, yo, enlace) {
+    var li = document.createElement("li"); li.className = "msg" + (yo ? " yo" : "");
+    var b = document.createElement("div"); b.className = "bubble"; b.textContent = texto; li.appendChild(b);
+    if (enlace) {
+      var a = document.createElement("a"); a.className = "blink"; a.href = enlace.link;
+      a.target = enlace.top ? "_top" : "_blank"; if (!enlace.top) a.rel = "noopener";
+      a.innerHTML = "<span></span>" + FLECHA; a.firstChild.textContent = enlace.txt; li.appendChild(a);
+    }
+    lista.appendChild(li);
+    while (lista.children.length > 30) lista.removeChild(lista.firstChild);
     abajo();
   }
-  function espera(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
   // Trocea un texto largo en mensajes cortos (por frases)
   function trozos(t) {
     var fr = t.match(/[^.!?…]+(?:[.!?…]+|$)(?:\s*[\u{1F300}-\u{1FAFF}☀-➿️‍]+)*/gu) || [t], out = [], cur = "";
@@ -121,113 +127,145 @@
     if (cur) out.push(cur);
     return out;
   }
-  function alberto(texto) {
-    trozos(texto).forEach(function (tr) {
+  function alberto(texto, enlace) {
+    var tr = trozos(texto);
+    tr.forEach(function (t, i) {
       cola = cola.then(function () {
         var li = document.createElement("li"); li.className = "msg"; anillo.classList.add("habla");
         li.innerHTML = '<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>'; lista.appendChild(li); abajo();
-        return espera(Math.min(1400, 450 + tr.length * 12)).then(function () { lista.removeChild(li); burbuja(tr); return espera(220); })
-          .then(function () { anillo.classList.remove("habla"); });
+        return espera(Math.min(1400, 450 + t.length * 12)).then(function () {
+          lista.removeChild(li); burbuja(t, false, i === tr.length - 1 ? enlace : null); return espera(220);
+        }).then(function () { anillo.classList.remove("habla"); });
       });
     });
     return cola;
   }
 
-  /* ---------- barra de acciones (abajo) ---------- */
-  var IC = {
-    msg: '<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A2.5 2.5 0 0 1 4 13.5z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg>',
-    viento: '<svg viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h8"/></svg>',
-    resp: '<svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>',
-    volver: '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
-    ext: '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>'
-  };
-  function chip(o, i) {
-    var el = document.createElement(o.link ? "a" : "button");
-    el.className = "chip" + (o.cls ? " " + o.cls : ""); el.style.animationDelay = (i * 0.06) + "s";
-    el.innerHTML = (o.ic ? IC[o.ic] : "") + "<span></span>" + (o.link ? IC.ext : "");
-    el.querySelector("span").textContent = o.txt;
-    if (o.link) { el.href = o.link; el.target = o.top ? "_top" : "_blank"; if (!o.top) el.rel = "noopener"; }
-    else { el.type = "button"; el.onclick = o.fn; }
-    return el;
+  /* ---------- caja de respuesta (tipo WhatsApp): eliges, se escribe sola y envías ---------- */
+  var campo = document.getElementById("campo"), sug = document.getElementById("sug"), esc = document.getElementById("esc"),
+      ph = document.getElementById("ph"), env = document.getElementById("env"), borra = document.getElementById("borra");
+  var pend = null, sel = null, tE, MAX = 3, charlas = 0, fin = false;
+  function estado(cls, texto) {
+    campo.className = "campo" + (cls ? " " + cls : ""); ph.textContent = texto || "";
+    env.disabled = cls !== "lista"; env.classList.toggle("lista", cls === "lista");
   }
-  var ctx = null;   // respuestas posibles al último mensaje de Alberto
-  function pinta(lista) { barra.innerHTML = ""; lista.forEach(function (o, i) { if (o === "|") { var s = document.createElement("span"); s.className = "sep"; barra.appendChild(s); } else barra.appendChild(chip(o, i)); }); }
-  function acciones() {
+  function ofrece(ops) {
+    pend = ops; sel = null;
     cola.then(function () {
-      var l = [{ txt: "Escríbeme", ic: "msg", fn: escribir }, { txt: "Respirar", ic: "viento", fn: respira }];
-      if (ctx) l.push("|", { txt: "Responder", ic: "resp", cls: "resp-ctx", fn: function () { opciones(ctx); } });
-      pinta(l);
+      if (pend !== ops) return;
+      sug.innerHTML = "";
+      ops.forEach(function (o, i) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "op"; b.textContent = o.txt;
+        b.style.animationDelay = (i * 0.07) + "s"; b.onclick = function () { elegir(o); }; sug.appendChild(b);
+      });
+      sug.scrollLeft = 0; estado("elige");
     });
   }
-  function opciones(ops) { cola.then(function () { pinta([{ txt: "", ic: "volver", cls: "volver", fn: acciones }].concat(ops)); barra.firstChild.setAttribute("aria-label", "Volver"); }); }
-  function despues(texto) { ctx = null; alberto(texto); acciones(); }
+  function elegir(o) {
+    sel = o; clearInterval(tE); esc.textContent = ""; estado("lista");
+    var k = 0, t = Array.from(o.txt);
+    if (reduce) { esc.textContent = o.txt; return; }
+    tE = setInterval(function () { esc.textContent += t[k++] || ""; if (k >= t.length) clearInterval(tE); }, 28);
+  }
+  borra.onclick = function () { clearInterval(tE); sel = null; estado("elige"); };
+  env.onclick = function () {
+    if (!sel) return;
+    var o = sel; clearInterval(tE); pend = null; sel = null;
+    env.classList.add("vuela"); setTimeout(function () { env.classList.remove("vuela"); }, 500);
+    burbuja(o.txt, true); estado("", "Alberto está escribiendo…");
+    cola = cola.then(function () { return espera(350); });
+    o.fn();
+  };
+  function termina() { fin = true; pend = null; cola.then(function () { estado("fin", "Hasta aquí la charla de hoy 👋"); }); }
 
-  /* qué se puede responder a cada mensaje (solo si tiene sentido) */
-  function cuenta(m) {
-    alberto(m.t); ctx = null;
-    if (m.r) ctx = [
-      { txt: "Ni idea 🤔", fn: function () { despues(m.r); } },
-      { txt: "¡Lo sé! 💡", fn: function () { despues("A ver si coincide… " + m.r); } }];
-    else if (m.acciones && m.acciones.some(function (a) { return a.accion === "como"; }))
-      ctx = m.acciones.map(function (a) { return { txt: a.txt, cls: "emo", fn: function () { comoVas(a.valor); } }; });
-    else {
-      var rs = [];
-      (m.resp || []).forEach(function (r) { rs.push({ txt: r.txt, fn: function () { despues(r.dice); } }); });
-      (m.acciones || []).forEach(function (a) {
-        if (a.link) rs.push({ txt: a.txt, link: a.link });
-        else if (a.accion === "respira") rs.push({ txt: "Vale, respiramos", fn: respira });
-      });
-      if (rs.length) ctx = rs;
-    }
-    acciones();
+  /* respuesta de Alberto a algo que has enviado; a las 3 cierra la charla */
+  function responde(texto, enlace) {
+    alberto(texto, enlace); charlas++;
+    if (charlas >= MAX) { alberto(azar(M.cierre)); termina(); }
+    else cola = cola.then(function () { return espera(900); }).then(siguiente);
+  }
+
+  /* qué se puede contestar a cada mensaje */
+  function opsDe(m) {
+    if (m.r) return [
+      { txt: "Ni idea 🤔", fn: function () { responde(m.r); } },
+      { txt: "¡Lo sé! 💡", fn: function () { responde("¡A ver si coincide! " + m.r); } }];
+    if (m.acciones && m.acciones.some(function (a) { return a.accion === "como"; }))
+      return m.acciones.map(function (a) { return { txt: M.comoTxt[a.valor] || a.txt, fn: function () { comoVas(a.valor); } }; });
+    var ops = [];
+    (m.resp || []).forEach(function (r) {
+      ops.push({ txt: r.txt, fn: function () { responde(r.dice, r.link ? { link: r.link, txt: r.linkTxt || "Abrir" } : null); } });
+    });
+    (m.acciones || []).forEach(function (a) {
+      if (a.accion === "respira") {
+        ops.push({ txt: "Vale, respiramos 🌬️", fn: function () { charlas++; respira(true); } });
+        ops.push({ txt: "Estoy bien, gracias", fn: function () { responde("¡Genial! Mucho ánimo 💪"); } });
+      } else if (a.link) ops.push({ txt: a.txt, fn: function () { responde("Aquí lo tienes 👇", { link: a.link, txt: a.txt }); } });
+    });
+    return ops;
   }
   function comoVas(v) {
-    ctx = null; alberto(M.respuestasComo[v]);
-    if (v === "mal") ctx = [{ txt: "Vale, respiramos", fn: respira }, { txt: "Ahora no", fn: function () { despues("Vale. Aquí estoy si me necesitas 🙂"); } }];
-    if (ctx) opciones(ctx); else acciones();
+    if (v !== "mal") { responde(M.respuestasComo[v]); return; }
+    alberto(M.respuestasComo.mal); charlas++;
+    ofrece([{ txt: "Vale, respiramos 🌬️", fn: function () { respira(true); } },
+            { txt: "Ahora no", fn: function () { responde("Vale. Aquí estoy si me necesitas 🙂"); } }]);
+  }
+  function cuenta(m) {
+    usados.push(m); alberto(m.t);
+    var ops = opsDe(m);
+    if (ops.length) ofrece(ops);
+    else cola = cola.then(function () { return espera(1100); }).then(siguiente);   // sin respuesta posible: saca otro tema
+  }
+  // siguiente tema con respuesta (no repite)
+  var usados = [];
+  function siguiente() {
+    if (fin) return;
+    var pool = [].concat(filtra(M.como), filtra(M.retos), filtra(M.aitana));
+    // de los temas del día, solo los de una lista que aún no ha salido (para no repetir «exámenes» dos veces)
+    candidatos.forEach(function (c) {
+      if (c[0].some(function (m) { return usados.indexOf(m) >= 0; })) return;
+      c[0].forEach(function (m) { if (opsDe(m).length) pool.push(m); });
+    });
+    pool = pool.filter(function (m) { return usados.indexOf(m) < 0; });
+    if (!pool.length) { alberto(azar(M.cierre)); termina(); return; }
+    cuenta(azar(pool));
   }
 
-  /* «Escríbeme»: antes de abrir la mensajería, el paso amable (y reacciona si cambias de opinión) */
+  /* ---------- menú «Acciones» ---------- */
+  var menu = document.getElementById("menu"), mbtn = document.getElementById("mbtn");
+  function abre(on) { menu.classList.toggle("on", on); mbtn.setAttribute("aria-expanded", on); }
+  mbtn.onclick = function (e) { e.stopPropagation(); abre(!menu.classList.contains("on")); };
+  document.addEventListener("click", function (e) { if (!menu.contains(e.target)) abre(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") abre(false); });
+  window.addEventListener("blur", function () { abre(false); });
+  menu.querySelectorAll(".mi").forEach(function (b) {
+    b.onclick = function () { abre(false); if (b.dataset.a === "escribir") escribir(); else respira(false); };
+  });
+  // al terminar una acción, vuelve a lo que estaba pendiente
+  function retoma(antes) {
+    if (fin) termina();
+    else if (antes) ofrece(antes);
+    else cola = cola.then(siguiente);
+  }
+
+  /* «Escribir a Alberto»: el paso amable antes de abrir la mensajería (y reacciona si cambias de opinión) */
   var veces = 0, eligioClase = false;
   function escribir() {
-    veces++;
+    var antes = pend; veces++;
     var noche = (H >= 21 || H < 7) ? " " + M.antesDeEscribirNoche : "";
     alberto((eligioClase ? azar(M.cambioOpinion) : veces > 1 ? azar(M.otraVezEscribir) : azar(M.antesDeEscribir)) + noche);
-    ctx = [
-      { txt: M.respuestasDuda.clase, fn: function () { eligioClase = true; despues(azar(M.mejorEnClaseVarias)); } },
-      { txt: M.respuestasDuda.escribir, link: URL_MENSAJES, top: true, cls: "prim" }];
-    opciones(ctx);
+    ofrece([
+      { txt: M.respuestasDuda.clase, fn: function () { eligioClase = true; alberto(azar(M.mejorEnClaseVarias)); retoma(antes); } },
+      { txt: M.respuestasDuda.escribir, fn: function () { alberto(M.abroMensajes, { link: URL_MENSAJES, txt: "Abrir mis mensajes", top: true }); retoma(antes); } }]);
   }
-
-  /* ---------- respiración: ocupa toda la tarjeta ---------- */
-  var capa = document.getElementById("resp"), circ = document.getElementById("circ"), rt = document.getElementById("rt"), vu = document.getElementById("vu"), tR;
-  function respira() {
-    barra.innerHTML = ""; ctx = null;
-    cola = cola.then(function () {
-      return espera(500).then(function () {
-        return new Promise(function (fin) {
-          var R = M.respira, i = 0, v = 0;
-          capa.classList.add("on"); circ.className = "circ";
-          function cerrar() { clearTimeout(tR); capa.classList.remove("on"); fin(); }
-          document.getElementById("salir").onclick = cerrar;
-          (function paso() {
-            if (v >= R.vueltas) { cerrar(); return; }
-            var s = R.pasos[i]; circ.className = "circ " + s.fase; rt.textContent = s.txt; vu.textContent = (v + 1) + " de " + R.vueltas;
-            tR = setTimeout(function () { i++; if (i >= R.pasos.length) { i = 0; v++; } paso(); }, reduce ? 1500 : s.s * 1000);
-          })();
-        });
-      });
-    });
-    alberto(M.respira.final); acciones();
-  }
-
-  window.asistenteRespira = respira;   // para probar
 
   /* ---------- avatar: tocar para otra cosa; quieto si se pide menos movimiento ---------- */
   var av = document.getElementById("av");
   if (reduce) { av.removeAttribute("autoplay"); av.pause(); }
 
   /* ---------- arranque ---------- */
+  if (q.get("alb") === "blanco") document.documentElement.classList.add("blanco");
+  estado("", "Alberto está escribiendo…");
   alberto(saludo);
   cuenta(elige());
 })();
