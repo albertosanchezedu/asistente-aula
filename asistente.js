@@ -124,7 +124,7 @@
   function trozos(t) {
     var fr = t.match(/[^.!?…]+(?:[.!?…]+|$)(?:\s*[\u{1F300}-\u{1FAFF}☀-➿️‍]+)*/gu) || [t], out = [], cur = "";
     fr.forEach(function (f) { f = f.trim(); if (!f) return; if (cur && (cur + " " + f).length > 80) { out.push(cur); cur = f; } else cur = cur ? cur + " " + f : f; });
-    if (cur) out.push(cur);
+    if (cur) { if (out.length && cur.length < 22) out[out.length - 1] += " " + cur; else out.push(cur); }
     return out;
   }
   function alberto(texto, enlace) {
@@ -145,8 +145,12 @@
   var campo = document.getElementById("campo"), sug = document.getElementById("sug"), esc = document.getElementById("esc"),
       ph = document.getElementById("ph"), env = document.getElementById("env"), borra = document.getElementById("borra");
   var pend = null, sel = null, tE, MAX = 3, charlas = 0, fin = false;
+  var der = document.querySelector(".der");
   function estado(cls, texto) {
-    campo.className = "campo" + (cls ? " " + cls : ""); ph.textContent = texto || "";
+    campo.className = "campo" + (cls ? " " + cls : ""); ph.textContent = texto || (cls === "elige" ? "Elige una respuesta ↑" : "");
+    if (cls === "elige") { sug.classList.remove("fuera"); der.classList.add("consug"); }
+    else if (cls === "lista") sug.classList.add("fuera");
+    else { sug.innerHTML = ""; der.classList.remove("consug"); }
     env.disabled = cls !== "lista"; env.classList.toggle("lista", cls === "lista");
   }
   function ofrece(ops) {
@@ -167,12 +171,12 @@
     if (reduce) { esc.textContent = o.txt; return; }
     tE = setInterval(function () { esc.textContent += t[k++] || ""; if (k >= t.length) clearInterval(tE); }, 28);
   }
-  borra.onclick = function () { clearInterval(tE); sel = null; estado("elige"); };
+  borra.onclick = function () { clearInterval(tE); sel = null; esc.textContent = ""; estado("elige"); };
   env.onclick = function () {
     if (!sel) return;
     var o = sel; clearInterval(tE); pend = null; sel = null;
     env.classList.add("vuela"); setTimeout(function () { env.classList.remove("vuela"); }, 500);
-    burbuja(o.txt, true); estado("", "Alberto está escribiendo…");
+    burbuja(o.txt, true); estado("", "Alberto está escribiendo…"); esc.textContent = "";
     cola = cola.then(function () { return espera(350); });
     o.fn();
   };
@@ -214,7 +218,7 @@
     usados.push(m); alberto(m.t);
     var ops = opsDe(m);
     if (ops.length) ofrece(ops);
-    else cola = cola.then(function () { return espera(1100); }).then(siguiente);   // sin respuesta posible: saca otro tema
+    else ofrece([{ txt: "Cuéntame algo más 💬", fn: siguiente }]);   // sin respuesta posible: tú decides si seguir
   }
   // siguiente tema con respuesta (no repite)
   var usados = [];
