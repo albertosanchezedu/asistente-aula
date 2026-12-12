@@ -94,18 +94,107 @@ window.MENSAJES = {
     { t: "Esta mañana me han adelantado 85 furgonetas de reparto… Yo creo que no eran todas de paquetería. Los renos están haciendo horas extra 🦌✨" },
     { t: "Anoche los elfos me reorganizaron el almacén de casa por colores. Precioso… pero no encuentro las llaves 🧝" },
     { t: "Los Reyes Magos llevan siglos haciendo la logística más difícil del mundo: todas las casas en una noche y sin GPS 👑🐪" },
-    { t: "Papá Noel tiene el mejor control de stock del planeta: sabe exactamente qué regalo va a cada casa 🎅📦" }
+    { t: "Papá Noel tiene el mejor control de stock del planeta: sabe exactamente qué regalo va a cada casa 🎅📦" },
+    { t: "He visto a un elfo haciendo inventario con una lista de dos metros. FIFO navideño 🧝📋" },
+    { t: "Los renos no tienen tacógrafo, pero seguro que alguien les controla las horas de conducción 🦌⏱️" },
+    { t: "La carta a los Reyes es el pedido más importante del año. Con plazo de entrega fijo y sin devoluciones 👑✉️" },
+    { t: "En Navidad las tiendas cambian el escaparate más veces que nunca. Y cada uno cuenta una historia 🎄" }
   ],
 
   /* ---------- Fechas comerciales (curiosidad de temporada) ---------- */
+  // Épocas comerciales del año (humor de comercio y logística). Las fechas están en asistente.js
   comerciales: {
-    rebajasInvierno: [{ t: "Empiezan las rebajas. ¿Sabías que muchas tiendas cambian el escaparate de noche, para que por la mañana parezca otra? 🛍️" }],
-    sanValentin:     [{ t: "Se acerca San Valentín: fíjate en cuántos escaparates se vuelven rojos de golpe. Eso también es planificación ❤️" }],
-    diaLibro:        [{ t: "Día del Libro: las librerías sacan las mesas a la calle porque lo que se ve, se vende 📚" }],
-    rebajasVerano:   [{ t: "Rebajas de verano. Truco de profesional: los carteles de descuento se colocan para que los veas antes que la prenda 😉" }],
-    vueltaCole:      [{ t: "Vuelta al cole: las tiendas preparan esta campaña desde primavera. La logística siempre va meses por delante 🎒" }],
-    halloween:       [{ t: "Halloween: en pocas semanas, los lineales pasan de la vuelta al cole a las calabazas. Y luego… turrones 🎃" }],
-    blackFriday:     [{ t: "Black Friday: algunos almacenes multiplican sus pedidos varias veces en un solo día. Imagínate el picking 📦⚡" }]
+    reyes: [
+      { t: "Los Reyes Magos han hecho el reparto más grande del año sin un solo albarán. Yo con un pedido de clase ya me lío 👑📦" },
+      { t: "Dicen que los camellos de los Reyes van más rápido que algunas mensajerías. Y sin seguimiento online 🐪" },
+      { t: "Los Reyes no fallan ni una dirección. Ya quisiera más de un repartidor 👑" }
+    ],
+    devoluciones: [
+      { t: "Semana de cambios y devoluciones: las tiendas reciben de vuelta casi tanto como vendieron. Logística inversa a tope 🔄" },
+      { t: "¿Te regalaron algo que no era tu talla? Ese ticket regalo vale oro estos días 🎁" },
+      { t: "Estos días los probadores están llenos… de gente cambiando los regalos de Reyes 😅" }
+    ],
+    rebajasInvierno: [
+      { t: "Empiezan las rebajas. ¿Sabías que muchas tiendas cambian el escaparate de noche, para que por la mañana parezca otra? 🛍️" },
+      { t: "Rebajas: fíjate en que la etiqueta debe mostrar el precio anterior y el nuevo. Si no, ojo 👀🏷️" },
+      { t: "En rebajas, los artículos más rebajados suelen estar al fondo. Así recorres toda la tienda 😉" },
+      { t: "Los carteles rojos de rebajas no son casualidad: el rojo llama la atención y da sensación de urgencia 🔴" }
+    ],
+    cuestaEnero: [
+      { t: "La cuesta de enero: el mes más largo del año para los bolsillos. Las tiendas lo saben y por eso alargan las rebajas 📉" },
+      { t: "En enero muchas tiendas hacen inventario. Contar todo lo que queda después de Navidad… ¡qué fiesta! 📋" }
+    ],
+    carnaval: [
+      { t: "Se acerca Carnaval: los disfraces aparecen en los lineales de golpe y desaparecen igual de rápido. Campaña relámpago 🎭" },
+      { t: "Carnaval es la pesadilla del stock: si no vendes el disfraz esta semana, se queda un año en el almacén 🎭📦" }
+    ],
+    sanValentin: [
+      { t: "Se acerca San Valentín: fíjate en cuántos escaparates se vuelven rojos de golpe. Eso también es planificación ❤️" },
+      { t: "Las floristerías venden en San Valentín lo que en semanas normales. Imagina la previsión de compras 🌹" },
+      { t: "San Valentín: los bombones aparecen junto a la caja. Compra por impulso de manual 🍫" }
+    ],
+    primavera: [
+      { t: "Cambio de temporada: los escaparates pasan de abrigos a colores claros aunque aún haga frío. La moda siempre va por delante 🌼" },
+      { t: "En primavera las tiendas de moda cambian el escaparate antes que el tiempo. Si esperas al calor, llegas tarde ☀️" }
+    ],
+    consumidor: [
+      { t: "15 de marzo: Día de los Derechos del Consumidor. Recuerda: garantía de 3 años y 14 días para devolver lo que compras online 🛡️" },
+      { t: "Hoy toca acordarse de los derechos del consumidor: si una tienda no te da la hoja de reclamaciones, está fallando ⚖️" }
+    ],
+    diaPadre: [
+      { t: "Se acerca el Día del Padre: corbatas, colonias y gadgets aparecen en la entrada de todas las tiendas. Campaña clásica 🎁" },
+      { t: "Día del Padre: los comercios preparan packs regalo para que no tengas que pensar. Eso también es marketing 😉" }
+    ],
+    diaMadre: [
+      { t: "Se acerca el Día de la Madre: floristerías, perfumerías y joyerías se preparan como si fuera Navidad 💐" },
+      { t: "Día de la Madre: fíjate en cuántos escaparates hablan de emociones y no de precio. Marketing emocional en estado puro 💐" }
+    ],
+    diaLibro: [
+      { t: "Día del Libro: las librerías sacan las mesas a la calle porque lo que se ve, se vende 📚" },
+      { t: "23 de abril: las librerías venden en un día lo que en semanas. Y muchas con un 10 % de descuento 📚" }
+    ],
+    medioAmbiente: [
+      { t: "Día del Medio Ambiente: cada vez más tiendas usan embalaje reciclado y menos plástico. La logística también puede ser verde 🌱" },
+      { t: "¿Sabías que una buena ruta de reparto ahorra kilómetros y CO₂? La logística verde también vende 🌍" }
+    ],
+    rebajasVerano: [
+      { t: "Las rebajas de verano están al caer. Truco de profesional: los carteles de descuento se colocan para que los veas antes que la prenda 😉" },
+      { t: "Se acercan las rebajas de verano: los almacenes ya están preparando el stock que hay que liquidar ☀️🏷️" }
+    ],
+    vueltaCole: [
+      { t: "Vuelta al cole: las tiendas preparan esta campaña desde primavera. La logística siempre va meses por delante 🎒" },
+      { t: "Septiembre: mochilas, estuches y coleccionables de quiosco. Las campañas de vuelta al cole son una máquina 🎒" },
+      { t: "La vuelta al cole es la segunda campaña más fuerte para muchas papelerías, después de Navidad ✏️" }
+    ],
+    otono: [
+      { t: "Cambio a otoño-invierno: los escaparates se llenan de marrones y abrigos aunque haga 25 grados. La moda va por delante 🍂" },
+      { t: "Octubre: castañas, abrigos y ofertas de calefacción. El comercio cambia de temporada antes que el tiempo 🌰" }
+    ],
+    halloween: [
+      { t: "Halloween: en pocas semanas, los lineales pasan de la vuelta al cole a las calabazas. Y luego… turrones 🎃" },
+      { t: "Halloween es de las campañas más rápidas: dos semanas de disfraces y caramelos, y al día siguiente, todo fuera 🎃" },
+      { t: "1 de noviembre: los huesos de santo aparecen en las pastelerías justo cuando desaparecen las calabazas 🍬" }
+    ],
+    singlesDay: [
+      { t: "11 de noviembre, Singles' Day: en China es el día de más ventas online del mundo. Y aquí cada vez se nota más 🛒" }
+    ],
+    campanaNavidad: [
+      { t: "Se encienden las luces de Navidad en las calles: para el comercio es el pistoletazo de salida de la campaña más fuerte del año ✨" },
+      { t: "Los turrones ya están en el súper. Algunos dicen que es pronto… las tiendas dicen que es planificación 🍬" },
+      { t: "Muchas tiendas contratan personal extra en noviembre para la campaña de Navidad. ¡Ojo, que es una buena oportunidad de trabajo! 💼" }
+    ],
+    blackFriday: [
+      { t: "Black Friday: algunos almacenes multiplican sus pedidos varias veces en un solo día. Imagínate el picking 📦⚡" },
+      { t: "Black Friday: compara el precio de antes y el de ahora. A veces el «descuento» es más pequeño de lo que parece 👀" },
+      { t: "Durante el Black Friday las mensajerías trabajan a turnos dobles. Si tu paquete tarda, ya sabes por qué 🚚" }
+    ],
+    cyberMonday: [
+      { t: "Cyber Monday: el Black Friday versión online. Los almacenes aún no se han recuperado del viernes 😅📦" }
+    ],
+    loteria: [
+      { t: "Se acerca la Lotería de Navidad: las administraciones tienen colas más largas que las rebajas 🎟️" },
+      { t: "El amigo invisible es la mejor campaña de las tiendas: miles de regalos de 10 € comprados el último día 🎁" }
+    ]
   },
 
   /* ---------- Ánimo (cualquier día) ---------- */

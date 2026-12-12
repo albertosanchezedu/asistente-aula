@@ -82,16 +82,23 @@
   // Navidad (1 dic – 6 ene)
   var mes = hoy.getMonth() + 1, dia = hoy.getDate();
   if ((mes === 12) || (mes === 1 && dia <= 6)) add(M.navidad, 4);
-  // fechas comerciales
-  var bf = (function () { var d = new Date(hoy.getFullYear(), 10, 1), v = 0; while (true) { if (d.getDay() === 5 && ++v === 4) return d; d.setDate(d.getDate() + 1); } })();
-  var com = M.comerciales;
-  if (mes === 1 && dia >= 7) add(com.rebajasInvierno, 3);
-  if (mes === 2 && dia >= 7 && dia <= 14) add(com.sanValentin, 3);
-  if (mes === 4 && dia >= 18 && dia <= 23) add(com.diaLibro, 3);
-  if (mes === 7) add(com.rebajasVerano, 3);
-  if (mes === 9) add(com.vueltaCole, 2);
-  if (mes === 10 && dia >= 20) add(com.halloween, 3);
-  var aBF = dias(hoy, bf); if (aBF >= -3 && aBF <= 6) add(com.blackFriday, 3);
+  // épocas comerciales del año (fechas aproximadas; las móviles se calculan)
+  var com = M.comerciales, Y = hoy.getFullYear();
+  function f(mm, dd) { return new Date(Y, mm - 1, dd); }
+  function rango(a, b) { return hoy >= a && hoy <= b; }
+  function mas(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function domingoPascua(y) { var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, g = Math.floor((8 * b + 13) / 25), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, mm = Math.floor((h + l - 7 * ((a + 11 * h + 19 * l) / 433 | 0) + 90) / 25), dd = (h + l - 7 * ((a + 11 * h + 19 * l) / 433 | 0) + 33 * mm + 19) % 32; return new Date(y, mm - 1, dd); }
+  var bf = (function () { var d = f(11, 1), v = 0; while (true) { if (d.getDay() === 5 && ++v === 4) return d; d.setDate(d.getDate() + 1); } })();
+  var martesCarnaval = mas(domingoPascua(Y), -47);
+  var diaMadre = (function () { var d = f(5, 1); while (d.getDay() !== 0) d.setDate(d.getDate() + 1); return d; })();
+  [
+    [com.reyes, f(1, 1), f(1, 6), 4], [com.devoluciones, f(1, 7), f(1, 16), 3], [com.rebajasInvierno, f(1, 7), f(1, 31), 3], [com.cuestaEnero, f(1, 17), f(1, 31), 2],
+    [com.carnaval, mas(martesCarnaval, -10), martesCarnaval, 3], [com.sanValentin, f(2, 7), f(2, 14), 3], [com.primavera, f(2, 20), f(3, 8), 2],
+    [com.consumidor, f(3, 12), f(3, 15), 3], [com.diaPadre, f(3, 9), f(3, 19), 3], [com.diaMadre, mas(diaMadre, -8), diaMadre, 3], [com.diaLibro, f(4, 18), f(4, 23), 3],
+    [com.medioAmbiente, f(6, 1), f(6, 5), 2], [com.rebajasVerano, f(6, 10), f(7, 31), 2], [com.vueltaCole, f(9, 1), f(9, 30), 2], [com.otono, f(10, 1), f(10, 15), 2],
+    [com.halloween, f(10, 20), f(11, 1), 3], [com.singlesDay, f(11, 8), f(11, 11), 3], [com.campanaNavidad, f(11, 12), mas(bf, -4), 2],
+    [com.blackFriday, mas(bf, -3), bf, 4], [com.cyberMonday, mas(bf, 1), mas(bf, 3), 4], [com.loteria, f(12, 14), f(12, 22), 3]
+  ].forEach(function (x) { if (rango(x[1], x[2])) add(x[0], x[3]); });
 
   // día de la semana y hora
   var dl = { 1: M.lunes, 3: M.miercoles, 5: M.viernes, 6: M.sabado, 0: M.domingo }[dow];
