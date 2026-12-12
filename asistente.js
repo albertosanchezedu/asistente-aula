@@ -473,6 +473,13 @@
   var av = document.getElementById("av");
   if (reduce) { av.removeAttribute("autoplay"); av.pause(); }
 
+  /* ---------- tocar la cara de Alberto: solo se hunde y rebota ---------- */
+  function aprieta() { anillo.classList.remove("suelta"); anillo.classList.add("aprieta"); }
+  function suelta() { if (!anillo.classList.contains("aprieta")) return; anillo.classList.remove("aprieta"); void anillo.offsetWidth; anillo.classList.add("suelta"); }
+  anillo.addEventListener("pointerdown", aprieta);
+  ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) { anillo.addEventListener(ev, suelta); });
+  anillo.addEventListener("animationend", function (e) { if (e.animationName === "rebote") anillo.classList.remove("suelta"); });
+
   /* ---------- que no se copien las preguntas ---------- */
   ["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach(function (ev) {
     document.addEventListener(ev, function (e) { var t = e.target && e.target.closest && e.target.closest(".sel"); if (!t) e.preventDefault(); });

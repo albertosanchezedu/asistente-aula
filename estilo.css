@@ -264,3 +264,10 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .mbtn,.crono{pointer-events:auto}
 .mpanel{position:absolute;top:100%;right:0;pointer-events:none}
 .menu.on .mpanel{pointer-events:auto}
+
+/* tocar la cara de Alberto: se hunde un poco y rebota (no hace nada más) */
+.anillo{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
+.anillo.aprieta{transform:scale(.9)}
+.anillo.suelta{animation:rebote .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes rebote{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.anillo.suelta{animation:none}}
