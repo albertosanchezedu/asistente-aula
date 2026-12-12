@@ -180,3 +180,27 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 @media (prefers-reduced-motion:reduce){.der.rojo,.anillo.bien,.anillo.mal,.anillo.gana,.der.urge .crono{animation:none}}
 @media (max-width:620px){.menu.jugando .crono{height:46px;width:56px}.crono b{font-size:20px}.aviso{font-size:26px}.op.test{font-size:12.5px}}
 .der.juego .msgs{padding-right:94px}.msgs{transition:padding .4s}
+
+/* ---------- pie: fundido entre «escribiendo…» y las respuestas ---------- */
+.pie .sug,.pie .ph{transition:opacity .22s ease,transform .22s ease}
+.pie.cambia .sug,.pie.cambia .ph{opacity:0;transform:translateY(6px)}
+.op.pulsado{background:var(--navy);color:#fff;border-color:var(--navy);transform:scale(.96)}
+/* tu mensaje entra desde abajo a la derecha, como si saliera del botón */
+.msg.yo .bubble{animation:yoEntra .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes yoEntra{from{opacity:0;transform:translate(14px,26px) scale(.86)}}
+/* si no se pulsa en 3 s: glow exterior y destello */
+.op{position:relative;overflow:hidden}
+.op.llama{animation:glowOp 2.4s ease-in-out infinite}
+@keyframes glowOp{0%,100%{box-shadow:0 8px 18px -10px #2f4fa38c,0 1px 2px #1c1c1f14}50%{box-shadow:0 0 0 4px #2f4fa31f,0 0 20px 3px #2f4fa352,0 8px 18px -10px #2f4fa38c;border-color:var(--navy)}}
+.op.llama::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffffd9 50%,transparent 65%);transform:translateX(-120%);animation:destello 2.4s ease-in-out infinite;animation-delay:inherit}
+@keyframes destello{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@media (prefers-reduced-motion:reduce){.msg.yo .bubble,.op.llama,.op.llama::after{animation:none}}
+
+/* ---------- prueba: marco exterior con el color de la portada de cada nivel (?marco=1) ---------- */
+.marco .chat{border:0;box-shadow:0 12px 26px -14px #1c1c1f66}
+.marco.nv-superior .chat{background:radial-gradient(70% 140% at 0% 0%,#ffffff2e,transparent 60%),linear-gradient(160deg,#3a5cb6 0%,#2f4fa3 45%,#1e3472 100%)}
+.marco.nv-medio .chat{background:radial-gradient(70% 140% at 0% 0%,#ffffff33,transparent 60%),linear-gradient(160deg,#f29a52 0%,#e8762b 45%,#c9473a 100%)}
+.marco.nv-basica .chat{background:radial-gradient(70% 140% at 0% 0%,#ffffff33,transparent 60%),linear-gradient(160deg,#aec5ab 0%,#8fa98c 45%,#58795a 100%)}
+.marco .der{border-color:#ffffff80;box-shadow:0 10px 24px -14px #0b173a80}
+.marco .alb{box-shadow:inset 0 1px 0 #ffffff59,0 10px 24px -14px #0b173a99}
+.marco.nv-medio .alb{background:radial-gradient(120% 70% at 30% 0%,#ffffff40,transparent 70%),linear-gradient(170deg,#ffffff26,#ffffff0d);border:1px solid #ffffff59}

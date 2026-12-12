@@ -145,23 +145,35 @@
   /* ---------- conversación guiada: tocas una respuesta y se envía sola ---------- */
   var sug = document.getElementById("sug"), ph = document.getElementById("ph"), pie = document.getElementById("pie"), der = document.querySelector(".der");
   var pend = null, fin = false, ultimo = null;
-  function estado(txt) { sug.innerHTML = ""; ph.textContent = txt || ""; pie.classList.toggle("vacio", !!txt); }
+  // el pie cambia con un fundido: lo que hay se va, entra lo nuevo
+  var tP, tGlow;
+  function cambiaPie(pinta, inmediato) {
+    clearTimeout(tP); clearTimeout(tGlow);
+    function hazlo() { sug.innerHTML = ""; ph.textContent = ""; pinta(); pie.classList.remove("cambia"); }
+    if (inmediato || reduce) { hazlo(); return; }
+    pie.classList.add("cambia"); tP = setTimeout(hazlo, 220);
+  }
+  function estado(txt, inmediato) { cambiaPie(function () { ph.textContent = txt || ""; pie.classList.toggle("vacio", !!txt); }, inmediato); }
   function ofrece(ops, alAparecer) {
     pend = ops; estado("Alberto está escribiendo…");
     cola.then(function () {
       if (pend !== ops) return;
-      estado("");
-      ops.forEach(function (o, i) {
-        var b = document.createElement("button"); b.type = "button"; b.className = "op" + (o.letra ? " test" : "");
-        b.style.animationDelay = (i * 0.06) + "s";
-        if (o.letra) { b.innerHTML = '<b class="le"></b><span></span>'; b.firstChild.textContent = o.letra; b.lastChild.textContent = o.txt; }
-        else b.textContent = o.txt;
-        b.onclick = function () { if (pend === ops) envia(o); }; sug.appendChild(b);
+      cambiaPie(function () {
+        pie.classList.remove("vacio");
+        ops.forEach(function (o, i) {
+          var b = document.createElement("button"); b.type = "button"; b.className = "op" + (o.letra ? " test" : "");
+          b.style.animationDelay = (i * 0.07) + "s";
+          if (o.letra) { b.innerHTML = '<b class="le"></b><span></span>'; b.firstChild.textContent = o.letra; b.lastChild.textContent = o.txt; }
+          else b.textContent = o.txt;
+          b.onclick = function () { if (pend === ops) { b.classList.add("pulsado"); envia(o); } }; sug.appendChild(b);
+        });
+        // si en 3 segundos no se ha pulsado nada, los botones brillan un poco (no durante el reto)
+        if (!rapido) tGlow = setTimeout(function () { if (pend === ops) sug.querySelectorAll(".op").forEach(function (b, i) { b.style.animationDelay = (i * 0.25) + "s"; b.classList.add("llama"); }); }, 3000);
+        if (alAparecer) alAparecer();
       });
-      if (alAparecer) alAparecer();
     });
   }
-  function envia(o) { pend = null; estado(rapido ? "" : "Alberto está escribiendo…"); burbuja(o.txt, true); cola = cola.then(function () { return espera(rapido ? 120 : 400); }); o.fn(); }
+  function envia(o) { pend = null; estado(rapido ? "" : "Alberto está escribiendo…"); setTimeout(function () { burbuja(o.txt, true); }, reduce ? 0 : 140); cola = cola.then(function () { return espera(rapido ? 120 : 400); }); o.fn(); }
   function dice(txtYo, fn) { pend = null; burbuja(txtYo, true); cola = cola.then(function () { return espera(400); }); fn(); }  // mensaje del alumno desde «Acciones»
   function pregunta(t, ops) { ultimo = { t: t, ops: ops }; alberto(t); ofrece(ops); }        // Alberto pregunta y espera respuesta
   function termina(txt) { fin = true; pend = null; ultimo = null; if (txt) alberto(txt); cola.then(function () { estado("Hasta aquí la charla de hoy 👋"); }); }
@@ -370,7 +382,9 @@
 
   /* ---------- arranque ---------- */
   if (q.get("alb") === "blanco") document.documentElement.classList.add("blanco");
-  estado("Alberto está escribiendo…");
+  ["basica", "medio", "superior"].indexOf(NIVEL) >= 0 && document.documentElement.classList.add("nv-" + NIVEL);
+  if (q.get("marco")) document.documentElement.classList.add("marco");
+  estado("Alberto está escribiendo…", true);
   if (reg.chat && reg.chat.length) {
     repasando = true;
     reg.chat.forEach(function (c) { var li = burbuja(c[0], !!c[1], c[2] || null); });
