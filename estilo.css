@@ -148,21 +148,9 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 
 /* ---------- Reto exprés: «Acciones» se convierte en cronómetro ---------- */
 .mbtn{transition:opacity .3s,transform .4s cubic-bezier(.22,.61,.36,1),background .2s,box-shadow .2s}
-.crono{position:absolute;top:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:34px;border-radius:18px;
-  background:#1c1c1f;color:#fff;box-shadow:0 10px 24px -10px #1c1c1fb3;opacity:0;transform:scale(.6);pointer-events:none;
-  transition:opacity .35s,transform .5s cubic-bezier(.34,1.56,.64,1),height .5s cubic-bezier(.22,.61,.36,1),background .3s}
-.crono b{font:800 24px/1 B,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.crono small{font:600 9px/1 I,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-top:3px}
 .menu.jugando .mbtn{opacity:0;transform:scale(.7);pointer-events:none}
-.menu.jugando .crono{opacity:1;transform:none;height:60px}
-.der.urge .crono{background:#d93a2b;animation:late-r .5s ease-in-out infinite alternate}
-@keyframes late-r{to{transform:scale(1.08)}}
-.tiempo{position:absolute;top:0;left:0;right:0;height:5px;z-index:4;opacity:0;transition:opacity .4s}
-.tiempo i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#f5b35f);transform-origin:left;border-radius:0 3px 3px 0}
 .der.juego .tiempo{opacity:1}
-.der.urge .tiempo i{background:#d93a2b;animation:parpa .5s steps(1) infinite}
 @keyframes parpa{50%{opacity:.25}}
-.der.juego{border-color:#ef8a3c80;box-shadow:0 0 0 3px #ef8a3c26,0 8px 22px -16px #1c1c1f66}
 
 /* acierto / fallo / victoria */
 .aviso{position:absolute;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none;opacity:0;font:800 34px/1 B,sans-serif;letter-spacing:-.02em;color:#fff}
@@ -179,7 +167,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .anillo.gana{animation:gana 1.6s ease}
 @keyframes gana{30%{transform:scale(1.12);box-shadow:0 0 0 3px #ffd77a,0 0 0 16px #ffd77a66,0 0 40px 10px #ffcf6a}}
 @media (prefers-reduced-motion:reduce){.der.rojo,.anillo.bien,.anillo.mal,.anillo.gana,.der.urge .crono{animation:none}}
-@media (max-width:620px){.menu.jugando .crono{height:46px;width:56px}.crono b{font-size:20px}.aviso{font-size:26px}.op.test{font-size:12.5px}}
+@media (max-width:620px){.crono{transform-origin:top right}.menu.jugando .crono{transform:scale(.8)}.aviso{font-size:26px}.op.test{font-size:12.5px}}
 .der.juego .msgs{padding-right:94px}.msgs{transition:padding .4s}
 
 /* ---------- pie: fundido entre «escribiendo…» y las respuestas ---------- */
@@ -231,3 +219,40 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .mi span{min-width:0}
 .mi:nth-child(4) i{background:#edf5ec;color:#4f7a52}
 .menu.on .mi:nth-child(4){transition-delay:.26s,.26s,.26s}
+
+/* ---------- no se puede seleccionar ni copiar (salvo la cuenta de Aitana) ---------- */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.bubble.sel{-webkit-user-select:text;user-select:text}
+
+/* ---------- menú de Acciones bien delimitado: el resto se atenúa ---------- */
+.vp,.pie{transition:filter .35s ease,opacity .35s ease}
+.der.menu-abierto .vp,.der.menu-abierto .pie{filter:blur(2px) saturate(.8);opacity:.45}
+.mpanel{background:#fff;border:1px solid #1c1c1f1f;box-shadow:0 0 0 4px #ffffff99,0 22px 44px -16px #1c1c1fa6,0 4px 10px -4px #1c1c1f33}
+.mbtn{transition:opacity .3s,transform .4s cubic-bezier(.22,.61,.36,1),background .2s,box-shadow .2s,border-color .2s}
+.menu.on .mbtn{border-color:#1c1c1f33}
+
+/* ---------- Reto: color del tiempo (verde → amarillo → naranja → rojo) ---------- */
+.der{--tc:#2fa36b}
+.tiempo{position:absolute;top:0;left:0;right:0;height:6px;z-index:4;opacity:0;transition:opacity .4s;background:#1c1c1f0f}
+.tiempo i{display:block;height:100%;background:var(--tc);transform-origin:left;border-radius:0 4px 4px 0;transition:background-color .8s ease;box-shadow:0 0 12px var(--tc)}
+.der.juego .tiempo{opacity:1}
+.der.juego{border-color:var(--tc);box-shadow:0 0 0 3px color-mix(in srgb,var(--tc) 22%,transparent),0 8px 22px -16px #1c1c1f66;transition:border-color .8s,box-shadow .8s}
+.der.urge .tiempo i{animation:parpa .45s steps(1) infinite}
+.der.urge{animation:bombea .9s ease-in-out infinite}
+@keyframes bombea{50%{box-shadow:0 0 0 6px #d93a2b40,0 0 26px 4px #d93a2b4d}}
+/* cronómetro: esfera con anillo que se vacía */
+.crono{position:absolute;top:-6px;right:-4px;width:64px;height:70px;display:grid;place-items:center;opacity:0;transform:scale(.5) rotate(-20deg);pointer-events:none;
+  transition:opacity .35s,transform .55s cubic-bezier(.34,1.56,.64,1)}
+.crono svg{position:absolute;inset:0;width:64px;height:70px;overflow:visible;filter:drop-shadow(0 8px 14px #1c1c1f40)}
+.crono .fondo{fill:#fff;stroke:#1c1c1f14;stroke-width:5}
+.crono .prog{fill:none;stroke:var(--tc);stroke-width:5;stroke-linecap:round;stroke-dasharray:163.4;stroke-dashoffset:0;transform:rotate(-90deg);transform-origin:32px 38px;
+  transition:stroke-dashoffset .2s linear,stroke .8s ease}
+.crono .pulsador{fill:var(--tc);transition:fill .8s}
+.crono .asa{stroke:var(--tc);stroke-width:4;stroke-linecap:round;transition:stroke .8s}
+.crono b{position:relative;top:4px;font:800 22px/1 B,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--text)}
+.menu.jugando .crono{opacity:1;transform:none}
+.der.urge .crono b{color:#d93a2b;animation:late-r .45s ease-in-out infinite alternate}
+@keyframes late-r{to{transform:scale(1.15)}}
+.der.urge .crono .pulsador{animation:pulsa .45s ease-in-out infinite alternate}
+@keyframes pulsa{to{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.der.urge,.der.urge .crono b,.der.urge .crono .pulsador,.der.urge .tiempo i{animation:none}}

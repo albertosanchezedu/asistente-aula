@@ -132,7 +132,9 @@ window.MENSAJES = {
     "¿Calentamos la cabeza? 3 preguntas, 30 segundos. Sin presión… bueno, un poco 😏",
     "Te reto: 3 preguntas en 30 segundos. Si las clavas, hay premio 🎁"
   ],
-  arrancaReto: "¡Vamos! El tiempo empieza ya ⏱️",
+  reglasReto: "Recuerda: 3 preguntas en 30 segundos y 2 intentos. Si no lo consigues, pierdes la racha 🔥",
+  reglasRevancha: "Último intento: 3 preguntas nuevas, 30 segundos. ¡A por ello! 🔥",
+  ordinal: ["Primera pregunta:", "Segunda pregunta:", "Última pregunta:"],
   aciertoCorto: ["¡Bien! ✅", "¡Eso es! ✅", "¡Correcto! ✅"],
   ganaReto: "¡3 de 3! Mente caliente para clase 🔥",
   fallaReto: "¡Uy! Era «{c}».",

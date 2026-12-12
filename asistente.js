@@ -126,7 +126,7 @@
   function espera(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
   function burbuja(texto, yo, enlace) {
     var li = document.createElement("li"); li.className = "msg" + (yo ? " yo" : "");
-    var b = document.createElement("div"); b.className = "bubble"; b.textContent = texto; li.appendChild(b);
+    var b = document.createElement("div"); b.className = "bubble" + (/@\w/.test(texto) ? " sel" : ""); b.textContent = texto; li.appendChild(b);
     if (enlace) {
       var a = document.createElement("a"); a.className = "blink"; a.href = enlace.link;
       a.target = enlace.top ? "_top" : "_blank"; if (!enlace.top) a.rel = "noopener";
@@ -229,7 +229,7 @@
   function responde(texto, enlace) { alberto(texto, enlace); despues(); }
 
   /* ---------- Reto exprés: 3 preguntas en 30 segundos ---------- */
-  var menu = document.getElementById("menu"), seg = document.getElementById("seg"), tbar = document.getElementById("tbar"), aviso = document.getElementById("aviso");
+  var menu = document.getElementById("menu"), seg = document.getElementById("seg"), prog = document.getElementById("prog"), tbar = document.getElementById("tbar"), aviso = document.getElementById("aviso");
   var enJuego = false, tJ, fJ, n = 0, tanda = [];
   function azarSemilla(s) { return function () { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function poolPreguntas() {
@@ -258,11 +258,12 @@
     n = 0; enJuego = true; rapido = true; ultimo = null;
     der.classList.add("juego"); menu.classList.remove("on"); menu.classList.add("jugando");
     seg.textContent = "30"; tbar.style.transition = "none"; tbar.style.transform = "scaleX(1)"; der.classList.remove("urge");
-    alberto(M.arrancaReto); siguientePregunta(true);
+    prog.style.strokeDashoffset = 0; der.style.setProperty("--tc", "#2fa36b");
+    alberto(reg.intentos === 1 ? M.reglasReto : M.reglasRevancha); siguientePregunta(true);
   }
   function siguientePregunta(primera) {
     var qq = tanda[n], letras = ["A", "B", "C", "D"];
-    alberto((n + 1) + "/3 · " + qq.t);
+    alberto(M.ordinal[n] + " " + qq.t);
     ofrece(qq.o.map(function (txt, i) { return { txt: txt, letra: letras[i], fn: function () { contesta(i === qq.c, qq); } }; }),
       primera ? arrancaReloj : null);
   }
@@ -271,10 +272,12 @@
     fJ = Date.now() + 30000;
     requestAnimationFrame(function () { tbar.style.transition = "transform 30s linear"; tbar.style.transform = "scaleX(0)"; });
     (function tic() {
-      var r = Math.max(0, Math.ceil((fJ - Date.now()) / 1000));
+      var ms = Math.max(0, fJ - Date.now()), r = Math.ceil(ms / 1000), fr = ms / 30000;
       seg.textContent = r; der.classList.toggle("urge", r <= 5);
+      prog.style.strokeDashoffset = (163.4 * (1 - fr)).toFixed(1);
+      der.style.setProperty("--tc", fr > .6 ? "#2fa36b" : fr > .35 ? "#e9b72e" : fr > .17 ? "#ef8a3c" : "#d93a2b");
       if (r <= 0) { pierde("tiempo"); return; }
-      tJ = setTimeout(tic, 200);
+      tJ = setTimeout(tic, 100);
     })();
   }
   function para() { enJuego = false; clearTimeout(tJ); var w = getComputedStyle(tbar).transform; tbar.style.transition = "none"; tbar.style.transform = w; }
@@ -366,7 +369,7 @@
 
   /* ---------- menú «Acciones»: lo que eliges se envía como mensaje tuyo ---------- */
   var mbtn = document.getElementById("mbtn");
-  function abre(on) { menu.classList.toggle("on", on); mbtn.setAttribute("aria-expanded", on); }
+  function abre(on) { menu.classList.toggle("on", on); der.classList.toggle("menu-abierto", !!on); mbtn.setAttribute("aria-expanded", on); }
   mbtn.onclick = function (e) { e.stopPropagation(); if (!enJuego) abre(!menu.classList.contains("on")); };
   document.addEventListener("click", function (e) { if (!menu.contains(e.target)) abre(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") abre(false); });
@@ -466,6 +469,11 @@
   /* ---------- avatar: tocar para otra cosa; quieto si se pide menos movimiento ---------- */
   var av = document.getElementById("av");
   if (reduce) { av.removeAttribute("autoplay"); av.pause(); }
+
+  /* ---------- que no se copien las preguntas ---------- */
+  ["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { var t = e.target && e.target.closest && e.target.closest(".sel"); if (!t) e.preventDefault(); });
+  });
 
   /* ---------- arranque ---------- */
   if (q.get("alb") === "blanco") document.documentElement.classList.add("blanco");
