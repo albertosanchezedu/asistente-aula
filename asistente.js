@@ -123,7 +123,7 @@
   var repasando = false, rapido = false, cola = Promise.resolve(), anillo = document.getElementById("anillo");
   var FLECHA = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>';
   lista.addEventListener("animationend", function (e) { if (e.animationName === "crece") abajo(); });
-  function abajo() { vp.scrollTo({ top: vp.scrollHeight, behavior: reduce ? "auto" : "smooth" }); }
+  function abajo() { if (repasando) return; vp.scrollTo({ top: vp.scrollHeight, behavior: reduce ? "auto" : "smooth" }); }
   function espera(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
   function burbuja(texto, yo, enlace, enSitio) {
     var li = enSitio || document.createElement("li"); li.className = "msg" + (yo ? " yo" : "") + (enSitio ? " lleno" : ""); li.innerHTML = "";
@@ -506,7 +506,8 @@
     reg.chat.forEach(function (c) { var li = burbuja(c[0], !!c[1], c[2] || null); });
     repasando = false;
     lista.querySelectorAll(".msg,.bubble,.blink").forEach(function (b) { b.style.animation = "none"; });
-    vp.scrollTop = vp.scrollHeight;
+    vp.style.scrollBehavior = "auto"; vp.scrollTop = vp.scrollHeight;            // sin animar: aparece ya abajo
+    requestAnimationFrame(function () { vp.scrollTop = vp.scrollHeight; vp.style.scrollBehavior = ""; });
     cola = cola.then(function () { return espera(500); });
     var libre = !lectivo(hoy), fr = H < 6.5 || H >= 21 ? "noche" : H < 14.5 ? "manana" : "tarde";
     alberto(azar(M.recarga[libre ? "finde" + fr.charAt(0).toUpperCase() + fr.slice(1) : fr]));
