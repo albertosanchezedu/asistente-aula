@@ -130,19 +130,95 @@ window.MENSAJES = {
   invitaReto: [
     "Reto exprés: 3 preguntas en 30 segundos para calentar la mente antes de clase 🔥 ¿Te atreves?",
     "¿Calentamos la cabeza? 3 preguntas, 30 segundos. Sin presión… bueno, un poco 😏",
-    "Te reto: 3 preguntas en 30 segundos. Si las clavas, hay premio 🎁"
+    "Te reto: 3 preguntas en 30 segundos. Si las clavas, hay premio 🎁",
+    "¿Un reto rápido para despertar las neuronas? 🧠",
+    "Tengo 3 preguntas preparadas para ti. ¿Juegas? 🎯",
+    "¿Me demuestras lo que sabes en 30 segundos? ⏱️",
+    "Mini reto del día: 3 preguntas, 30 segundos. ¿Vamos?",
+    "¿Te apetece un poco de gimnasia mental? 🏋️",
+    "Apuesto a que no aciertas las 3… ¿o sí? 😏",
+    "Hoy te he guardado un reto. ¿Lo quieres? 🎁",
+    "¿Sumamos un día a tu racha? 🔥",
+    "30 segundos, 3 preguntas y mucha gloria. ¿Te animas? 🏆",
+    "¿Echamos un reto rapidito? Prometo que no muerde 😄",
+    "Calentamiento antes de clase: ¿3 preguntas? 💪",
+    "¿Te atreves con el reto de hoy? 👀",
+    "Venga, que hoy tienes cara de acertarlas todas 😎",
+    "¿Ponemos a prueba esa cabeza? 🧠⏱️",
+    "Reto relámpago: ¿preparado? ⚡",
+    "¿Jugamos? 3 preguntas de lo que vemos en clase 🎯",
+    "Tengo un reto con tu nombre. ¿Lo aceptas? 😏"
   ],
-  reglasReto: "Recuerda: 3 preguntas en 30 segundos y 2 intentos. Si no lo consigues, pierdes la racha 🔥",
-  reglasRevancha: "Último intento: 3 preguntas nuevas, 30 segundos. ¡A por ello! 🔥",
+  // si ya se lo había propuesto hoy (al recargar)
+  invitaRetoOtraVez: [
+    "Como te decía, el reto de hoy sigue esperándote 😏",
+    "Oye, que el reto de hoy sigue ahí 👀",
+    "¿Ahora sí te animas con el reto? 🎯",
+    "El reto no se va a hacer solo, ¿eh? 😄",
+    "Sigo con las 3 preguntas guardadas para ti 🎁",
+    "¿Lo intentamos ahora? ⏱️",
+    "Tu racha te está mirando… 🔥👀",
+    "¿Y ese reto? Que se me enfría 😂",
+    "Venga, ahora que has vuelto: ¿reto? 💪",
+    "Te lo vuelvo a poner a tiro: ¿jugamos? 🎯",
+    "Las preguntas siguen aquí, muertas de risa 😅",
+    "¿Damos el paso? 30 segundos y listo ⚡",
+    "Última llamada para el reto de hoy… bueno, no es la última 😏",
+    "Si has vuelto será por el reto, ¿no? 😎",
+    "¿Te lo has pensado? El reto sigue en pie 🙂",
+    "Como sigues por aquí… ¿un reto rapidito? 🧠",
+    "Yo solo lo dejo caer: reto pendiente 👀",
+    "¿Ahora o nunca? Bueno, ahora o mañana 😄",
+    "Tu cerebro y yo te esperamos para el reto 🧠",
+    "¿Hacemos el reto antes de que se acabe el día? ⏰"
+  ],
+  // si antes dijo «Hoy no»
+  invitaTrasNo: [
+    "Antes me dijiste que hoy no… ¿te lo has pensado mejor? 😏",
+    "¿Seguro que hoy no? Que son solo 30 segundos 😄",
+    "Vale, vale, no insisto… bueno, un poquito: ¿reto? 🙃",
+    "Te vuelvo a tentar: 3 preguntas y te dejo en paz 😇",
+    "¿Has cambiado de opinión con el reto? 👀",
+    "Prometo que es rapidito. ¿Ahora sí? ⏱️",
+    "Ni una palabra más… salvo esta: ¿reto? 🤐",
+    "Tu racha te echa de menos 🥲 ¿Jugamos?",
+    "¿Y si lo intentamos solo una vez? 🎯",
+    "Respeto tu «hoy no», pero el reto sigue aquí 😄"
+  ],
+  reglasReto: [
+    "Recuerda: 3 preguntas en 30 segundos y 2 intentos. Si no lo consigues, pierdes la racha 🔥",
+    "Reglas rápidas: 3 preguntas, 30 segundos, 2 intentos. Si fallas los dos, adiós racha 🔥",
+    "30 segundos para 3 preguntas. Tienes 2 intentos para no perder la racha 🔥",
+    "Ojo: 3 preguntas, 30 segundos y solo 2 intentos. ¡Que no se escape la racha! 🔥"
+  ],
+  reglasRevancha: [
+    "Último intento: 3 preguntas nuevas, 30 segundos. ¡A por ello! 🔥",
+    "Revancha: preguntas nuevas y otros 30 segundos. ¡Tú puedes! 💪",
+    "Segunda oportunidad. 3 preguntas nuevas, mismo reloj. ¡Vamos! ⏱️"
+  ],
   ordinal: ["Primera pregunta:", "Segunda pregunta:", "Última pregunta:"],
   aciertoCorto: ["¡Bien! ✅", "¡Eso es! ✅", "¡Correcto! ✅"],
   ganaReto: "¡3 de 3! Mente caliente para clase 🔥",
   fallaReto: "¡Uy! Era «{c}».",
   tiempoReto: "¡Se acabó el tiempo! ⏱️",
   otraVezReto: "¿Lo intentas otra vez? Te queda {n} intento.",
-  finDia: "Por hoy, se acabó la charla. ¡A trabajar! 💪 Si necesitas algo, tienes el botón de Acciones.",
-  noReto: "Vale, otro día será 😉 ¡A trabajar! Si necesitas algo, tienes el botón de Acciones.",
-  yaJugado: "Por hoy ya hemos calentado la mente 💪 ¡A trabajar! Si necesitas algo, tienes el botón de Acciones.",
+  finDia: [
+    "Por hoy, se acabó la charla. ¡A trabajar! 💪 Si necesitas algo, tienes el botón de Acciones.",
+    "Y hasta aquí la charla de hoy. ¡Manos a la obra! 💪 Si necesitas algo, botón de Acciones.",
+    "Fin del reto por hoy. ¡A por la clase! Si necesitas algo, tienes Acciones 😉"
+  ],
+  noReto: [
+    "Vale, otro día será 😉 ¡A trabajar! Si necesitas algo, tienes el botón de Acciones.",
+    "Sin problema. Si cambias de idea, aquí estoy 🙂 Y si necesitas algo, botón de Acciones.",
+    "Hecho, hoy descansamos del reto. ¡A por la clase! 💪",
+    "Vale, vale. Te lo guardo para luego 😉",
+    "Entendido 👍 Si necesitas algo, ya sabes: botón de Acciones."
+  ],
+  yaJugado: [
+    "Por hoy ya hemos calentado la mente 💪 ¡A trabajar! Si necesitas algo, tienes el botón de Acciones.",
+    "El reto de hoy ya está hecho. Mañana más 😉 Si necesitas algo, botón de Acciones.",
+    "Hoy ya jugamos. ¡Ahora a darlo todo en clase! 💪"
+  ],
   // «Consultar mi racha» (desde Acciones)
   rachaPide: "¿Cuántos días llevo de racha? 🔥",
   rachaDice: [
@@ -160,7 +236,7 @@ window.MENSAJES = {
   rachaAviso: "Ojo: tu racha solo se guarda en este ordenador. Si entras desde otro, no cuenta.",
   // reacción del alumno a un mensaje que no pide respuesta (según el tono)
   reaccionApoyo: ["¡Gracias, Alberto! 🙌", "¡Gracias! 💪"],
-  reaccionRisa: ["Jajaja 😂", "Jajaja, qué crack 😄"],
+  reaccionRisa: ["Jajaja 😂", "Jajaja, buenísimo 😂", "Me has hecho reír 😄"],
   contestaApoyo: ["¡A por todas! 💪", "Para eso estoy 😊"],
   contestaRisa: ["😄", "Jajaja, me alegra que te haga gracia 😄"],
   vamosRespirar: ["Claro. Vamos a hacerlo juntos, sigue el círculo 🌬️", "Muy buena idea. Despacito, conmigo 🌬️"],

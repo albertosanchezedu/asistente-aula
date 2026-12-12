@@ -90,7 +90,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .op{all:unset;cursor:pointer;min-height:34px;display:inline-flex;align-items:center;padding:4px 15px;border-radius:999px;background:#fff;color:var(--navy);
   border:1.5px solid #2f4fa359;font:600 13.5px/1.25 I,sans-serif;box-shadow:0 8px 18px -10px #2f4fa38c,0 1px 2px #1c1c1f14;box-sizing:border-box;
   transition:border-color .2s,transform .2s,background .2s,color .2s;animation:sube .4s cubic-bezier(.22,.61,.36,1) both}
-.op:hover{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-1px)}
+.op:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.op>*{pointer-events:none}
 .op:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 @keyframes sube{from{opacity:0;transform:translateY(8px)}}
 /* premio: lluvia de elementos de temporada */
@@ -173,7 +174,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 /* ---------- pie: fundido entre «escribiendo…» y las respuestas ---------- */
 .pie .sug,.pie .ph{transition:opacity .22s ease,transform .22s ease}
 .pie.cambia .sug,.pie.cambia .ph{opacity:0;transform:translateY(6px)}
-.op.pulsado{background:var(--navy);color:#fff;border-color:var(--navy);transform:scale(.96)}
+.op.pulsado{background:var(--navy);color:#fff;border-color:var(--navy)}
+.op:active{background:#24408a;color:#fff}
 /* tu mensaje entra desde abajo a la derecha, como si saliera del botón */
 .msg.yo .bubble{animation:yoEntra .55s cubic-bezier(.22,1,.36,1) both}
 @keyframes yoEntra{from{opacity:0;transform:translate(14px,26px) scale(.86)}}
@@ -256,3 +258,9 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .der.urge .crono .pulsador{animation:pulsa .45s ease-in-out infinite alternate}
 @keyframes pulsa{to{transform:translateY(2px)}}
 @media (prefers-reduced-motion:reduce){.der.urge,.der.urge .crono b,.der.urge .crono .pulsador,.der.urge .tiempo i{animation:none}}
+
+/* el menú cerrado no ocupa sitio ni roba clics a los botones de respuesta */
+.menu{pointer-events:none}
+.mbtn,.crono{pointer-events:auto}
+.mpanel{position:absolute;top:100%;right:0;pointer-events:none}
+.menu.on .mpanel{pointer-events:auto}

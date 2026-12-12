@@ -181,7 +181,7 @@
           b.style.animationDelay = (i * 0.07) + "s";
           if (o.letra) { b.innerHTML = '<b class="le"></b><span></span>'; b.firstChild.textContent = o.letra; b.lastChild.textContent = o.txt; }
           else b.textContent = o.txt;
-          b.onclick = function () { if (pend === ops) { b.classList.add("pulsado"); envia(o); } }; sug.appendChild(b);
+          b.addEventListener("click", function () { if (pend === ops) { b.classList.add("pulsado"); envia(o); } }); sug.appendChild(b);
         });
         // si en 3 segundos no se ha pulsado nada, los botones brillan un poco (no durante el reto)
         if (!rapido) tGlow = setTimeout(function () { if (pend === ops) sug.querySelectorAll(".op").forEach(function (b, i) { b.style.animationDelay = (i * 0.25) + "s"; b.classList.add("llama"); }); }, 3000);
@@ -195,12 +195,12 @@
   function termina(txt) { fin = true; pend = null; ultimo = null; if (txt) alberto(txt); cola.then(function () { estado("Hasta aquí la charla de hoy 👋"); }); }
 
   /* ---------- registro del día (reto: 2 intentos o 1 ganado) ---------- */
-  var clave = "asistenteReto2-" + NIVEL, hk = hoy.getFullYear() + "-" + (hoy.getMonth() + 1) + "-" + hoy.getDate(), reg = { d: hk, intentos: 0, ganado: false, vistas: [] };
+  var clave = "asistenteReto3-" + NIVEL, hk = hoy.getFullYear() + "-" + (hoy.getMonth() + 1) + "-" + hoy.getDate(), reg = { d: hk, intentos: 0, ganado: false, vistas: [] };
   try { var g = JSON.parse(localStorage.getItem(clave) || "null"); if (g && g.d === hk && !q.get("reset")) reg = g; } catch (e) {}
   function guarda() { try { localStorage.setItem(clave, JSON.stringify(reg)); } catch (e) {} }
   /* racha de retos superados (días de clase seguidos; el fin de semana no la rompe) */
   var sub = document.getElementById("sub"), DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"], MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
-  function leeRacha() { try { return JSON.parse(localStorage.getItem("asistenteRacha2-" + NIVEL) || "null") || { n: 0 }; } catch (e) { return { n: 0 }; } }
+  function leeRacha() { try { return JSON.parse(localStorage.getItem("asistenteRacha3-" + NIVEL) || "null") || { n: 0 }; } catch (e) { return { n: 0 }; } }
   function sigueViva(r) {
     if (!r.ult) return false; if (dias(D(r.ult), hoy) === 0) return true;
     var p = lectivoAnterior(hoy); return !!p && dias(D(r.ult), p) === 0;   // superado el último día lectivo
@@ -213,7 +213,7 @@
     var r = leeRacha(), hoyS = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0") + "-" + String(hoy.getDate()).padStart(2, "0");
     if (r.ult === hoyS) return;
     r.n = sigueViva(r) ? r.n + 1 : 1; r.ult = hoyS;
-    try { localStorage.setItem("asistenteRacha2-" + NIVEL, JSON.stringify(r)); } catch (e) {}
+    try { localStorage.setItem("asistenteRacha3-" + NIVEL, JSON.stringify(r)); } catch (e) {}
     pintaSub(true);
   }
   pintaSub(false);
@@ -222,9 +222,12 @@
   /* ---------- tras la respuesta del alumno: invitar al reto o cerrar ---------- */
   function despues() {
     if (fin) return;
-    if (hecho()) { termina(M.yaJugado); return; }
+    if (hecho()) { termina(azar(M.yaJugado)); return; }
     cola = cola.then(function () { return espera(700); });
-    pregunta(azar(M.invitaReto), [{ txt: "¡Vamos! 🔥", fn: juego }, { txt: "Hoy no", fn: function () { termina(M.noReto); } }]);
+    var lst = reg.dijoNo ? M.invitaTrasNo : reg.invitado ? M.invitaRetoOtraVez : M.invitaReto;
+    reg.invitado = (reg.invitado || 0) + 1; guarda();
+    pregunta(azar(lst), [{ txt: azar(["¡Vamos! 🔥", "¡Venga! 💪", "¡Acepto! 😎", "¡Dale! ⚡"]), fn: juego },
+      { txt: azar(["Hoy no", "Ahora no", "Mejor luego"]), fn: function () { reg.dijoNo = true; guarda(); termina(azar(M.noReto)); } }]);
   }
   function responde(texto, enlace) { alberto(texto, enlace); despues(); }
 
@@ -259,7 +262,7 @@
     der.classList.add("juego"); menu.classList.remove("on"); menu.classList.add("jugando");
     seg.textContent = "30"; tbar.style.transition = "none"; tbar.style.transform = "scaleX(1)"; der.classList.remove("urge");
     prog.style.strokeDashoffset = 0; der.style.setProperty("--tc", "#2fa36b");
-    alberto(reg.intentos === 1 ? M.reglasReto : M.reglasRevancha); siguientePregunta(true);
+    alberto(reg.intentos === 1 ? azar(M.reglasReto) : azar(M.reglasRevancha)); siguientePregunta(true);
   }
   function siguientePregunta(primera) {
     var qq = tanda[n], letras = ["A", "B", "C", "D"];
@@ -303,15 +306,15 @@
     cola = cola.then(function () { return espera(1500); });
     salJuego();
     alberto(motivo === "tiempo" ? M.tiempoReto : M.fallaReto.replace("{c}", qq.o[qq.c]));
-    if (reg.intentos < 2) pregunta(M.otraVezReto.replace("{n}", 2 - reg.intentos), [{ txt: "¡Revancha! 🔥", fn: juego }, { txt: "Mejor lo dejo", fn: function () { termina(M.finDia); } }]);
-    else termina(M.finDia);
+    if (reg.intentos < 2) pregunta(M.otraVezReto.replace("{n}", 2 - reg.intentos), [{ txt: "¡Revancha! 🔥", fn: juego }, { txt: "Mejor lo dejo", fn: function () { termina(azar(M.finDia)); } }]);
+    else termina(azar(M.finDia));
   }
   function gana() {
     para(); pend = null; estado(""); reg.ganado = true; guarda(); setTimeout(sumaRacha, 1200);
     anilloHace("gana"); destello("oro", "🏆 ¡3 de 3!"); premio();
     cola = cola.then(function () { return espera(1600); });
     salJuego();
-    alberto(M.ganaReto); termina(M.finDia);
+    alberto(M.ganaReto); termina(azar(M.finDia));
   }
   var PREMIOS = (function () {
     var m = hoy.getMonth() + 1, d = hoy.getDate();
