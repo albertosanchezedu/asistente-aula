@@ -383,7 +383,6 @@
   /* ---------- arranque ---------- */
   if (q.get("alb") === "blanco") document.documentElement.classList.add("blanco");
   ["basica", "medio", "superior"].indexOf(NIVEL) >= 0 && document.documentElement.classList.add("nv-" + NIVEL);
-  if (q.get("marco")) document.documentElement.classList.add("marco");
   estado("Alberto está escribiendo…", true);
   if (reg.chat && reg.chat.length) {
     repasando = true;
