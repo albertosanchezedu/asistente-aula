@@ -118,21 +118,48 @@ window.MENSAJES = {
     regular: "Hay días así. Empezamos de a poquitos y seguro que mejora 🙂",
     mal:     "Vaya… Normal, a veces cuesta. ¿Respiramos un momento juntos?"
   },
-  // retos tipo test: o = opciones, c = la correcta (empieza en 0), r = explicación corta
+  // Reto exprés: 3 preguntas en 30 s. o = opciones, c = la correcta (empieza en 0)
   retos: [
-    { t: "Reto 🎯 ¿Qué significa FIFO en un almacén?", o: ["Lo primero que entra, primero sale", "Lo último que entra, primero sale", "Lo más caro sale antes"], c: 0, r: "First In, First Out: así no se queda nada caducado 📦" },
-    { t: "Reto 🎯 En el súper, ¿por qué lo más caro suele estar a la altura de los ojos?", o: ["Porque es donde más se mira", "Porque pesa menos", "Por orden alfabético"], c: 0, r: "Es la zona del lineal que más vende 👀" },
-    { t: "Reto 🎯 ¿Qué es el picking?", o: ["Preparar pedidos cogiendo cada producto", "Hacer inventario", "Colocar el escaparate"], c: 0, r: "Recoger de su ubicación lo que lleva cada pedido 🛒" },
-    { t: "Reto 🎯 ¿Qué es el PVP?", o: ["El precio que pagas en caja", "El precio al que compra la tienda", "Un tipo de descuento"], c: 0, r: "Precio de Venta al Público 🏷️" },
-    { t: "Reto 🎯 Si algo costaba 50 € y ahora 40 €, ¿qué descuento tiene?", o: ["10 %", "20 %", "25 %"], c: 1, r: "Bajan 10 € de 50 €: 10 ÷ 50 = 20 % 🧮" },
-    { t: "Reto 🎯 ¿Para qué sirve el stock de seguridad?", o: ["Para no quedarte sin producto si algo se retrasa", "Para guardar lo que no se vende", "Para las devoluciones"], c: 0, r: "Es el colchón por si la demanda sube o el proveedor se retrasa 🛟" }
+    { t: "¿Qué significa FIFO en un almacén?", o: ["Lo primero que entra, sale primero", "Lo último que entra, sale primero", "Lo más caro sale antes"], c: 0 },
+    { t: "En el súper, ¿por qué lo caro está a la altura de los ojos?", o: ["Porque pesa menos", "Porque es donde más se mira", "Por orden alfabético"], c: 1 },
+    { t: "¿Qué es el picking?", o: ["Hacer inventario", "Montar el escaparate", "Preparar pedidos cogiendo productos"], c: 2 },
+    { t: "¿Qué es el PVP?", o: ["El precio que pagas en caja", "Lo que paga la tienda al proveedor", "Un tipo de descuento"], c: 0 },
+    { t: "Costaba 50 € y ahora 40 €. ¿Qué descuento es?", o: ["10 %", "20 %", "25 %"], c: 1 },
+    { t: "¿Para qué sirve el stock de seguridad?", o: ["Para guardar lo que no se vende", "Para las devoluciones", "Para no quedarte sin producto"], c: 2 },
+    { t: "¿Dónde suele estar la leche en un súper?", o: ["Al fondo, para que recorras la tienda", "Junto a la caja", "En la entrada"], c: 0 },
+    { t: "Un 3x2 significa…", o: ["Pagas 3 y te llevas 2", "Te llevas 3 y pagas 2", "3 € el par"], c: 1 },
+    { t: "¿Qué es un producto de compra por impulso?", o: ["Uno que planeas comprar", "Uno que compras sin haberlo pensado", "Uno muy caro"], c: 1 },
+    { t: "El IVA general en España es del…", o: ["10 %", "16 %", "21 %"], c: 2 },
+    { t: "¿Qué es un lineal?", o: ["El espacio de estanterías donde se expone el producto", "Una fila de clientes", "Un tipo de etiqueta"], c: 0 },
+    { t: "¿Qué hace un proveedor?", o: ["Compra a la tienda", "Vende o suministra a la tienda", "Reparte publicidad"], c: 1 }
   ],
-  invitaReto: ["¿Jugamos a un reto rápido? 🎯", "Oye, ¿te atreves con un reto de comercio? 😏", "Te propongo algo: un reto de 10 segundos. ¿Vamos? ⏱️"],
-  quieroReto: ["¿Jugamos a un reto? 🎯", "Ponme un reto 😏", "¿Me retas a algo? 🎯"],
-  acierto: ["¡Correcto! 🎉", "¡Toma ya! 🙌", "¡Eso es! Crack 😎"],
-  gracias: ["¡Gracias, Alberto! 🙌", "¡Vale, gracias! 😊"],
-  deNada: ["¡A ti! Que tengas un buen día 😊", "Para eso estoy. ¡Nos vemos en clase! 👋"],
+  invitaReto: [
+    "Reto exprés: 3 preguntas en 30 segundos para calentar la mente antes de clase 🔥 ¿Te atreves?",
+    "¿Calentamos la cabeza? 3 preguntas, 30 segundos. Sin presión… bueno, un poco 😏",
+    "Te reto: 3 preguntas en 30 segundos. Si las clavas, hay premio 🎁"
+  ],
+  arrancaReto: "¡Vamos! El tiempo empieza ya ⏱️",
+  aciertoCorto: ["¡Bien! ✅", "¡Eso es! ✅", "¡Correcto! ✅"],
+  ganaReto: "¡3 de 3! Mente caliente para clase 🔥",
+  fallaReto: "¡Uy! Era «{c}».",
+  tiempoReto: "¡Se acabó el tiempo! ⏱️",
+  otraVezReto: "¿Lo intentas otra vez? Te queda {n} intento.",
+  finDia: "Por hoy, se acabó la charla. ¡A trabajar! 💪 Si necesitas algo, tienes el botón de Acciones.",
+  noReto: "Vale, otro día será 😉 ¡A trabajar! Si necesitas algo, tienes el botón de Acciones.",
+  yaJugado: "Por hoy ya hemos calentado la mente 💪 ¡A trabajar! Si necesitas algo, tienes el botón de Acciones.",
+  // reacción del alumno a un mensaje que no pide respuesta (según el tono)
+  reaccionApoyo: ["¡Gracias, Alberto! 🙌", "¡Gracias! 💪"],
+  reaccionRisa: ["Jajaja 😂", "Jajaja, qué crack 😄"],
+  contestaApoyo: ["¡A por todas! 💪", "Para eso estoy 😊"],
+  contestaRisa: ["😄", "Jajaja, me alegra que te haga gracia 😄"],
   vamosRespirar: ["Claro. Vamos a hacerlo juntos, sigue el círculo 🌬️", "Muy buena idea. Despacito, conmigo 🌬️"],
+  trasRespirar: {
+    pregunta: "¿Te ha venido bien?",
+    si: "Sí, mucho mejor 😌", poco: "Un poquito 🙂",
+    dice: "Me alegro mucho 💙 Si mañana necesitas hablar, búscame en clase. Y si te da cosa decírmelo, mándame un mensaje por el aula virtual y yo te busco 😊"
+  },
+  dichoEsto: "Dicho esto… ¿seguimos? 😉",
+  listoAccion: "Listo. ¡A seguir con lo tuyo! 💪",
   aitana: [
     { t: "En una de mis clases estamos ayudando a Aitana, una clienta, a abrir su tienda. 🛍️ En su Insta cuenta todo lo que aprendemos, para que no caigas en las trampas del comercio 😉",
       resp: [

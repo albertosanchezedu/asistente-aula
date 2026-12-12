@@ -27,9 +27,10 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .blanco .nom{text-shadow:none}
 
 /* ---------- derecha ---------- */
-.der{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0}
+.der{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;margin:8px;border-radius:21px;overflow:hidden;background:#fff;
+  border:1px solid #1c1c1f21;box-shadow:0 1px 0 #fff inset,0 8px 22px -16px #1c1c1f66;transition:box-shadow .4s,border-color .4s}
 /* mensajes: aquí van los halos de la web */
-.vp{flex:1 1 auto;margin:8px 8px 0;border-radius:21px 21px 0 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+.vp{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
   background:
     radial-gradient(40% 90% at 6% 10%,rgba(207,224,203,.55),transparent 70%),
     radial-gradient(36% 100% at 98% 8%,rgba(227,216,250,.55),transparent 70%),
@@ -55,7 +56,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 @keyframes dot{50%{opacity:1}}
 
 /* ---------- menú «Acciones» (arriba a la derecha) ---------- */
-.menu{position:absolute;top:18px;right:20px;z-index:3;display:flex;flex-direction:column;align-items:flex-end}
+.menu{position:absolute;top:10px;right:12px;z-index:3;display:flex;flex-direction:column;align-items:flex-end}
 .mbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 11px 0 12px;border-radius:999px;
   font:600 13px/1 I,sans-serif;color:var(--text);background:#ffffffb8;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
   border:1px solid #1c1c1f17;box-shadow:inset 0 1px 0 #fff,0 6px 16px -10px #1c1c1f66;transition:background .2s,box-shadow .2s}
@@ -81,7 +82,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .mi small{display:block;font:400 12px/1.3 I,sans-serif;color:var(--muted)}
 
 /* ---------- pie: respuestas guiadas (se envían al tocarlas) ---------- */
-.pie{flex:none;margin:0 8px 8px;border-radius:0 0 21px 21px;border:1px solid var(--line);border-top-color:#1c1c1f12;display:flex;align-items:center;justify-content:flex-end;min-height:58px;padding:10px 18px;border-top:1px solid var(--line);background:#fff}
+.pie{flex:none;display:flex;align-items:center;justify-content:flex-end;min-height:58px;padding:10px 18px;border-top:1px solid var(--line);background:#fff}
 .sug{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px}
 .ph{display:none;font:400 13.5px/1 I,sans-serif;color:#8d8d96;margin-right:auto}
 .pie.vacio .ph{display:block}
@@ -104,9 +105,10 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
 .resp .circ{flex:none;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#e4ecf8 55%,#bccbe8);
   box-shadow:0 0 0 12px #ffffff80,0 0 0 26px #ffffff40,0 20px 40px -20px #2f4fa366;transform:scale(.5);transition:transform 4s ease-in-out}
 .resp .circ.in{transform:scale(.88)}.resp .circ.in2{transform:scale(1);transition-duration:2s}.resp .circ.hold{transform:scale(1);transition-duration:.3s}.resp .circ.out{transform:scale(.5);transition-duration:6s}
-.resp .txt{display:grid;gap:8px;max-width:44ch}
+.resp .txt{display:grid;gap:8px;width:440px;max-width:100%}
 .resp .vu{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
-.resp .rt{font:800 22px/1.2 B,sans-serif;letter-spacing:-.02em;min-height:2.4em}
+.resp .rt{font:800 22px/1.2 B,sans-serif;letter-spacing:-.02em;height:2.4em;transition:opacity .28s ease,transform .28s ease,filter .28s}
+.resp .rt.cambia{opacity:0;transform:translateY(4px);filter:blur(2px)}
 .resp .salir{position:absolute;top:14px;right:16px}
 
 .resp .salir{all:unset;cursor:pointer;position:absolute;top:14px;right:16px;height:34px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid #1c1c1f1a;font:600 13px/34px I,sans-serif}
@@ -128,11 +130,53 @@ svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-l
   .msg{max-width:92%}
   .bubble{font-size:14px;padding:7px 12px}
   .alb{margin:6px 6px 0;border-radius:20px}
-  .vp{margin:6px 6px 0}
-  .pie{margin:0 6px 6px;padding:8px 10px}
+  .der{margin:6px}
+  .pie{padding:8px 10px}
   .op{min-height:32px;padding:4px 12px;font-size:13px}
   .mpanel{width:min(248px,calc(100vw - 40px))}
   .resp{flex-direction:column;gap:14px;padding:16px 20px;text-align:center}
   .resp .circ{width:84px;height:84px;box-shadow:0 0 0 8px #ffffff80,0 0 0 16px #ffffff40}
-  .resp .rt{font-size:15px;min-height:2.6em}
+  .resp .txt{width:100%}
+  .resp .rt{font-size:15px;height:3.9em}
 }
+
+/* ---------- opciones del reto con letra ---------- */
+.op.test{gap:9px;padding-left:6px}
+.op .le{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#eef2fb;font:800 12px/1 I,sans-serif;flex:none;transition:background .2s,color .2s}
+.op.test:hover .le{background:#fff;color:var(--navy)}
+
+/* ---------- Reto exprés: «Acciones» se convierte en cronómetro ---------- */
+.mbtn{transition:opacity .3s,transform .4s cubic-bezier(.22,.61,.36,1),background .2s,box-shadow .2s}
+.crono{position:absolute;top:0;right:0;display:flex;flex-direction:column;align-items:center;justify-content:center;width:64px;height:34px;border-radius:18px;
+  background:#1c1c1f;color:#fff;box-shadow:0 10px 24px -10px #1c1c1fb3;opacity:0;transform:scale(.6);pointer-events:none;
+  transition:opacity .35s,transform .5s cubic-bezier(.34,1.56,.64,1),height .5s cubic-bezier(.22,.61,.36,1),background .3s}
+.crono b{font:800 24px/1 B,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.crono small{font:600 9px/1 I,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-top:3px}
+.menu.jugando .mbtn{opacity:0;transform:scale(.7);pointer-events:none}
+.menu.jugando .crono{opacity:1;transform:none;height:60px}
+.der.urge .crono{background:#d93a2b;animation:late-r .5s ease-in-out infinite alternate}
+@keyframes late-r{to{transform:scale(1.08)}}
+.tiempo{position:absolute;top:0;left:0;right:0;height:5px;z-index:4;opacity:0;transition:opacity .4s}
+.tiempo i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#f5b35f);transform-origin:left;border-radius:0 3px 3px 0}
+.der.juego .tiempo{opacity:1}
+.der.urge .tiempo i{background:#d93a2b;animation:parpa .5s steps(1) infinite}
+@keyframes parpa{50%{opacity:.25}}
+.der.juego{border-color:#ef8a3c80;box-shadow:0 0 0 3px #ef8a3c26,0 8px 22px -16px #1c1c1f66}
+
+/* acierto / fallo / victoria */
+.aviso{position:absolute;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none;opacity:0;font:800 34px/1 B,sans-serif;letter-spacing:-.02em;color:#fff}
+.der.rojo .aviso{animation:aviso 1.8s ease both;background:radial-gradient(70% 90% at 50% 50%,#e0443acc,#b8261ce6)}
+.der.oro .aviso{animation:aviso 1.8s ease both;color:#7a4a00;background:radial-gradient(60% 120% at 50% 50%,#fff6d8f2,#ffd77ae6 45%,#f5a83cd9)}
+.der.oro{box-shadow:0 0 0 4px #ffd77a99,0 0 60px 10px #ffcf6a80}
+@keyframes aviso{0%{opacity:0;transform:scale(1.05)}12%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
+.der.rojo{animation:tiembla .4s ease}
+@keyframes tiembla{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.anillo.bien{animation:bien .7s ease}
+@keyframes bien{40%{box-shadow:0 0 0 2px #2fa36b,0 0 0 12px #2fa36b40,0 14px 26px -12px #7a3510a6;transform:scale(1.06)}}
+.anillo.mal{animation:mal .6s ease}
+@keyframes mal{20%,60%{transform:translateX(-6px) rotate(-3deg);box-shadow:0 0 0 2px #d93a2b,0 0 0 10px #d93a2b40}40%,80%{transform:translateX(6px) rotate(3deg)}}
+.anillo.gana{animation:gana 1.6s ease}
+@keyframes gana{30%{transform:scale(1.12);box-shadow:0 0 0 3px #ffd77a,0 0 0 16px #ffd77a66,0 0 40px 10px #ffcf6a}}
+@media (prefers-reduced-motion:reduce){.der.rojo,.anillo.bien,.anillo.mal,.anillo.gana,.der.urge .crono{animation:none}}
+@media (max-width:620px){.menu.jugando .crono{height:46px;width:56px}.crono b{font-size:20px}.aviso{font-size:26px}.op.test{font-size:12.5px}}
+.der.juego .msgs{padding-right:94px}.msgs{transition:padding .4s}
