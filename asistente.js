@@ -29,32 +29,51 @@
   saludo = nombre ? saludo + ", " + nombre + " 👋" : "¡" + saludo + "! 👋";
 
   /* ---------- qué momento del curso es ---------- */
+  var NV = C.porNivel[NIVEL === "basica" ? "gb" : "gmgs"];
   var vac = (C.vacaciones || []).filter(function (v) { return entre(hoy, v.desde, v.hasta); })[0];
   var festivo = (C.festivos || []).some(function (f) { return dias(D(f), hoy) === 0; });
+  // día lectivo: de lunes a viernes, dentro del curso, sin festivos ni vacaciones
+  function lectivo(d) {
+    var w = d.getDay(); if (w === 0 || w === 6) return false;
+    if (d < D(C.inicioCurso) || d > D(C.finClases)) return false;
+    if ((C.festivos || []).some(function (f) { return dias(D(f), d) === 0; })) return false;
+    return !(C.vacaciones || []).some(function (v) { return entre(d, v.desde, v.hasta); });
+  }
+  function lectivoAnterior(d) { var x = new Date(d); for (var k = 0; k < 40; k++) { x.setDate(x.getDate() - 1); if (lectivo(x)) return x; } return null; }
   var candidatos = [];   // [lista de mensajes, peso]
   function add(l, peso) { l = filtra(l); if (l.length) candidatos.push([l, peso]); }
+  function cerca(fecha, antes, despues) { var x = dias(hoy, D(fecha)); return x <= antes && x >= -despues; }  // x días antes / después
 
   if (vac) add(M.vacaciones[vac.nombre] || M.vacaciones.otras, 6);
   else if (festivo) add(M.vacaciones.otras, 6);
   else {
-    // primeros días de curso
     var dInicio = dias(D(C.inicioCurso), hoy);
     if (dInicio >= 0 && dInicio <= 3) add(M.primerDia, 8);
-    // vuelta de vacaciones (los 2 primeros días)
-    (C.vacaciones || []).forEach(function (v) { var x = dias(D(v.hasta), hoy); if (x >= 1 && x <= 3 && v.nombre !== "verano") add(M.vuelta, 5); });
-    // últimos 2-3 días antes de vacaciones
-    (C.vacaciones || []).forEach(function (v) { var x = dias(hoy, D(v.desde)); if (x >= 1 && x <= 3) add((M.finTrimestre[v.nombre] || []), 6); });
-    // evaluaciones
-    (C.evaluaciones || []).forEach(function (e) {
-      var aEx = dias(hoy, D(e.examenes.desde));
-      if (aEx >= 1 && aEx <= 7) add(M.antesEvaluacion, 5);
-      if (entre(hoy, e.examenes.desde, e.examenes.hasta)) add(M.examenes, 5);
-      var tJ = dias(D(e.junta), hoy);
-      if (tJ >= 1 && tJ <= 7) add(M.informes, 7);
+    // vuelta de vacaciones (los primeros días)
+    (C.vacaciones || []).forEach(function (v) { var x = dias(D(v.hasta), hoy); if (x >= 1 && x <= 3 && v.nombre !== "verano") add(M.vuelta, 9); });
+    // últimos días antes de vacaciones
+    (C.vacaciones || []).forEach(function (v) { var x = dias(hoy, D(v.desde)); if (x >= 1 && x <= (v.nombre === "febrero" ? 2 : 3)) add((M.finTrimestre[v.nombre] || []), 10); });
+    // evaluaciones: la semana antes de la primera junta y los días después de la última (notas al caer)
+    (NV.evaluaciones || []).forEach(function (e) {
+      var a1 = dias(hoy, D(e.juntas[0])); if (!e.final && a1 >= 1 && a1 <= 7) add(M.antesEvaluacion, 9);
+      var tJ = dias(D(e.juntas[e.juntas.length - 1]), hoy); if (tJ >= 1 && tJ <= 6) add(M.informes, 10);
     });
-    // prácticas (las 4 semanas antes)
-    var pr = C.practicas && C.practicas.porNivel && C.practicas.porNivel[NIVEL];
-    if (pr) { var aP = dias(hoy, D(pr.desde)); if (aP >= 1 && aP <= 28) add(M.practicas, 4); }
+    // exámenes de junio (ordinaria y extraordinaria)
+    (NV.examenes || []).forEach(function (x) {
+      var aEx = dias(hoy, D(x.desde));
+      if (!x.extra && aEx >= 1 && aEx <= 7) add(M.antesEvaluacion, 9);
+      if (entre(hoy, x.desde, x.hasta)) add(x.extra ? M.extraordinaria : M.examenes, 10);
+    });
+    // prácticas (FFE): las 3 semanas antes y la semana en que empiezan
+    (NV.ffe || []).forEach(function (f) { var x = dias(hoy, D(f)); if (x >= 1 && x <= 21) add(M.practicas, 6); if (x <= 0 && x >= -4) add(M.ffeSemana, 8); });
+    // proyecto intermodular
+    if (NV.proyecto) {
+      if (cerca(NV.proyecto.inicio, 3, 3)) add(M.proyectoInicio, 8);
+      (NV.proyecto.fin || []).forEach(function (f) { var x = dias(hoy, D(f)); if (x >= 1 && x <= 7) add(M.proyectoFin, 6); });
+    }
+    if (NV.convalidaciones && entre(hoy, NV.convalidaciones.desde, NV.convalidaciones.hasta)) add(M.convalidaciones, 5);
+    if (NV.renuncia) { var xr = dias(hoy, D(NV.renuncia)); if (xr >= 0 && xr <= 10) add(M.renuncia, 6); }
+    (NV.reclamaciones || []).forEach(function (r) { if (entre(hoy, r[0], r[1])) add(M.reclamaciones, 8); });
   }
 
   // Navidad (1 dic – 6 ene)
@@ -185,13 +204,13 @@
   /* racha de retos superados (días de clase seguidos; el fin de semana no la rompe) */
   var sub = document.getElementById("sub"), DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"], MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
   function leeRacha() { try { return JSON.parse(localStorage.getItem("asistenteRachaReto") || "null") || { n: 0 }; } catch (e) { return { n: 0 }; } }
-  function sigueViva(r) { if (!r.ult) return false; var dd = dias(D(r.ult), hoy); return dd === 0 || dd === 1 || (dd <= 3 && hoy.getDay() === 1); }
+  function sigueViva(r) {
+    if (!r.ult) return false; if (dias(D(r.ult), hoy) === 0) return true;
+    var p = lectivoAnterior(hoy); return !!p && dias(D(r.ult), p) === 0;   // superado el último día lectivo
+  }
+  function nRacha() { var r = leeRacha(); return sigueViva(r) ? r.n : 0; }
   function pintaSub(anima) {
-    var r = leeRacha(), n = sigueViva(r) ? r.n : 0;
-    var rc = document.getElementById("racha");
     sub.textContent = DIAS[hoy.getDay()] + ", " + hoy.getDate() + " " + MESES[hoy.getMonth()];
-    rc.textContent = n >= 1 ? "🔥 " + n + (n === 1 ? " día de racha" : " días de racha") : "¡Empieza tu racha! 🔥";
-    if (anima) { rc.classList.remove("sube"); void rc.offsetWidth; rc.classList.add("sube"); }
   }
   function sumaRacha() {
     var r = leeRacha(), hoyS = hoy.getFullYear() + "-" + String(hoy.getMonth() + 1).padStart(2, "0") + "-" + String(hoy.getDate()).padStart(2, "0");
@@ -215,19 +234,31 @@
   /* ---------- Reto exprés: 3 preguntas en 30 segundos ---------- */
   var menu = document.getElementById("menu"), seg = document.getElementById("seg"), tbar = document.getElementById("tbar"), aviso = document.getElementById("aviso");
   var enJuego = false, tJ, fJ, n = 0, tanda = [];
+  function azarSemilla(s) { return function () { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function preguntasDelDia() {
+    var P = window.PREGUNTAS, N = P.length, k = 0, x = new Date(D(C.inicioCurso));
+    while (x < hoy) { if (lectivo(x)) k++; x.setDate(x.getDate() + 1); }      // nº de día lectivo del curso
+    if (!lectivo(hoy)) k += 500 + hoy.getDate();                              // fines de semana y festivos: otra tanda
+    var ini = k * 6, ciclo = Math.floor(ini / N), r = azarSemilla(ciclo * 7919 + (NIVEL === "basica" ? 1 : NIVEL === "medio" ? 2 : 3));
+    var orden = P.map(function (p, i) { return i; });
+    for (var i = N - 1; i > 0; i--) { var jx = Math.floor(r() * (i + 1)), t = orden[i]; orden[i] = orden[jx]; orden[jx] = t; }
+    var out = []; for (var m = 0; m < 6; m++) out.push(orden[(ini + m) % N]);
+    return out;
+  }
   function juego() {
     reg.intentos++; guarda();
-    var libres = M.retos.map(function (x, i) { return i; }).filter(function (i) { return reg.vistas.indexOf(i) < 0; });
-    if (libres.length < 3) { reg.vistas = []; libres = M.retos.map(function (x, i) { return i; }); }
-    tanda = libres.sort(function () { return Math.random() - .5; }).slice(0, 3);
-    reg.vistas = reg.vistas.concat(tanda); guarda();
+    var hoyP = preguntasDelDia(), r2 = Math.random;
+    tanda = (reg.intentos === 1 ? hoyP.slice(0, 3) : hoyP.slice(3, 6)).map(function (i) {
+      var p = window.PREGUNTAS[i], ops = [p[1], p[2], p[3]].sort(function () { return r2() - .5; });
+      return { t: p[0], o: ops, c: ops.indexOf(p[1]) };
+    });
     n = 0; enJuego = true; rapido = true; ultimo = null;
     der.classList.add("juego"); menu.classList.remove("on"); menu.classList.add("jugando");
     seg.textContent = "30"; tbar.style.transition = "none"; tbar.style.transform = "scaleX(1)"; der.classList.remove("urge");
     alberto(M.arrancaReto); siguientePregunta(true);
   }
   function siguientePregunta(primera) {
-    var qq = M.retos[tanda[n]], letras = ["A", "B", "C", "D"];
+    var qq = tanda[n], letras = ["A", "B", "C", "D"];
     alberto((n + 1) + "/3 · " + qq.t);
     ofrece(qq.o.map(function (txt, i) { return { txt: txt, letra: letras[i], fn: function () { contesta(i === qq.c, qq); } }; }),
       primera ? arrancaReloj : null);
@@ -341,7 +372,12 @@
     b.onclick = function () {
       abre(false); if (enJuego) return;
       var antes = ultimo;
-      if (b.dataset.a === "escribir") dice("Quiero escribirte por el aula virtual ✉️", function () { escribir(function () { retoma(antes); }); });
+      if (b.dataset.a === "racha") dice(M.rachaPide, function () {
+        var nn = nRacha(), txt = M.rachaDice[0][1];
+        M.rachaDice.forEach(function (x) { if (nn >= x[0]) txt = x[1]; });
+        alberto(txt.replace("{n}", nn)); alberto(M.rachaAviso); retoma(antes);
+      });
+      else if (b.dataset.a === "escribir") dice("Quiero escribirte por el aula virtual ✉️", function () { escribir(function () { retoma(antes); }); });
       else dice("Necesito respirar un momento 🌬️", function () { alberto(azar(M.vamosRespirar)); respira(function () { retoma(antes); }); });
     };
   });

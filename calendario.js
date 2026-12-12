@@ -1,37 +1,59 @@
 /* =====================================================================
-   CALENDARIO DEL CURSO · se actualiza una vez al año
+   CALENDARIO DEL CURSO 2026-27 · IES Luis Braille (Coslada)
    ---------------------------------------------------------------------
-   ⚠️ FECHAS PROVISIONALES (curso 2026-27) hasta tener el calendario
-   escolar oficial. Formato: "AAAA-MM-DD". Los rangos incluyen ambos días.
-   Si un nivel tiene una fecha distinta, se pone dentro de "porNivel".
+   Fuentes: calendario escolar de la Comunidad de Madrid 2026-27 y
+   «Calendario de fechas clave» del centro. Formato "AAAA-MM-DD".
+   Los rangos incluyen ambos días. Se actualiza una vez al año.
+   gmgs = Grado Medio y Grado Superior · gb = Grado Básico
    ===================================================================== */
 window.CALENDARIO = {
   curso: "2026-27",
 
   inicioCurso: "2026-09-08",
-  finCurso:    "2027-06-23",
+  finClases:   "2027-06-18",        // último día lectivo
 
-  // Vacaciones y puentes (sin clase)
+  // Sin clase (vacaciones y puentes)
   vacaciones: [
-    { nombre: "navidad",   desde: "2026-12-23", hasta: "2027-01-07" },
-    { nombre: "primavera", desde: "2027-03-19", hasta: "2027-03-28" },
-    { nombre: "verano",    desde: "2027-06-24", hasta: "2027-09-07" }
+    { nombre: "navidad",   desde: "2026-12-23", hasta: "2027-01-10" },
+    { nombre: "febrero",   desde: "2027-02-12", hasta: "2027-02-15" },
+    { nombre: "primavera", desde: "2027-03-19", hasta: "2027-03-29" },
+    { nombre: "verano",    desde: "2027-06-19", hasta: "2027-09-07" }
   ],
-  festivos: ["2026-10-12", "2026-11-02", "2026-12-07", "2026-12-08", "2027-05-03"],
+  // Festivos sueltos (nacionales, autonómicos y local de Coslada)
+  festivos: ["2026-10-12", "2026-11-02", "2026-12-07", "2026-12-08", "2027-06-14"],
 
-  // Evaluaciones: semana de exámenes y día de la junta de evaluación.
-  // Los informes se suben normalmente en los 5 días siguientes a la junta.
-  evaluaciones: [
-    { nombre: "1.ª evaluación", examenes: { desde: "2026-12-09", hasta: "2026-12-16" }, junta: "2026-12-17" },
-    { nombre: "2.ª evaluación", examenes: { desde: "2027-03-08", hasta: "2027-03-15" }, junta: "2027-03-16" },
-    { nombre: "evaluación final", examenes: { desde: "2027-06-01", hasta: "2027-06-09" }, junta: "2027-06-11" }
-  ],
-
-  // Prácticas en empresa (solo los niveles que las tengan)
-  practicas: {
-    porNivel: {
-      medio:    { desde: "2027-03-29" },
-      superior: { desde: "2027-03-29" }
+  porNivel: {
+    gmgs: {
+      // sesiones de evaluación (2.º y 1.º)
+      evaluaciones: [
+        { juntas: ["2026-11-26", "2026-11-30"] },
+        { juntas: ["2027-03-04", "2027-03-08"] },
+        { juntas: ["2027-06-01", "2027-06-07"], final: true }
+      ],
+      examenes: [
+        { desde: "2027-05-24", hasta: "2027-06-04" },                // convocatoria ordinaria (1.º y 2.º)
+        { desde: "2027-06-09", hasta: "2027-06-16", extra: true }    // extraordinaria
+      ],
+      ffe: ["2027-02-01", "2027-03-02", "2027-04-27"],              // inicios de prácticas (FFE)
+      proyecto: { inicio: "2026-10-01", fin: ["2027-02-26", "2027-05-21"] },
+      convalidaciones: { desde: "2026-09-15", hasta: "2026-09-30" },
+      renuncia: "2027-04-30",
+      reclamaciones: [["2027-06-02", "2027-06-04"], ["2027-06-08", "2027-06-10"], ["2027-06-21", "2027-06-23"]]
+    },
+    gb: {
+      evaluaciones: [
+        { juntas: ["2026-12-01", "2026-12-02"] },
+        { juntas: ["2027-02-23", "2027-02-24"] },
+        { juntas: ["2027-06-02", "2027-06-08"], final: true }
+      ],
+      examenes: [
+        { desde: "2027-05-24", hasta: "2027-06-04" },
+        { desde: "2027-06-09", hasta: "2027-06-16", extra: true }
+      ],
+      ffe: ["2027-04-06", "2027-04-13"],
+      proyecto: { inicio: "2026-10-01", fin: ["2027-04-02", "2027-04-09"] },
+      renuncia: "2027-04-30",
+      reclamaciones: [["2027-06-04", "2027-06-07"], ["2027-06-09", "2027-06-11"], ["2027-06-21", "2027-06-23"]]
     }
   }
 };

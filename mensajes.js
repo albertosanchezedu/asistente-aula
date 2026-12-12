@@ -67,19 +67,30 @@ window.MENSAJES = {
   finTrimestre: {      // los últimos 2-3 días antes de unas vacaciones
     navidad:   [{ t: "Últimos días antes de Navidad. Gracias por el esfuerzo de este trimestre, de verdad. Disfruta, que te lo has ganado 🎄❤️" }],
     primavera: [{ t: "Últimos días antes de las vacaciones de primavera. Gracias por el esfuerzo, de verdad. A recargar pilas 🌸" }],
+    febrero:   [{ t: "¡Puente a la vista! 🙌 Aprovecha para descansar… y repasar un poquito, que no muerde 😉" }],
     verano:    [{ t: "Últimos días de curso. Gracias por todo el esfuerzo de este año, de verdad. ¡Feliz verano! ☀️❤️" }]
   },
   vacaciones: {
     navidad:   [{ t: "Estamos de vacaciones. Desconecta, disfruta y come turrón por los dos 🎄" }],
     primavera: [{ t: "Estamos de vacaciones de primavera. Desconecta, que te lo has ganado 🌸" }],
     verano:    [{ t: "¡Vacaciones de verano! Desconecta, disfruta y nos vemos en septiembre ☀️" }],
+    febrero:   [{ t: "Hoy no hay clase: ¡puente! Disfruta y recarga pilas 🔋" }],
     otras:     [{ t: "Hoy no hay clase. Desconecta, que también es parte del trabajo 😉" }]
   },
   practicas: [         // las semanas antes de las prácticas (medio y superior)
-    { n: ["medio", "superior"], t: "¡Madre mía, ya no queda nada para las prácticas! Mantra para siempre: todos fuimos nuevos. Nadie espera que lo sepas todo, solo que tengas ganas." },
-    { n: ["medio", "superior"], t: "Se acercan las prácticas. Truquillo: solo hay una oportunidad de causar una primera impresión. Llega un poquito antes, sonríe y pregunta sin miedo." },
-    { n: ["medio", "superior"], t: "Vienen las prácticas. Apunta lo que te explican: además de ayudarte, da muy buena imagen 📝" }
+    { t: "¡Madre mía, ya no queda nada para las prácticas! Mantra para siempre: todos fuimos nuevos. Nadie espera que lo sepas todo, solo que tengas ganas." },
+    { t: "Se acercan las prácticas. Truquillo: solo hay una oportunidad de causar una primera impresión. Llega un poquito antes, sonríe y pregunta sin miedo." },
+    { t: "Vienen las prácticas. Apunta lo que te explican: además de ayudarte, da muy buena imagen 📝" }
   ],
+
+  /* ---------- Fechas clave del centro ---------- */
+  convalidaciones: [{ t: "Si tienes que pedir alguna convalidación, el plazo acaba el 30 de septiembre. ¡Que no se te pase! 📄", tono: "apoyo" }],
+  proyectoInicio: [{ t: "Arranca el Proyecto intermodular 🚀 Es donde se junta todo lo que aprendes en los módulos. ¡Va a molar!", tono: "apoyo" }],
+  proyectoFin: [{ t: "Recta final del Proyecto intermodular. Último empujón: revisa lo que falta y pregunta sin miedo 💪", tono: "apoyo" }],
+  ffeSemana: [{ t: "Esta semana empiezan prácticas en empresa. Si es tu caso: todos fuimos nuevos. Ganas, puntualidad y preguntar 💼", tono: "apoyo" }],
+  renuncia: [{ t: "Si estás pensando en renunciar a la convocatoria ordinaria, el plazo acaba el 30 de abril. Háblalo antes con tu tutor 🙂", tono: "apoyo" }],
+  reclamaciones: [{ t: "Si no estás de acuerdo con alguna nota, tienes unos días para reclamar. Pregúntame en clase cómo se hace 📄", tono: "apoyo" }],
+  extraordinaria: [{ t: "Convocatoria extraordinaria. Es otra oportunidad: organízate, respira y a por ella 💪", tono: "apoyo" }],
 
   /* ---------- Navidad (magia + logística, apto para todas las edades) ---------- */
   navidad: [
@@ -118,21 +129,7 @@ window.MENSAJES = {
     regular: "Hay días así. Empezamos de a poquitos y seguro que mejora 🙂",
     mal:     "Vaya… Normal, a veces cuesta. ¿Respiramos un momento juntos?"
   },
-  // Reto exprés: 3 preguntas en 30 s. o = opciones, c = la correcta (empieza en 0)
-  retos: [
-    { t: "¿Qué significa FIFO en un almacén?", o: ["Lo primero que entra, sale primero", "Lo último que entra, sale primero", "Lo más caro sale antes"], c: 0 },
-    { t: "En el súper, ¿por qué lo caro está a la altura de los ojos?", o: ["Porque pesa menos", "Porque es donde más se mira", "Por orden alfabético"], c: 1 },
-    { t: "¿Qué es el picking?", o: ["Hacer inventario", "Montar el escaparate", "Preparar pedidos cogiendo productos"], c: 2 },
-    { t: "¿Qué es el PVP?", o: ["El precio que pagas en caja", "Lo que paga la tienda al proveedor", "Un tipo de descuento"], c: 0 },
-    { t: "Costaba 50 € y ahora 40 €. ¿Qué descuento es?", o: ["10 %", "20 %", "25 %"], c: 1 },
-    { t: "¿Para qué sirve el stock de seguridad?", o: ["Para guardar lo que no se vende", "Para las devoluciones", "Para no quedarte sin producto"], c: 2 },
-    { t: "¿Dónde suele estar la leche en un súper?", o: ["Al fondo, para que recorras la tienda", "Junto a la caja", "En la entrada"], c: 0 },
-    { t: "Un 3x2 significa…", o: ["Pagas 3 y te llevas 2", "Te llevas 3 y pagas 2", "3 € el par"], c: 1 },
-    { t: "¿Qué es un producto de compra por impulso?", o: ["Uno que planeas comprar", "Uno que compras sin haberlo pensado", "Uno muy caro"], c: 1 },
-    { t: "El IVA general en España es del…", o: ["10 %", "16 %", "21 %"], c: 2 },
-    { t: "¿Qué es un lineal?", o: ["El espacio de estanterías donde se expone el producto", "Una fila de clientes", "Un tipo de etiqueta"], c: 0 },
-    { t: "¿Qué hace un proveedor?", o: ["Compra a la tienda", "Vende o suministra a la tienda", "Reparte publicidad"], c: 1 }
-  ],
+  // Las preguntas del reto están en preguntas.js
   invitaReto: [
     "Reto exprés: 3 preguntas en 30 segundos para calentar la mente antes de clase 🔥 ¿Te atreves?",
     "¿Calentamos la cabeza? 3 preguntas, 30 segundos. Sin presión… bueno, un poco 😏",
@@ -147,6 +144,17 @@ window.MENSAJES = {
   finDia: "Por hoy, se acabó la charla. ¡A trabajar! 💪 Si necesitas algo, tienes el botón de Acciones.",
   noReto: "Vale, otro día será 😉 ¡A trabajar! Si necesitas algo, tienes el botón de Acciones.",
   yaJugado: "Por hoy ya hemos calentado la mente 💪 ¡A trabajar! Si necesitas algo, tienes el botón de Acciones.",
+  // «Consultar mi racha» (desde Acciones)
+  rachaPide: "¿Cuántos días llevo de racha? 🔥",
+  rachaDice: [
+    [0, "Aún no tienes racha. Supera el reto de hoy y empiezas 🔥"],
+    [1, "Llevas 1 día. Todo empieza por uno 💪"],
+    [2, "Llevas {n} días seguidos. ¡Vas bien! 🔥"],
+    [5, "¡{n} días seguidos! Pedazo de máquina 🚀"],
+    [10, "¡{n} días! Madre mía, eres una leyenda 🏆"],
+    [20, "¡{n} días seguidos! Esto ya es otro nivel 👑"]
+  ],
+  rachaAviso: "Ojo: tu racha solo se guarda en este ordenador. Si entras desde otro, no cuenta.",
   // reacción del alumno a un mensaje que no pide respuesta (según el tono)
   reaccionApoyo: ["¡Gracias, Alberto! 🙌", "¡Gracias! 💪"],
   reaccionRisa: ["Jajaja 😂", "Jajaja, qué crack 😄"],
