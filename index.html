@@ -6,6 +6,14 @@
 <title>Alberto · Asistente del aula</title>
 <!-- Uso: albertoideando.com/asistente/basica|medio|superior?n={firstname}
      (o index.html?nivel=basica&n=…). Para probar: &fecha=2026-12-14&hora=9 -->
+<script>
+  // el color del nivel se pone antes de pintar nada (sin parpadeo naranja)
+  (function () {
+    var q = new URLSearchParams(location.search), r = (location.pathname.match(/\/(basica|medio|superior)\/?$/) || [])[1];
+    var n = (q.get("nivel") || r || "").toLowerCase();
+    if (/^(basica|medio|superior)$/.test(n)) document.documentElement.className += " nv-" + n;
+  })();
+</script>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
