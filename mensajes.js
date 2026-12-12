@@ -294,7 +294,22 @@ window.MENSAJES = {
     "Para, para, que me vas a hundir del todo 😵",
     "Acho, ¿te aburres o qué? Jajaja 😏",
     "Que me vas a aplastar la cabeza, acho, jajaja 🙃",
-    "Jajaja, ¿quieres comprobar si rebota? Spoiler: poco 😂"
+    "Jajaja, ¿quieres comprobar si rebota? Spoiler: poco 😂",
+    "Si estudiaras con la insistencia con la que me aplastas la cabeza, sacabas un 10 😏",
+    "Si hicieras las tareas con esta rapidez, ibas sobrado de nota 😂",
+    "Esa constancia en el temario y te veo con matrícula de honor 🏅",
+    "Acho, si clicaras así en Moodle para entregar las tareas… 😏",
+    "Con esta energía, ¿cuántas actividades habrías entregado ya? 🤔",
+    "Si repasaras los apuntes tantas veces como me tocas la cabeza, aprobado seguro 📚",
+    "Qué dedo más rápido… ¿y para escribir los ejercicios no? 😂",
+    "Si pusieras este empeño en clase, me tendría que inventar notas nuevas 😏",
+    "Esa velocidad de clic la quiero ver en el próximo reto, ¿eh? ⏱️",
+    "Si te leyeras el tema con estas ganas, ¡madre mía qué examen! 😂",
+    "Acho, que yo no soy la tarea… aunque parece que me tienes más ganas 😏",
+    "Con esta dedicación, el Proyecto intermodular lo terminabas mañana 😂",
+    "Si estudiaras así, el profe de al lado me preguntaría qué te he dado 😎",
+    "Diez toques en un minuto. Diez ejercicios en una hora y te invito a un Cola Cao ☕",
+    "Esa insistencia, en los apuntes. Te lo digo con cariño 😂"
   ],
   cabeza30: [
     "¿Y dale con la cabeza, eh? Déjala quieta, chiquillo 😂",
