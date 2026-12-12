@@ -122,17 +122,18 @@
   var vp = document.getElementById("vp"), lista = document.getElementById("msgs");
   var repasando = false, rapido = false, cola = Promise.resolve(), anillo = document.getElementById("anillo");
   var FLECHA = '<svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+  lista.addEventListener("animationend", function (e) { if (e.animationName === "crece") abajo(); });
   function abajo() { vp.scrollTo({ top: vp.scrollHeight, behavior: reduce ? "auto" : "smooth" }); }
   function espera(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
-  function burbuja(texto, yo, enlace) {
-    var li = document.createElement("li"); li.className = "msg" + (yo ? " yo" : "");
+  function burbuja(texto, yo, enlace, enSitio) {
+    var li = enSitio || document.createElement("li"); li.className = "msg" + (yo ? " yo" : "") + (enSitio ? " lleno" : ""); li.innerHTML = "";
     var b = document.createElement("div"); b.className = "bubble" + (/@\w/.test(texto) ? " sel" : ""); b.textContent = texto; li.appendChild(b);
     if (enlace) {
       var a = document.createElement("a"); a.className = "blink"; a.href = enlace.link;
       a.target = enlace.top ? "_top" : "_blank"; if (!enlace.top) a.rel = "noopener";
       a.innerHTML = "<span></span>" + FLECHA; a.firstChild.textContent = enlace.txt; li.appendChild(a);
     }
-    lista.appendChild(li);
+    if (!enSitio) lista.appendChild(li);
     while (lista.children.length > 30) lista.removeChild(lista.firstChild);
     if (!repasando) { reg.chat = (reg.chat || []).concat([[texto, yo ? 1 : 0, enlace || 0]]).slice(-30); guarda(); }
     abajo();
@@ -150,8 +151,8 @@
       cola = cola.then(function () {
         var li = document.createElement("li"); li.className = "msg"; anillo.classList.add("habla");
         li.innerHTML = '<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>'; lista.appendChild(li); abajo();
-        return espera(rapido ? 260 : Math.min(1400, 450 + t.length * 12)).then(function () {
-          lista.removeChild(li); burbuja(t, false, i === tr.length - 1 ? enlace : null); return espera(rapido ? 80 : 220);
+        return espera(rapido ? 520 : Math.min(1400, 450 + t.length * 12)).then(function () {
+          burbuja(t, false, i === tr.length - 1 ? enlace : null, li); return espera(rapido ? 180 : 220);
         }).then(function () { anillo.classList.remove("habla"); });
       });
     });
@@ -189,7 +190,7 @@
       });
     });
   }
-  function envia(o) { pend = null; estado(rapido ? "" : "Alberto está escribiendo…"); setTimeout(function () { burbuja(o.txt, true); }, reduce ? 0 : 140); cola = cola.then(function () { return espera(rapido ? 120 : 400); }); o.fn(); }
+  function envia(o) { pend = null; estado(rapido ? "" : "Alberto está escribiendo…"); burbuja(o.txt, true); cola = cola.then(function () { return espera(rapido ? 350 : 500); }); o.fn(); }
   function dice(txtYo, fn) { pend = null; burbuja(txtYo, true); cola = cola.then(function () { return espera(400); }); fn(); }  // mensaje del alumno desde «Acciones»
   function pregunta(t, ops) { ultimo = { t: t, ops: ops }; alberto(t); ofrece(ops); }        // Alberto pregunta y espera respuesta
   function termina(txt) { fin = true; pend = null; ultimo = null; if (txt) alberto(txt); cola.then(function () { estado("Hasta aquí la charla de hoy 👋"); }); }
@@ -228,7 +229,7 @@
     cola = cola.then(function () { return espera(700); });
     var lst = reg.dijoNo ? M.invitaTrasNo : reg.invitado ? M.invitaRetoOtraVez : M.invitaReto;
     reg.invitado = (reg.invitado || 0) + 1; guarda();
-    pregunta(azar(lst), [{ txt: azar(["¡Vamos! 🔥", "¡Venga! 💪", "¡Acepto! 😎", "¡Dale! ⚡"]), fn: juego },
+    pregunta(azar(lst), [{ txt: azar(["¡Vamos! 🔥", "¡Venga! 💪", "¡Acepto! 😎", "¡Dale! ⚡"]), fn: explica },
       { txt: azar(["Hoy no", "Ahora no", "Mejor luego"]), fn: function () { reg.dijoNo = true; guarda(); termina(azar(M.noReto)); } }]);
   }
   function responde(texto, enlace) { alberto(texto, enlace); despues(); }
@@ -253,6 +254,12 @@
     var out = []; for (var m = 0; m < 6; m++) out.push(orden[(ini + m) % N]);
     return out;
   }
+  // antes de empezar, Alberto explica las reglas y espera a que el alumno diga que está listo (sin reloj)
+  function explica() {
+    pregunta(azar(reg.intentos === 0 ? M.reglasReto : M.reglasRevancha), [
+      { txt: azar(M.listoReto), fn: juego },
+      { txt: azar(["Mejor luego", "Ahora no"]), fn: function () { reg.dijoNo = true; guarda(); termina(azar(M.noReto)); } }]);
+  }
   function juego() {
     reg.intentos++; guarda();
     var hoyP = preguntasDelDia(), r2 = Math.random;
@@ -267,7 +274,7 @@
     void tbar.offsetWidth;
     tbar.style.transition = "transform .8s cubic-bezier(.22,.61,.36,1) .2s"; tbar.style.transform = "scaleX(1)";
     prog.style.transition = "stroke-dashoffset .8s cubic-bezier(.22,.61,.36,1) .45s, stroke .8s ease"; prog.style.strokeDashoffset = 0;
-    alberto(reg.intentos === 1 ? azar(M.reglasReto) : azar(M.reglasRevancha)); siguientePregunta(true);
+    siguientePregunta(true);
   }
   function siguientePregunta(primera) {
     var qq = tanda[n], letras = ["A", "B", "C", "D"];
@@ -315,7 +322,7 @@
     cola = cola.then(function () { return espera(1500); });
     salJuego();
     alberto(motivo === "tiempo" ? M.tiempoReto : M.fallaReto.replace("{c}", qq.o[qq.c]));
-    if (reg.intentos < 2) pregunta(M.otraVezReto.replace("{n}", 2 - reg.intentos), [{ txt: "¡Revancha! 🔥", fn: juego }, { txt: "Mejor lo dejo", fn: function () { termina(azar(M.finDia)); } }]);
+    if (reg.intentos < 2) pregunta(M.otraVezReto.replace("{n}", 2 - reg.intentos), [{ txt: azar(["¡Revancha! 🔥", "¡Otra vez! 💪", "¡Va, la última! ⚡"]), fn: explica }, { txt: "Mejor lo dejo", fn: function () { termina(azar(M.finDia)); } }]);
     else termina(azar(M.finDia));
   }
   function gana() {
@@ -502,7 +509,7 @@
     repasando = true;
     reg.chat.forEach(function (c) { var li = burbuja(c[0], !!c[1], c[2] || null); });
     repasando = false;
-    lista.querySelectorAll(".bubble,.blink").forEach(function (b) { b.style.animation = "none"; });
+    lista.querySelectorAll(".msg,.bubble,.blink").forEach(function (b) { b.style.animation = "none"; });
     vp.scrollTop = vp.scrollHeight;
     cola = cola.then(function () { return espera(500); });
     var libre = !lectivo(hoy), fr = H < 6.5 || H >= 21 ? "noche" : H < 14.5 ? "manana" : "tarde";

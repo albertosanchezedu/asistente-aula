@@ -186,16 +186,17 @@ window.MENSAJES = {
     "Respeto tu «hoy no», pero el reto sigue aquí 😄"
   ],
   reglasReto: [
-    "Recuerda: 3 preguntas en 30 segundos y 2 intentos. Si no lo consigues, pierdes la racha 🔥",
-    "Reglas rápidas: 3 preguntas, 30 segundos, 2 intentos. Si fallas los dos, adiós racha 🔥",
-    "30 segundos para 3 preguntas. Tienes 2 intentos para no perder la racha 🔥",
-    "Ojo: 3 preguntas, 30 segundos y solo 2 intentos. ¡Que no se escape la racha! 🔥"
+    "Te explico: 3 preguntas, 30 segundos y 2 intentos. Si no lo consigues, pierdes la racha 🔥 El reloj empieza cuando me digas.",
+    "Reglas rápidas: 3 preguntas en 30 segundos. Tienes 2 intentos para no perder la racha 🔥 ¿Listo?",
+    "Así funciona: te hago 3 preguntas y tienes 30 segundos. Hay 2 intentos; si fallas los dos, adiós racha 🔥 Cuando quieras.",
+    "Ojo: 3 preguntas, 30 segundos y solo 2 intentos. El tiempo no corre hasta que me digas que estás listo ⏱️"
   ],
   reglasRevancha: [
-    "Último intento: 3 preguntas nuevas, 30 segundos. ¡A por ello! 🔥",
-    "Revancha: preguntas nuevas y otros 30 segundos. ¡Tú puedes! 💪",
-    "Segunda oportunidad. 3 preguntas nuevas, mismo reloj. ¡Vamos! ⏱️"
+    "Último intento: 3 preguntas nuevas y otros 30 segundos. Respira y avísame 🔥",
+    "Revancha: preguntas nuevas, mismo reloj. Cuando estés listo, empezamos 💪",
+    "Segunda oportunidad: 3 preguntas nuevas en 30 segundos. Tú mandas ⏱️"
   ],
+  listoReto: ["¡A por ello! 🔥", "¡Listo! 💪", "¡Vamos allá! ⚡", "¡Preparado! 😎", "¡Dale! 🚀"],
   ordinal: ["Primera pregunta:", "Segunda pregunta:", "Última pregunta:"],
   aciertoCorto: ["¡Bien! ✅", "¡Eso es! ✅", "¡Correcto! ✅"],
   ganaReto: "¡3 de 3! Mente caliente para clase 🔥",
