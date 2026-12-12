@@ -551,7 +551,7 @@ window.MENSAJES = {
     "Si estudiaras con la insistencia con la que me aplastas la cabeza, sacabas un 10 😮‍💨",
     "Si hicieras las tareas con tanta insistencia como haces clic, ibas sobrado de nota 😂",
     "Esa constancia en el temario y te veo con matrícula de honor 🏅",
-    "Acho, si clicaras así en Moodle para entregar las tareas… 😮‍💨",
+    "Acho, si clicaras así en el aula virtual para entregar las tareas… 😮‍💨",
     "Con esta energía, ¿cuántas actividades habrías entregado ya? 🤔",
     "Si repasaras los apuntes tantas veces como me clicas la cabeza, aprobado seguro 📚",
     "Vaya insistencia… pa hacer los ejercicios no, ¿eh? 😂",
