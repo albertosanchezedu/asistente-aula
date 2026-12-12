@@ -26,6 +26,17 @@ window.CALENDARIO = {
   // (solo los de los próximos 15 días). nivel: "basica" | "medio" | "superior"
   // Ejemplo: { nivel: "medio", grupo: "1.º B", modulo: "Técnicas de almacén", fecha: "2026-12-17" },
   examenesGrupo: [
+    { nivel: "superior", grupo: "2.º de Transporte y Logística", modulo: "Logística de Aprovisionamiento (tema de contratos)", fecha: "2026-12-15" }
+  ],
+
+  // Otros avisos del centro o de clase (salen en «Fechas importantes» y como recordatorio la víspera y el día).
+  // nivel: "basica" | "medio" | "superior" | "todos". Si es un solo día, quita «hasta».
+  eventos: [
+    { nivel: "medio",  desde: "2026-12-14", hasta: "2026-12-16", txt: "🎄 Mercadillo navideño" },
+    { nivel: "medio",  desde: "2026-12-21", txt: "🎤 Presentación del reto" },
+    { nivel: "basica", desde: "2026-12-16", hasta: "2026-12-22", txt: "🤝 Recogida solidaria" },
+    { nivel: "todos",  desde: "2026-12-21", txt: "⏰ No hay clase a última hora" },
+    { nivel: "todos",  desde: "2026-12-22", txt: "🔔 Las clases terminan a la hora del recreo" }
   ],
 
   porNivel: {

@@ -82,6 +82,28 @@
   // Navidad (1 dic – 6 ene)
   var mes = hoy.getMonth() + 1, dia = hoy.getDate();
   if ((mes === 12) || (mes === 1 && dia <= 6)) add(M.navidad, 4);
+  // avisos de clase y exámenes de grupo: la víspera y el mismo día (tienen prioridad)
+  var avisosHoy = [];
+  (function () {
+    var DSEM = ["el domingo", "el lunes", "el martes", "el miércoles", "el jueves", "el viernes", "el sábado"];
+    var man = (function () { var x = new Date(hoy); for (var k = 0; k < 10; k++) { x.setDate(x.getDate() + 1); if (lectivo(x)) return x; } return null; })();
+    function esHoy(s) { return dias(hoy, D(s)) === 0; }
+    function esManana(s) { return man && dias(man, D(s)) === 0; }
+    var cuando = man ? (dias(hoy, man) === 1 ? "mañana" : DSEM[man.getDay()]) : "mañana";
+    function limpio(t) { return t.replace(/^\S+\s/, ""); }
+    (C.examenesGrupo || []).forEach(function (e) {
+      if (e.nivel !== NIVEL && NIVEL !== "todos") return;
+      if (esHoy(e.fecha)) avisosHoy.push({ t: "Si eres de " + e.grupo + ", hoy tienes el examen de " + e.modulo + ". ¡Mucho ánimo, que lo has trabajado! 💪", tono: "apoyo" });
+      else if (esManana(e.fecha)) avisosHoy.push({ t: "Si eres de " + e.grupo + ", recuerda que " + cuando + " tienes el examen de " + e.modulo + ". Un repasito y a descansar 💪", tono: "apoyo" });
+    });
+    (C.eventos || []).forEach(function (e) {
+      if (e.nivel !== "todos" && e.nivel !== NIVEL && NIVEL !== "todos") return;
+      var x = limpio(e.txt);
+      if (esHoy(e.desde)) avisosHoy.push({ t: (e.hasta ? "Hoy empieza: " : "Recuerda, hoy: ") + x.charAt(0).toLowerCase() + x.slice(1) + " " + e.txt.split(" ")[0], tono: "info" });
+      else if (esManana(e.desde)) avisosHoy.push({ t: "Que no se te olvide: " + cuando + ", " + x.charAt(0).toLowerCase() + x.slice(1) + " " + e.txt.split(" ")[0], tono: "info" });
+    });
+  })();
+
   // épocas comerciales del año (fechas aproximadas; las móviles se calculan)
   var com = M.comerciales, Y = hoy.getFullYear();
   function f(mm, dd) { return new Date(Y, mm - 1, dd); }
@@ -153,6 +175,7 @@
   }
   // Trocea un texto largo en mensajes cortos (por frases)
   function trozos(t) {
+    t = t.replace(/(\d)\.(º|ª)/g, "$1\u2024$2");   // «2.º» no es final de frase
     var fr = t.match(/[^.!?…]+(?:[.!?…]+|$)(?:\s*[\u{1F300}-\u{1FAFF}☀-➿️‍]+)*/gu) || [t], out = [], cur = "";
     fr.forEach(function (f) { f = f.trim(); if (!f) return; if (cur && (cur + " " + f).length > 80) { out.push(cur); cur = f; } else cur = cur ? cur + " " + f : f; });
     if (cur) { if (out.length && cur.length < 22) out[out.length - 1] += " " + cur; else out.push(cur); }
@@ -397,6 +420,7 @@
       } else if (a.link) ops.push({ txt: a.txt, fn: function () { responde("Aquí lo tienes 👇", { link: a.link, txt: a.txt }); } });
     });
     if (!ops.length) {   // no pide respuesta: una reacción que encaje con el tono
+      if (m.tono === "info") { ops.push({ txt: azar(M.reaccionInfo), fn: function () { responde(azar(M.contestaInfo)); } }); return ops; }
       var ap = APOYO.indexOf(m) >= 0 || m.tono === "apoyo";
       ops.push({ txt: azar(ap ? M.reaccionApoyo : M.reaccionRisa), fn: function () { responde(azar(ap ? M.contestaApoyo : M.contestaRisa)); } });
     }
@@ -452,6 +476,13 @@
     (C.examenesGrupo || []).filter(function (e) { return (e.nivel === NIVEL || NIVEL === "todos") && pronto(e.fecha); })
       .sort(function (a, b) { return D(a.fecha) - D(b.fecha); })
       .forEach(function (e) { out.push("📝 Si eres de " + e.grupo + ": examen de " + e.modulo + " el " + fd(e.fecha) + falta(e.fecha)); });
+    (C.eventos || []).filter(function (e) { return e.nivel === "todos" || e.nivel === NIVEL || NIVEL === "todos"; }).forEach(function (e) {
+      var h = e.hasta || e.desde;
+      if (!solapa(e.desde, h)) return;
+      if (!e.hasta) out.push(e.txt + ": " + fd(e.desde) + falta(e.desde));
+      else if (dias(hoy, D(e.desde)) <= 0) out.push(e.txt + ": hasta el " + fd(h));
+      else out.push(e.txt + ": del " + fd(e.desde) + " al " + fd(h) + falta(e.desde));
+    });
     (NV.examenes || []).forEach(function (e) { if (solapa(e.desde, e.hasta)) out.push("📝 Exámenes de la convocatoria " + (e.extra ? "extraordinaria" : "ordinaria") + ": del " + fd(e.desde) + " al " + fd(e.hasta)); });
     (NV.evaluaciones || []).forEach(function (e) { var js = e.juntas.filter(pronto); if (js.length) out.push("📋 Sesiones de evaluación: " + js.map(fd).join(" y ") + ". Las notas, poco después"); });
     (NV.ffe || []).forEach(function (f) { if (pronto(f)) out.push("💼 Empiezan prácticas en empresa (FFE): " + fd(f) + falta(f)); });
@@ -555,6 +586,7 @@
     if (hecho()) termina(); else despues();
   } else {
     alberto(saludo);
-    cuenta(elige());
+    // si hay examen o aviso, va primero (todos juntos)
+    cuenta(avisosHoy.length ? { t: avisosHoy.map(function (a) { return a.t; }).join(" "), tono: avisosHoy.some(function (a) { return a.tono === "apoyo"; }) ? "apoyo" : "info" } : elige());
   }
 })();

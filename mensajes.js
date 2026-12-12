@@ -594,6 +594,8 @@ window.MENSAJES = {
   fechasNada: ["En las próximas dos semanas no hay nada importante en el calendario. ¡Aprovecha para ir al día! 😉", "Pues en los próximos 15 días, nada destacado. Buen momento para ponerte al día 😉", "Nada importante en las próximas dos semanas. ¡A aprovecharlas! 💪"],
   rachaAviso: "Ojo: tu racha solo se guarda en este ordenador. Si entras desde otro, no cuenta.",
   // reacción del alumno a un mensaje que no pide respuesta (según el tono)
+  reaccionInfo: ["¡Apuntado! 📝", "Vale, gracias 👍", "¡Gracias por avisar! 🙌", "Me lo apunto 📝"],
+  contestaInfo: ["Perfecto 👍", "Genial 😉", "Así no se te pasa 📝", "Bien hecho 🙂"],
   reaccionApoyo: ["Gracias 🙂", "¡Gracias, Alberto!", "Lo intentaré 💪", "Vale 👍"],
   reaccionRisa: ["Jajaja 😂", "Jaja, tal cual 😄", "Jajaja, muy bueno 😂", "Jajajaja 🤣"],
   contestaApoyo: ["Así me gusta 💪", "Venga, que tú puedes", "💪", "Ánimo 🙂"],
