@@ -146,6 +146,10 @@ window.MENSAJES = {
   ],
   antesDeEscribirNoche: "Te contestaré mañana en horario de clase 🌙",
   mejorEnClase: "¡Genial! Te espero en clase y lo vemos juntos 😊",
+  mejorEnClaseVarias: ["¡Genial! Te espero en clase y lo vemos juntos 😊", "¡Perfecto! Mañana lo vemos en un momento 🙌", "Hecho. Apúntatelo para no olvidarlo y lo vemos en clase 📝"],
+  quieroOtraVez: ["Oye, al final sí quiero escribirte", "Quiero escribirte", "Mejor te escribo 😅"],
+  cambioOpinion: ["¡Anda! ¿Has cambiado de opinión? 😄 Sin problema, escríbeme y te leo.", "Jajaja, vale, vale. Si no puede esperar a clase, adelante 😉", "¿Al final sí? Tranquilo, para eso estoy. Escríbeme 💬"],
+  otraVezEscribir: ["¿Otra vez por aquí? Dime, que te leo 🙂", "Claro. Si es algo cortito, recuerda que en clase lo vemos al momento. Si no, adelante 💬"],
   respuestasDuda: { clase: "Mejor en clase", escribir: "Escribir ahora" },
 
   /* ---------- Respiración ---------- */

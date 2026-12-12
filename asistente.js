@@ -175,12 +175,16 @@
       ? [{ txt: "Ahora no", fn: function () { yo("Ahora no"); alberto("Vale. Aquí estoy si me necesitas 🙂"); respuestas(base()); } }, { txt: "Vale, respiramos", cls: "prim", fn: function () { yo("Vale, respiramos"); respira(); } }]
       : base());
   }
-  // Botón de arriba: antes de abrir la mensajería, el paso amable
+  // Botón «Escríbeme»: antes de abrir la mensajería, el paso amable (y reacciona si cambias de opinión)
+  var veces = 0, eligioClase = false;
   document.getElementById("esc").onclick = function () {
-    yo("Quiero escribirte");
-    alberto(azar(M.antesDeEscribir) + ((H >= 21 || H < 7) ? " " + M.antesDeEscribirNoche : ""));
+    veces++;
+    var noche = (H >= 21 || H < 7) ? " " + M.antesDeEscribirNoche : "";
+    if (eligioClase) { yo(azar(M.quieroOtraVez)); alberto(azar(M.cambioOpinion) + noche); }
+    else if (veces > 1) { yo(azar(M.quieroOtraVez)); alberto(azar(M.otraVezEscribir) + noche); }
+    else { yo("Quiero escribirte"); alberto(azar(M.antesDeEscribir) + noche); }
     respuestas([
-      { txt: M.respuestasDuda.clase, fn: function () { yo(M.respuestasDuda.clase); alberto(M.mejorEnClase); respuestas(base()); } },
+      { txt: M.respuestasDuda.clase, fn: function () { eligioClase = true; yo(M.respuestasDuda.clase); alberto(azar(M.mejorEnClaseVarias)); respuestas(base()); } },
       { txt: M.respuestasDuda.escribir, link: URL_MENSAJES, top: true, cls: "prim" }]);
   };
 
