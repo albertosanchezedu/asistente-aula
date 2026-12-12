@@ -57,7 +57,7 @@ window.MENSAJES = {
     { t: "Se acerca la evaluación. Revisa que tienes todas las actividades subidas y vamos a por el examen 💪" }
   ],
   examenes: [          // durante la semana de exámenes
-    { t: "Semana de exámenes. Si un día los nervios aprietan, respira conmigo un momento.", acciones: [{ txt: "Respirar", accion: "respira" }] },
+    { t: "Semana de exámenes. Si un día los nervios aprietan, para y respira un momento.", acciones: [{ txt: "Respirar", accion: "respira" }] },
     { t: "Vamos a por el examen 💪 Lo que has trabajado está ahí, aunque los nervios digan lo contrario." }
   ],
   informes: [          // los días siguientes a la junta de evaluación
@@ -343,7 +343,7 @@ window.MENSAJES = {
   reaccionRisa: ["Jajaja", "Jaja, tal cual", "😂", "Jajaja, muy bueno"],
   contestaApoyo: ["Así me gusta 💪", "Venga, que tú puedes", "💪", "Ánimo 🙂"],
   contestaRisa: ["😄", "Jeje", "A que sí 😄", "Pues eso 😂"],
-  vamosRespirar: ["Claro. Vamos a hacerlo juntos, sigue el círculo 🌬️", "Muy buena idea. Despacito, conmigo 🌬️"],
+  vamosRespirar: ["Vamos a ello. Sigue el círculo 🌬️", "Vamos a ello, despacito 🌬️"],
   trasRespirar: {
     pregunta: "¿Te ha venido bien?",
     si: "Sí, mucho mejor 😌", poco: "Un poquito 🙂",
