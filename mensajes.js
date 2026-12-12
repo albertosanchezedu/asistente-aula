@@ -235,10 +235,10 @@ window.MENSAJES = {
   fechasNada: "En los próximos 15 días no hay nada importante en el calendario. ¡Aprovecha para ir al día! 😉",
   rachaAviso: "Ojo: tu racha solo se guarda en este ordenador. Si entras desde otro, no cuenta.",
   // reacción del alumno a un mensaje que no pide respuesta (según el tono)
-  reaccionApoyo: ["¡Gracias, Alberto! 🙌", "¡Gracias! 💪"],
-  reaccionRisa: ["Jajaja 😂", "Jajaja, buenísimo 😂", "Me has hecho reír 😄"],
-  contestaApoyo: ["¡A por todas! 💪", "Para eso estoy 😊"],
-  contestaRisa: ["😄", "Jajaja, me alegra que te haga gracia 😄"],
+  reaccionApoyo: ["Gracias 🙂", "¡Gracias, Alberto!", "Lo intentaré 💪", "Vale 👍"],
+  reaccionRisa: ["Jajaja", "Jaja, tal cual", "😂", "Jajaja, muy bueno"],
+  contestaApoyo: ["Así me gusta 💪", "Venga, que tú puedes", "💪", "Ánimo 🙂"],
+  contestaRisa: ["😄", "Jeje", "A que sí 😄", "Pues eso 😂"],
   vamosRespirar: ["Claro. Vamos a hacerlo juntos, sigue el círculo 🌬️", "Muy buena idea. Despacito, conmigo 🌬️"],
   trasRespirar: {
     pregunta: "¿Te ha venido bien?",

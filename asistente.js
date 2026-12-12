@@ -262,8 +262,11 @@
     });
     n = 0; enJuego = true; rapido = true; ultimo = null;
     der.classList.add("juego"); menu.classList.remove("on"); menu.classList.add("jugando");
-    seg.textContent = "30"; tbar.style.transition = "none"; tbar.style.transform = "scaleX(1)"; der.classList.remove("urge");
-    prog.style.strokeDashoffset = 0; der.style.setProperty("--tc", "#2fa36b");
+    seg.textContent = "30"; der.classList.remove("urge"); der.style.setProperty("--tc", "#2fa36b");
+    tbar.style.transition = "none"; tbar.style.transform = "scaleX(0)"; prog.style.transition = "none"; prog.style.strokeDashoffset = 163.4;
+    void tbar.offsetWidth;
+    tbar.style.transition = "transform .8s cubic-bezier(.22,.61,.36,1) .2s"; tbar.style.transform = "scaleX(1)";
+    prog.style.transition = "stroke-dashoffset .8s cubic-bezier(.22,.61,.36,1) .45s, stroke .8s ease"; prog.style.strokeDashoffset = 0;
     alberto(reg.intentos === 1 ? azar(M.reglasReto) : azar(M.reglasRevancha)); siguientePregunta(true);
   }
   function siguientePregunta(primera) {
@@ -275,7 +278,8 @@
   function arrancaReloj() {
     if (!enJuego) return;
     fJ = Date.now() + 30000;
-    requestAnimationFrame(function () { tbar.style.transition = "transform 30s linear"; tbar.style.transform = "scaleX(0)"; });
+    prog.style.transition = "";
+    requestAnimationFrame(function () { tbar.style.transition = "transform 30s linear, background-color .8s ease"; tbar.style.transform = "scaleX(0)"; });
     (function tic() {
       var ms = Math.max(0, fJ - Date.now()), r = Math.ceil(ms / 1000), fr = ms / 30000;
       seg.textContent = r; der.classList.toggle("urge", r <= 5);
@@ -295,8 +299,11 @@
     alberto(azar(M.aciertoCorto)); siguientePregunta(false);
   }
   function salJuego() {
-    rapido = false; der.classList.remove("juego", "urge");
-    setTimeout(function () { menu.classList.remove("jugando"); }, 600);
+    rapido = false; der.classList.remove("urge");
+    setTimeout(function () {
+      menu.classList.add("saliendo"); menu.classList.remove("jugando"); der.classList.remove("juego");
+      setTimeout(function () { menu.classList.remove("saliendo"); }, 1000);
+    }, 900);
   }
   function destello(tipo, txt) {
     aviso.textContent = txt; der.classList.remove("rojo", "oro"); void der.offsetWidth; der.classList.add(tipo);
