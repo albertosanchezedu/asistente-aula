@@ -632,7 +632,7 @@
   }
   }
   var abierto = false;
-  try { abierto = localStorage.getItem("asistenteDesbloqueado") === "1"; } catch (e) {}
+  try { abierto = localStorage.getItem("asistenteDesbloqueado2") === "1"; } catch (e) {}
   var capaB = document.getElementById("bloqueo");
   if (!BLOQUEADO || abierto) { if (capaB) capaB.remove(); iniciar(); }
   else {
@@ -645,7 +645,7 @@
     form.onsubmit = function (e) {
       e.preventDefault();
       if (pass.value.trim().toLowerCase() === CLAVE) {
-        try { localStorage.setItem("asistenteDesbloqueado", "1"); } catch (er) {}
+        try { localStorage.setItem("asistenteDesbloqueado2", "1"); } catch (er) {}
         capaB.classList.add("fuera"); document.documentElement.classList.remove("bloqueado");
         setTimeout(function () { capaB.remove(); }, 500); iniciar();
       } else { pass.value = ""; form.classList.remove("mal"); void form.offsetWidth; form.classList.add("mal"); }
