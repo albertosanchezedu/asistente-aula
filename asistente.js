@@ -342,13 +342,16 @@
   function movil() { return window.matchMedia("(max-width:620px)").matches; }
   function ajustaJuego() {     // en móvil la pregunta y las respuestas tienen que caber sin scroll
     if (!movil() || !enJuego) return;
-    var fq = 17, fo = 14.5;
-    der.style.setProperty("--fq", fq + "px"); der.style.setProperty("--fo", fo + "px");
-    for (var k = 0; k < 14 && vp.scrollHeight > vp.clientHeight + 1; k++) {
-      fq -= .5; if (k % 2) fo -= .5;
-      der.style.setProperty("--fq", fq + "px"); der.style.setProperty("--fo", fo + "px");
+    var pie = document.getElementById("pie"), fq = 17, fo = 14.5, h = 38;
+    function pon() { der.style.setProperty("--fq", fq + "px"); der.style.setProperty("--fo", fo + "px"); der.style.setProperty("--ho", h + "px"); }
+    function sobra() {
+      var d = der.getBoundingClientRect(), p = pie.getBoundingClientRect();
+      return vp.scrollHeight > vp.clientHeight + 1 || p.bottom > d.bottom + 1 || vp.clientHeight < 70;
     }
+    pon();
+    for (var k = 0; k < 24 && sobra(); k++) { fq = Math.max(12, fq - .5); fo = Math.max(11.5, fo - .25); h = Math.max(28, h - 1); pon(); }
   }
+  window.addEventListener("resize", function () { requestAnimationFrame(ajustaJuego); });
   function arrancaReloj() {
     if (!enJuego) return;
     fJ = Date.now() + 30000;
