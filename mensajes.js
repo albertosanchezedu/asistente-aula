@@ -43,12 +43,12 @@ window.MENSAJES = {
     { t: "¿Por aquí por la tarde? Yo creía que por la tarde solo veíais TikTok 😅", resp: [{ txt: "Después lo veo 😏", dice: "Jajaja, me parece un trato justo. Primero esto y luego TikTok 😉" }] }
   ],
   noche: [       // de 22:30 a 23:59
-    { t: "Yo ya desconecto, mañana me cuentas si necesitas algo. ¡Chao! 🌙" }
+    { t: "Yo me voy a cargar las pilas 🔋 Mañana me cuentas si necesitas algo. ¡Chao! 🌙" }
   ],
 
   /* ---------- Momentos del curso ---------- */
   primerDia: [
-    { t: "Soy Dualito, el asistente de Alberto, tu profe de Comercio y Marketing. Ojalá este año te vaya genial. Aquí me tienes para lo que necesites ❤️" }
+    { t: "¡Hola! Soy Dualito, el asistente del aula virtual 👋 Alberto, tu profe de Comercio y Marketing, y yo te damos la bienvenida. Ojalá este año te vaya genial ❤️" }
   ],
   vuelta: [      // primeros días tras unas vacaciones
     { t: "¡Bienvenido de vuelta! El primer día cuesta a todos. Empezamos de a poquitos 🙂" }
@@ -61,7 +61,7 @@ window.MENSAJES = {
     { t: "Vamos a por el examen 💪 Lo que has trabajado está ahí, aunque los nervios digan lo contrario." }
   ],
   informes: [          // los días siguientes a la junta de evaluación
-    { t: "Revisa tu informe aquí debajo para ver cómo vamos. Si aún no está, estará al caer. Si quieres que te aclare algo, pregúntamelo en clase y lo vemos juntos." },
+    { t: "Revisa tu informe aquí debajo para ver cómo vamos. Si aún no está, estará al caer. Si quieres que te aclaren algo, pregúntaselo a Alberto en la próxima clase." },
     { t: "Recuerda que las notas dicen dónde estás hoy, no dónde puedes llegar." }
   ],
   finTrimestre: {      // los últimos 2-3 días antes de unas vacaciones
@@ -319,8 +319,8 @@ window.MENSAJES = {
   /* ---------- Ánimo (cualquier día) ---------- */
   animo: [
     { t: "Si algo no te sale, no significa que no puedas. Significa que aún no ha salido 😉" },
-    { t: "¿Hay algo que te está costando un poquito más? Acércate y me lo comentas. Siempre voy a intentar ayudarte en lo que pueda." },
-    { t: "Si algo de clase te genera nervios o inseguridad, como exponer, hablar en público o lo que sea, puedes contármelo cuando quieras. Lo trabajamos juntos, a tu ritmo." },
+    { t: "¿Hay algo que te está costando un poquito más? Coméntaselo a Alberto en la próxima clase. Seguro que te ayuda 🙂" },
+    { t: "Si algo de clase te genera nervios o inseguridad, como exponer o hablar en público, cuéntaselo a Alberto en clase. Lo trabajaréis juntos, a tu ritmo." },
     { t: "Nadie nace sabiendo hacer un pedido o montar un escaparate. Se aprende haciéndolo, como tú ahora." },
     { n: "basica", t: "¡Hoy lo vas a hacer genial! Y si no sale a la primera, lo intentamos otra vez 💪😊" }
   ],
@@ -456,7 +456,7 @@ window.MENSAJES = {
     [20, "¡{n} días seguidos! Esto ya es otro nivel 👑"]
   ],
   /* ---------- Acciones: variantes para que no repita siempre lo mismo ---------- */
-  pideEscribir: ["Quiero escribirte por el aula virtual ✉️", "Quería escribirte ✉️", "¿Te puedo escribir? ✉️", "Necesito escribirte ✉️", "Te quiero mandar un mensaje ✉️"],
+  pideEscribir: ["Quiero escribir a Alberto ✉️", "Necesito hablar con Alberto ✉️", "¿Puedo escribir a Alberto? ✉️", "Quiero mandarle un mensaje a Alberto ✉️", "Tengo que contarle algo a Alberto ✉️"],
   pideRespirar: ["Necesito respirar un momento 🌬️", "Quiero respirar un poco 🌬️", "¿Respiramos un momento? 🌬️", "Necesito parar un segundo 🌬️", "Me vendría bien respirar 🌬️"],
   pideRacha: ["¿Cuántos días llevo de racha? 🔥", "¿Cómo va mi racha? 🔥", "¿Qué tal voy de racha? 🔥", "Enséñame mi racha 🔥", "¿Cuánto llevo seguido? 🔥"],
   pideFechas: ["¿Qué fechas importantes vienen? 📅", "¿Qué hay estas semanas? 📅", "¿Tengo algo importante pronto? 📅", "¿Qué se viene? 📅", "Dime las fechas importantes 📅"],
@@ -476,15 +476,15 @@ window.MENSAJES = {
     si: ["Sí, mucho mejor 😌", "Mejor, gracias 😌", "Sí, bastante 😌", "Mucho mejor 😌"],
     poco: ["Un poquito 🙂", "Algo mejor 🙂", "Un poco, sí 🙂"],
     dice: [
-      "Me alegro mucho 🫂 Si necesitas hablar, búscame en clase. Y si te da cosa decirlo, mándame un mensaje y te busco al final de la siguiente clase que tengamos 😊",
-      "Me alegro 🫂 Si quieres hablarlo, búscame en clase. Y si te cuesta decirlo en persona, escríbeme y te busco al final de la próxima clase 😊",
-      "Genial 🫂 Recuerda que puedes contármelo en clase. Y si prefieres, mándame un mensaje y te busco cuando acabe la siguiente clase 😊",
-      "Poco a poco 🫂 Si necesitas hablar, aquí estoy en clase. Y si te da apuro, mándame un mensaje y te busco al final de la próxima 😊",
-      "Me alegra leerlo 🫂 Si algo te preocupa, búscame en clase. O escríbeme y te busco yo al terminar la próxima clase 😊"
+      "Me alegro mucho 🫂 Si necesitas hablar, busca a Alberto en la próxima clase. Y si te da cosa decírselo en persona, mándale un mensaje y él te buscará al terminar la clase 😊",
+      "Me alegro 🫂 Si quieres hablarlo, Alberto está en clase para ti. Y si te cuesta decírselo en persona, escríbele y te buscará al final de la próxima clase 😊",
+      "Genial 🫂 Recuerda que puedes contárselo a Alberto en clase. Y si prefieres, mándale un mensaje y te buscará cuando acabe la siguiente clase 😊",
+      "Poco a poco 🫂 Si necesitas hablar, Alberto te escucha en clase. Y si te da apuro, mándale un mensaje y te buscará al final de la próxima 😊",
+      "Me alegra leerlo 🫂 Si algo te preocupa, cuéntaselo a Alberto en clase. O escríbele y te buscará al terminar la próxima clase 😊"
     ],
-    teBusco: ["Vale, te busco yo 👍", "Vale, ya te busco 👍", "Te busco en clase 👍"],
-    teEscribo: ["Mejor te escribo ✉️", "Prefiero escribirte ✉️", "Te escribo ✉️"],
-    vale: ["¡Perfecto! Aquí estoy 😊", "Genial, te espero 😊", "Hecho. Aquí me tienes 😊", "Perfecto, cuando quieras 😊"]
+    teBusco: ["Vale, se lo digo en clase 👍", "Vale, lo buscaré en clase 👍", "Se lo cuento en clase 👍"],
+    teEscribo: ["Mejor le escribo ✉️", "Prefiero escribirle ✉️", "Le escribo ✉️"],
+    vale: ["¡Perfecto! Aquí estoy si me necesitas 😊", "Genial 😊", "Hecho. Aquí me tienes 😊", "Perfecto, cuando quieras 😊"]
   },
   rachaDiceVarias: [
     [0, ["Aún no tienes racha. Acierta las preguntas relámpago de hoy y empiezas 🔥", "Todavía no hay racha… pero hoy puedes empezarla 🔥", "Racha a cero. ¡Hoy es buen día para empezar! 💪", "Aún nada, pero en cuanto aciertes unas preguntas relámpago arrancas 🔥"]],
@@ -535,13 +535,13 @@ window.MENSAJES = {
     "¡Ay! Que me dejas la cabeza como una tortilla 🥚",
     "Acho, para un poquito, que me mareo 😵‍💫",
     "Jajaja, ¿estás probando si funciona el ratón? 😂",
-    "Oye, que la cabeza la necesito para dar clase 😅",
+    "Oye, que yo soy todo cabeza, ¡no me la gastes! 😅",
     "Acho, que me vas a dejar sin ideas, jajaja 💡",
     "¡Cuidado, que es frágil! Jajaja 😂",
     "¿Estás comprobando si estoy despierto? Lo estoy 👀",
     "Acho, que me estás mareando, jajaja 😵‍💫",
     "Jajaja, ¿esto es un juego nuevo que no conozco? 😂",
-    "Que me vas a despeinar, y me ha costado lo suyo 💇",
+    "Que me vas a rayar el vinilo, jajaja 😅",
     "Acho, que esto no es un botón de ascensor 😂",
     "¡Toc, toc! ¿Quién es? Jajaja 🚪",
     "Para, para, que me vas a hundir del todo 😵",
@@ -555,12 +555,12 @@ window.MENSAJES = {
     "Con esta energía, ¿cuántas actividades habrías entregado ya? 🤔",
     "Si repasaras los apuntes tantas veces como me clicas la cabeza, aprobado seguro 📚",
     "Vaya insistencia… pa hacer los ejercicios no, ¿eh? 😂",
-    "Si pusieras este empeño en clase, me tendría que inventar notas nuevas 😮‍💨",
+    "Si pusieras este empeño en clase, Alberto tendría que inventar notas nuevas 😮‍💨",
     "Esa velocidad de clic la quiero ver en las próximas preguntas relámpago, ¿eh? ⚡",
     "Si te leyeras el tema con este empeño, ¡madre mía qué examen! 😂",
     "Acho, que yo no soy la tarea… la tarea está en el aula, ¿eh? 😮‍💨",
     "Con esta dedicación, el Proyecto intermodular lo terminabas mañana 😂",
-    "Si estudiaras así, el profe de al lado me preguntaría cuál es mi secreto 😎",
+    "Si estudiaras así, Alberto me preguntaría cuál es mi secreto 😎",
     "Diez clics en un minuto. Diez ejercicios en una hora y te invito a un Cola Cao ☕",
     "Esa insistencia, en los apuntes. Te lo digo con cariño 😂"
   ],
@@ -579,12 +579,17 @@ window.MENSAJES = {
     "Mi cabeza ha presentado una reclamación oficial 📄",
     "¿Y dale? Que me vas a gastar la cabeza, jajaja 😵",
     "Acho, ¿qué tengo que hacer para que pares? 😂",
-    "Treinta veces… Esto lo cuento mañana en clase 😂",
+    "Treinta veces… Esto se lo cuento a Alberto 😂",
     "Mi cabeza ya ha pedido la baja, jajaja 🤒",
     "Ya está bien, chiquillo 😂",
     "Récord desbloqueado: aplastacabezas oficial 🏅",
     "Acho, que me vas a dejar la cabeza como un palé 📦",
     "Vale, me has encontrado el secreto. Ahora, ¡a trabajar! 😄"
+  ],
+  // la primera vez que alguien entra (en ese navegador), Dualito se presenta
+  presentacion: [
+    "Por cierto, soy Dualito, el asistente del aula virtual 👋 Te traigo avisos, fechas importantes y preguntas relámpago. Para hablar con Alberto, botón de Acciones.",
+    "Encantado, soy Dualito, el asistente del aula virtual 🙂 Si algo es de clase, Alberto te lo resuelve en persona; si es urgente, le escribes desde Acciones."
   ],
   // «Fechas importantes» (solo lo de los próximos 15 días)
   fechasPide: "¿Qué fechas importantes vienen? 📅",
@@ -604,8 +609,8 @@ window.MENSAJES = {
   trasRespirar: {
     pregunta: "¿Te ha venido bien?",
     si: "Sí, mucho mejor 😌", poco: "Un poquito 🙂",
-    dice: "Me alegro mucho 🫂 Si necesitas hablar, búscame en clase. Y si te da cosa decirlo, mándame un mensaje y te busco al final de la siguiente clase que tengamos 😊",
-    teBusco: "Vale, te busco yo 👍", teEscribo: "Mejor te escribo ✉️",
+    dice: "Me alegro mucho 🫂 Si necesitas hablar, busca a Alberto en la próxima clase. Y si te da cosa decírselo en persona, mándale un mensaje y él te buscará al terminar la clase 😊",
+    teBusco: "Vale, se lo digo en clase 👍", teEscribo: "Mejor le escribo ✉️",
     vale: "¡Perfecto! Aquí estoy 😊"
   },
   // al recargar la página el mismo día (la conversación se mantiene)
@@ -623,7 +628,7 @@ window.MENSAJES = {
       "¿Te aburres en la otra clase? No se lo diré a nadie 🤐",
       "¿Has vuelto? Atiende un poquito, que luego me preguntas a mí 😄",
       "Mira quién ha vuelto en plena mañana 😎",
-      "¿Ya es la hora de mi clase o te has adelantado? ⏰",
+      "¿Ya es la hora de la clase con Alberto o te has adelantado? ⏰",
       "Mucho aula virtual y poco apuntar en la libreta, ¿no? 📝",
       "¿Estás buscando los apuntes? Están en el curso 😄",
       "Si suena el timbre, corre, ¿eh? 🔔",
@@ -769,7 +774,7 @@ window.MENSAJES = {
     "Hecho. ¡Venga, sigue con lo tuyo! 🙂"
   ],
   aitana: [
-    { t: "En una de mis clases estamos ayudando a Aitana, una clienta, a abrir su tienda. 🛍️ En su Insta cuenta todo lo que aprendemos, para que no caigas en las trampas del comercio 😉",
+    { t: "En una de las clases de Alberto están ayudando a Aitana, una clienta, a abrir su tienda. 🛍️ En su Insta cuenta todo lo que aprenden, para que no caigas en las trampas del comercio 😉",
       resp: [
         { txt: "¿Cuál es su cuenta?", dice: "Es @aitanadesdecero. Échale un ojo antes de las próximas rebajas 😉", link: "https://www.instagram.com/aitanadesdecero/", linkTxt: "Ver su Instagram" },
         { txt: "Ya la sigo 😎", dice: "¡Crack! Por si acaso, te la dejo aquí: @aitanadesdecero 😉", link: "https://www.instagram.com/aitanadesdecero/", linkTxt: "Ver su Instagram" }] }
@@ -794,49 +799,47 @@ window.MENSAJES = {
 
   /* ---------- Antes de escribir (se elige uno al azar) ---------- */
   antesDeEscribir: [
-    "Si es algo de clase, mejor lo vemos en persona en la próxima clase: es mucho más rápido y fácil 😊 Si es urgente, escríbeme y te contesto en cuanto pueda.",
-    "¿Es una duda de clase? Guárdala para la próxima clase y la vemos juntos en persona, en un minuto 🙂 Si es algo urgente, adelante.",
-    "Antes de escribir: lo de clase se resuelve mucho mejor en persona, en la próxima clase. Si no puede esperar, escríbeme y te leo cuando pueda 💬",
-    "Si es de clase, te lo explico en persona la próxima vez que nos veamos, que es mucho más rápido 😉 Si es urgente, escríbeme.",
-    "Claro. Si es una duda de clase, en persona te la resuelvo en un momento en la próxima clase. Si es urgente, escríbeme 🙂",
-    "Vale. Una cosa: lo de clase se explica mucho mejor en persona. Si no puede esperar, escríbeme y te contesto en cuanto pueda 💬",
-    "Por supuesto. Si es de clase, apúntatelo y me lo preguntas en la próxima: es más rápido. Si es urgente, adelante ✉️",
-    "Sin problema. Si es algo del temario, en clase lo vemos con ejemplos y mucho más rápido. Si es urgente, escríbeme 🙂",
-    "Claro que sí. Lo de clase, mejor en persona en la próxima clase. Lo urgente, por mensaje 💬",
-    "Vale 🙂 Si es de clase, en la próxima te lo explico en dos minutos. Si es otra cosa urgente, escríbeme."
+    "¿Quieres hablar con Alberto? Si es algo de clase, díselo en persona en la próxima clase: es mucho más rápido 😊 Solo si es urgente, escríbele por aquí.",
+    "Antes de escribirle: las dudas de clase, mejor en persona con Alberto en la próxima clase. Si es urgente, adelante ✉️",
+    "Ojo: Alberto resuelve lo de clase mucho más rápido en persona, en la próxima clase. Si no puede esperar, escríbele 🙂",
+    "¿Es una duda de clase? Apúntala y pregúntasela a Alberto en la próxima clase, en un minuto la tienes. Si es urgente, escríbele.",
+    "Claro. Si es del temario, en la próxima clase Alberto te lo explica en persona con ejemplos. Solo lo urgente, por mensaje 💬",
+    "Vale. Lo de clase, en persona con Alberto en la próxima clase; lo urgente, por mensaje ✉️",
+    "Te ayudo. Si es algo de clase, guárdalo para la próxima clase y se lo dices a Alberto en persona. Si es urgente, escríbele 🙂",
+    "Por supuesto. Recuerda: en clase, en persona, Alberto te lo resuelve rapidísimo. Si de verdad no puede esperar, escríbele 💬"
   ],
-  antesDeEscribirNoche: "Ten en cuenta que te contestaré en horario de clase 🌙",
-  mejorEnClase: "¡Genial! Me lo comentas en la próxima clase y lo vemos juntos 😊",
+  antesDeEscribirNoche: "Ten en cuenta que Alberto contesta en horario de clase 🌙",
+  mejorEnClase: "¡Genial! Se lo comentas a Alberto en la próxima clase 😊",
   mejorEnClaseVarias: [
-    "¡Genial! Me lo comentas en la próxima clase y lo vemos juntos en un momento 😊",
-    "Perfecto. En la próxima clase, en persona, lo resolvemos rapidísimo 🙌",
-    "Hecho. Apúntatelo para que no se te olvide y me lo preguntas en clase 📝",
-    "¡Bien! En clase lo vemos en dos minutos 😊",
-    "Perfecto. Tráelo apuntado y lo vemos en la próxima clase 📝",
-    "Genial. Así te lo explico con ejemplos 🙌",
-    "Muy bien. En la próxima clase me lo recuerdas, ¿vale? 😉",
+    "¡Genial! Se lo comentas a Alberto en la próxima clase y lo veis en un momento 😊",
+    "Perfecto. En la próxima clase, en persona, Alberto te lo resuelve rapidísimo 🙌",
+    "Hecho. Apúntatelo para que no se te olvide y se lo preguntas a Alberto en clase 📝",
+    "¡Bien! En clase lo veis en dos minutos 😊",
+    "Perfecto. Llévalo apuntado y se lo dices a Alberto en la próxima clase 📝",
+    "Genial. En persona te lo puede explicar con ejemplos 🙌",
+    "Muy bien. En la próxima clase se lo recuerdas a Alberto, ¿vale? 😉",
     "Perfecto 👍 En persona es mucho más fácil."
   ],
   quieroOtraVez: ["Oye, al final sí quiero escribirte", "Quiero escribirte", "Mejor te escribo 😅"],
   cambioOpinion: [
-    "¿Has cambiado de opinión? Sin problema 😄 Si es urgente, escríbeme y te contesto en cuanto pueda.",
-    "Vale, vale 😉 Si no puede esperar a la próxima clase, escríbeme.",
-    "¿Al final sí? Tranquilo. Escríbeme y te leo en cuanto pueda 💬"
+    "¿Has cambiado de opinión? Sin problema 😄 Si es urgente, escríbele y Alberto te contestará en cuanto pueda.",
+    "Vale, vale 😉 Si no puede esperar a la próxima clase, escríbele.",
+    "¿Al final sí? Tranquilo. Escríbele y Alberto te leerá en cuanto pueda 💬"
   ],
   otraVezEscribir: [
-    "¿Otra vez? Recuerda: si es de clase, en persona en la próxima clase es mucho más rápido 🙂 Si es urgente, escríbeme.",
-    "Claro. Si es algo de clase, lo vemos juntos en la próxima. Si es urgente, adelante 💬",
+    "¿Otra vez? Recuerda: lo de clase, en persona con Alberto en la próxima clase, es mucho más rápido 🙂 Si es urgente, escríbele.",
+    "Claro. Si es algo de clase, se lo dices a Alberto en la próxima. Si es urgente, adelante 💬",
     "¿Otra cosa? Lo de clase, en persona; lo urgente, por mensaje 😉",
-    "Sin problema 🙂 Ya sabes: si es de clase, mejor en la próxima clase. Si es urgente, escríbeme.",
-    "Vale, otra vez 😄 Si puede esperar a clase, mejor en persona. Si no, escríbeme.",
-    "Claro. Te recuerdo: en clase te lo resuelvo más rápido. Si es urgente, adelante ✉️"
+    "Sin problema 🙂 Ya sabes: si es de clase, mejor en la próxima clase con Alberto. Si es urgente, escríbele.",
+    "Vale, otra vez 😄 Si puede esperar a clase, mejor en persona. Si no, escríbele.",
+    "Claro. Te recuerdo: en clase Alberto te lo resuelve más rápido. Si es urgente, adelante ✉️"
   ],
-  respuestasDuda: { clase: "Vale, en la próxima clase 👍", escribir: "Es urgente, te escribo" },
+  respuestasDuda: { clase: "Vale, en la próxima clase 👍", escribir: "Es urgente, le escribo" },
   abroMensajes: [
-    "Vale. Abre mis mensajes y busca «Alberto Sánchez Cabanillas» 👇 Te contestaré en cuanto pueda (este Alberto de aquí no lee los mensajes 😉).",
-    "Perfecto. Busca «Alberto Sánchez Cabanillas» en los mensajes 👇 Te contestaré en cuanto pueda (este Alberto no lee mensajes 😉).",
-    "Venga. En mensajes, busca «Alberto Sánchez Cabanillas» 👇 Te leo en cuanto pueda (por aquí no me llegan 😉).",
-    "Claro. Pulsa abajo y busca «Alberto Sánchez Cabanillas» 👇 Te contesto en cuanto pueda (este Alberto virtual no lee mensajes 😉)."
+    "Vale. Abre los mensajes y busca «Alberto Sánchez Cabanillas» 👇 Te contestará en cuanto pueda (yo no puedo leer los mensajes 😉).",
+    "Perfecto. Busca «Alberto Sánchez Cabanillas» en los mensajes 👇 Te leerá en cuanto pueda (yo no veo lo que le escribes 😉).",
+    "Venga. En los mensajes, busca «Alberto Sánchez Cabanillas» 👇 Él te contestará en cuanto pueda.",
+    "Claro. Pulsa abajo y busca «Alberto Sánchez Cabanillas» 👇 Te contestará en cuanto pueda (a mí no me llegan los mensajes 😉)."
   ],
 
   /* ---------- Respiración ---------- */
@@ -848,6 +851,6 @@ window.MENSAJES = {
       { txt: "Suelta el aire por la boca, con los labios casi cerrados, como si soplaras por una pajita", s: 6, fase: "out" }
     ],
     vueltas: 3,
-    final: "Mejor, ¿verdad? Paso a paso. Y si quieres, lo hablamos en clase 🙂"
+    final: "Mejor, ¿verdad? Paso a paso. Y si quieres, lo hablas con Alberto en clase 🙂"
   }
 };

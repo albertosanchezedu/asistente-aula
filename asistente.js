@@ -586,6 +586,7 @@
     if (hecho()) termina(); else despues();
   } else {
     alberto(saludo);
+    try { if (!localStorage.getItem("dualitoConocido")) { localStorage.setItem("dualitoConocido", "1"); alberto(azar(M.presentacion)); } } catch (e) {}
     // si hay examen o aviso, va primero (todos juntos)
     if (avisosHoy.length) {
       var hayHoy = false;
