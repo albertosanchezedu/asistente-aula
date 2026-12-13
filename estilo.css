@@ -342,7 +342,6 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .mi[data-a="respira"] i{background:#eef2fb;color:var(--navy)}
 .mi[data-a="escribir"] i{background:#f1ebfb;color:#7b5cc4}
 
-<<<<<<< HEAD
 /* el nombre reacciona al pasar el cursor, como la fecha (no parece botón) */
 .nom{cursor:default;transition:transform .3s cubic-bezier(.25,.8,.35,1)}
 .nom:hover{transform:scale(1.04)}
@@ -355,7 +354,6 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .anillo{box-shadow:0 0 0 3.5px var(--aro,var(--navy)),0 14px 26px -12px #7a3510a6}
 @keyframes late{50%{box-shadow:0 0 0 3.5px var(--aro,var(--navy)),0 0 0 8px #ffffff59,0 14px 26px -12px #7a3510a6}}
 @media (max-width:620px){.anillo{box-shadow:0 0 0 2.5px var(--aro,var(--navy)),0 6px 14px -8px #7a3510a6}}
-=======
 /* el cronómetro invisible no debe tapar el botón de Acciones */
 .crono{pointer-events:none!important}
 .crono-mini{display:none}
@@ -380,4 +378,3 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .der.juego .op.test{min-height:34px;width:100%;justify-content:flex-start;font-size:13px;padding:4px 10px 4px 5px}
   .der.juego .op .le{width:22px;height:22px}
 }
->>>>>>> main
