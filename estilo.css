@@ -407,3 +407,20 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .der.ok .vp,.der.ok .pie{background:#e3f4e8!important;transition:background .15s}
   .der.ok .msg.q-actual .bubble{border-color:#2fa36b}
 }
+
+@media (max-width:620px){
+  .der.juego .op.test{min-height:var(--ho,38px);padding-top:3px;padding-bottom:3px}
+  .der.juego .op.test .le{width:min(26px,calc(var(--ho,38px) - 10px));height:min(26px,calc(var(--ho,38px) - 10px))}
+  .der.juego .msg.q-actual .bubble{padding:10px 12px}
+  .der.juego .sug{gap:5px}
+}
+
+/* móvil en juego: cabecera compacta para dejar sitio a la pregunta */
+@media (max-width:620px){
+  .chat.juego .alb{padding:6px 12px;transition:padding .3s}
+  .chat.juego .anillo{width:36px;height:36px}
+  .chat.juego .av{width:32px;height:32px}
+  .chat.juego .nom{font-size:15px}
+  .chat.juego .sub{display:none}
+  .chat.juego .crono-mini{height:30px}
+}
