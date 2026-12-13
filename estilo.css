@@ -395,3 +395,15 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .der.juego .op.test:active,.der.juego .op.test.pulsado{background:var(--navy);color:#fff;border-color:var(--navy)}
   .der.juego .op.test.pulsado .le{background:#ffffff33;color:#fff}
 }
+
+/* ---------- móvil: letra más grande y juego sin scroll ---------- */
+@media (max-width:620px){
+  .bubble{font-size:15.5px;line-height:1.4}
+  .op{font-size:14.5px;min-height:36px}
+  .der.juego .vp{overflow:hidden;-webkit-mask-image:none;mask-image:none}
+  .der.juego .msgs{padding:10px 12px 6px}
+  .der.juego .bubble.preg .qt{font-size:var(--fq,17px)}
+  .der.juego .op.test{font-size:var(--fo,14.5px);min-height:38px}
+  .der.ok .vp,.der.ok .pie{background:#e3f4e8!important;transition:background .15s}
+  .der.ok .msg.q-actual .bubble{border-color:#2fa36b}
+}
