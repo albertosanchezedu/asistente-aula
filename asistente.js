@@ -162,6 +162,9 @@
   function espera(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
   function burbuja(texto, yo, enlace, enSitio) {
     var li = enSitio || document.createElement("li"); li.className = "msg" + (yo ? " yo" : "") + (enSitio ? " lleno" : ""); li.innerHTML = "";
+    if (!yo && rapido && M.ordinal.some(function (o) { return texto.indexOf(o) === 0; })) {
+      lista.querySelectorAll(".q-actual").forEach(function (x) { x.classList.remove("q-actual"); }); li.classList.add("q-actual");
+    }
     var b = document.createElement("div"); b.className = "bubble" + (/@\w/.test(texto) ? " sel" : ""); b.textContent = texto; li.appendChild(b);
     if (enlace) {
       var a = document.createElement("a"); a.className = "blink"; a.href = enlace.link;
@@ -187,8 +190,8 @@
       cola = cola.then(function () {
         var li = document.createElement("li"); li.className = "msg"; anillo.classList.add("habla");
         li.innerHTML = '<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>'; lista.appendChild(li); abajo();
-        return espera(rapido ? 520 : Math.min(1400, 450 + t.length * 12)).then(function () {
-          burbuja(t, false, i === tr.length - 1 ? enlace : null, li); return espera(rapido ? 180 : 220);
+        return espera(rapido ? 520 : Math.min(1500, 600 + t.length * 10)).then(function () {
+          burbuja(t, false, i === tr.length - 1 ? enlace : null, li); return espera(rapido ? 180 : Math.min(2200, 650 + t.length * 18));   // tiempo para leer
         }).then(function () { anillo.classList.remove("habla"); });
       });
     });
@@ -271,7 +274,7 @@
   function responde(texto, enlace) { alberto(texto, enlace); despues(); }
 
   /* ---------- Reto exprés: 3 preguntas en 30 segundos ---------- */
-  var menu = document.getElementById("menu"), seg = document.getElementById("seg"), prog = document.getElementById("prog"), tbar = document.getElementById("tbar"), aviso = document.getElementById("aviso");
+  var chatEl = document.querySelector(".chat"), seg2 = document.getElementById("seg2"), menu = document.getElementById("menu"), seg = document.getElementById("seg"), prog = document.getElementById("prog"), tbar = document.getElementById("tbar"), aviso = document.getElementById("aviso");
   var enJuego = false, tJ, fJ, n = 0, tanda = [];
   function azarSemilla(s) { return function () { s = (s + 0x6D2B79F5) | 0; var t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function poolPreguntas() {
@@ -314,8 +317,8 @@
       return { t: p[0], o: ops, c: ops.indexOf(p[1]) };
     });
     n = 0; enJuego = true; rapido = true; ultimo = null;
-    der.classList.add("juego"); menu.classList.remove("on"); menu.classList.add("jugando");
-    seg.textContent = "30"; der.classList.remove("urge"); der.style.setProperty("--tc", "#2fa36b");
+    der.classList.add("juego"); chatEl.classList.add("juego"); menu.classList.remove("on"); menu.classList.add("jugando");
+    seg.textContent = "30"; der.classList.remove("urge"); chatEl.style.setProperty("--tc", "#2fa36b");
     tbar.style.transition = "none"; tbar.style.transform = "scaleX(0)"; prog.style.transition = "none"; prog.style.strokeDashoffset = 163.4;
     void tbar.offsetWidth;
     tbar.style.transition = "transform .8s cubic-bezier(.22,.61,.36,1) .2s"; tbar.style.transform = "scaleX(1)";
@@ -335,9 +338,9 @@
     requestAnimationFrame(function () { tbar.style.transition = "transform 30s linear, background-color .8s ease"; tbar.style.transform = "scaleX(0)"; });
     (function tic() {
       var ms = Math.max(0, fJ - Date.now()), r = Math.ceil(ms / 1000), fr = ms / 30000;
-      seg.textContent = r; der.classList.toggle("urge", r <= 5);
+      seg.textContent = r; seg2.textContent = r; der.classList.toggle("urge", r <= 5); chatEl.classList.toggle("urge", r <= 5);
       prog.style.strokeDashoffset = (163.4 * (1 - fr)).toFixed(1);
-      der.style.setProperty("--tc", fr > .6 ? "#2fa36b" : fr > .35 ? "#e9b72e" : fr > .17 ? "#ef8a3c" : "#d93a2b");
+      chatEl.style.setProperty("--tc", fr > .6 ? "#2fa36b" : fr > .35 ? "#e9b72e" : fr > .17 ? "#ef8a3c" : "#d93a2b");
       if (r <= 0) { pierde("tiempo"); return; }
       tJ = setTimeout(tic, 100);
     })();
@@ -354,7 +357,7 @@
   function salJuego() {
     rapido = false; der.classList.remove("urge");
     setTimeout(function () {
-      menu.classList.add("saliendo"); menu.classList.remove("jugando"); der.classList.remove("juego");
+      menu.classList.add("saliendo"); menu.classList.remove("jugando"); der.classList.remove("juego"); chatEl.classList.remove("juego");
       setTimeout(function () { menu.classList.remove("saliendo"); }, 1000);
     }, 900);
   }
@@ -592,7 +595,6 @@
     if (hecho()) termina(); else despues();
   } else {
     alberto(saludo);
-    try { if (!localStorage.getItem("dualitoConocido")) { localStorage.setItem("dualitoConocido", "1"); alberto(azar(M.presentacion)); } } catch (e) {}
     // si hay examen o aviso, va primero (todos juntos)
     if (avisosHoy.length) {
       var hayHoy = false;

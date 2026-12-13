@@ -234,7 +234,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .menu.on .mbtn{border-color:#1c1c1f33}
 
 /* ---------- Reto: color del tiempo (verde → amarillo → naranja → rojo) ---------- */
-.der{--tc:#2fa36b}
+.chat{--tc:#2fa36b}
 .tiempo{position:absolute;top:0;left:0;right:0;height:6px;z-index:4;opacity:0;transition:opacity .4s;background:#1c1c1f0f}
 .tiempo i{display:block;height:100%;background:var(--tc);transform-origin:left;border-radius:0 4px 4px 0;transition:background-color .8s ease;box-shadow:0 0 12px var(--tc)}
 .der.juego .tiempo{opacity:1}
@@ -342,6 +342,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .mi[data-a="respira"] i{background:#eef2fb;color:var(--navy)}
 .mi[data-a="escribir"] i{background:#f1ebfb;color:#7b5cc4}
 
+<<<<<<< HEAD
 /* el nombre reacciona al pasar el cursor, como la fecha (no parece botón) */
 .nom{cursor:default;transition:transform .3s cubic-bezier(.25,.8,.35,1)}
 .nom:hover{transform:scale(1.04)}
@@ -354,3 +355,29 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .anillo{box-shadow:0 0 0 3.5px var(--aro,var(--navy)),0 14px 26px -12px #7a3510a6}
 @keyframes late{50%{box-shadow:0 0 0 3.5px var(--aro,var(--navy)),0 0 0 8px #ffffff59,0 14px 26px -12px #7a3510a6}}
 @media (max-width:620px){.anillo{box-shadow:0 0 0 2.5px var(--aro,var(--navy)),0 6px 14px -8px #7a3510a6}}
+=======
+/* el cronómetro invisible no debe tapar el botón de Acciones */
+.crono{pointer-events:none!important}
+.crono-mini{display:none}
+
+/* ---------- móvil: durante las preguntas relámpago, solo pregunta y respuestas ---------- */
+@media (max-width:620px){
+  .der.juego .msgs{padding-right:14px}
+  .der.juego .menu{display:none}
+  .chat.juego .alb{position:relative}
+  .chat.juego .crono-mini{display:flex;align-items:center;gap:5px;margin-left:auto;height:34px;padding:0 12px 0 9px;border-radius:999px;background:#fff;color:var(--text);
+    box-shadow:0 0 0 2px var(--tc,#2fa36b),0 6px 14px -8px #0000004d;animation:sube .4s cubic-bezier(.34,1.56,.64,1) both}
+  .crono-mini svg{width:17px;height:17px;color:var(--tc,#2fa36b);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+  .crono-mini b{font:800 18px/1 B,sans-serif;font-variant-numeric:tabular-nums;min-width:22px;text-align:center}
+  .chat.urge .crono-mini{box-shadow:0 0 0 2px #d93a2b,0 0 0 6px #d93a2b33;animation:late-r .45s ease-in-out infinite alternate}
+  .chat.urge .crono-mini b,.chat.urge .crono-mini svg{color:#d93a2b}
+  .der.juego .msg:not(.q-actual){display:none}
+  .der.juego .msgs{justify-content:center}
+  .der.juego .msg.q-actual{max-width:100%}
+  .der.juego .msg.q-actual .bubble{font:600 15px/1.35 I,sans-serif}
+  .der.juego .pie{padding:8px}
+  .der.juego .sug{display:grid;grid-template-columns:1fr;gap:6px;width:100%}
+  .der.juego .op.test{min-height:34px;width:100%;justify-content:flex-start;font-size:13px;padding:4px 10px 4px 5px}
+  .der.juego .op .le{width:22px;height:22px}
+}
+>>>>>>> main
