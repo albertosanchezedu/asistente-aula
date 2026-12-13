@@ -218,7 +218,7 @@
   }
   function estado(txt, inmediato) { cambiaPie(function () { ph.textContent = txt || ""; pie.classList.toggle("vacio", !!txt); }, inmediato); }
   function ofrece(ops, alAparecer) {
-    pend = ops; estado("Dualito está escribiendo…");
+    pend = ops; estado(rapido ? "" : "Dualito está escribiendo…");
     cola.then(function () {
       if (pend !== ops) return;
       cambiaPie(function () {
@@ -232,6 +232,7 @@
         });
         // si en 3 segundos no se ha pulsado nada, los botones brillan un poco (no durante el reto)
         if (!rapido) tGlow = setTimeout(function () { if (pend === ops) sug.querySelectorAll(".op").forEach(function (b, i) { b.style.animationDelay = (i * 0.25) + "s"; b.classList.add("llama"); }); }, 3000);
+        if (rapido) requestAnimationFrame(ajustaJuego);
         if (alAparecer) alAparecer();
       });
     });
@@ -338,6 +339,16 @@
     ofrece(qq.o.map(function (txt, i) { return { txt: txt, letra: letras[i], fn: function () { contesta(i === qq.c, qq); } }; }),
       primera ? arrancaReloj : null);
   }
+  function movil() { return window.matchMedia("(max-width:620px)").matches; }
+  function ajustaJuego() {     // en móvil la pregunta y las respuestas tienen que caber sin scroll
+    if (!movil() || !enJuego) return;
+    var fq = 17, fo = 14.5;
+    der.style.setProperty("--fq", fq + "px"); der.style.setProperty("--fo", fo + "px");
+    for (var k = 0; k < 14 && vp.scrollHeight > vp.clientHeight + 1; k++) {
+      fq -= .5; if (k % 2) fo -= .5;
+      der.style.setProperty("--fq", fq + "px"); der.style.setProperty("--fo", fo + "px");
+    }
+  }
   function arrancaReloj() {
     if (!enJuego) return;
     fJ = Date.now() + 30000;
@@ -358,8 +369,10 @@
     if (!enJuego) return;
     if (!ok) { pierde("fallo", qq); return; }
     anilloHace("bien"); n++;
+    der.classList.remove("ok"); void der.offsetWidth; der.classList.add("ok"); setTimeout(function () { der.classList.remove("ok"); }, 600);
     if (n >= 3) { gana(); return; }
-    alberto(azar(M.aciertoCorto)); siguientePregunta(false);
+    if (!movil()) alberto(azar(M.aciertoCorto));
+    siguientePregunta(false);
   }
   function salJuego() {
     rapido = false; der.classList.remove("urge");
