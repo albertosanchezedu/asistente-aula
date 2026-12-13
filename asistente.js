@@ -592,12 +592,16 @@
 
   /* ---------- que no se copien las preguntas ---------- */
   ["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach(function (ev) {
-    document.addEventListener(ev, function (e) { var t = e.target && e.target.closest && e.target.closest(".sel"); if (!t) e.preventDefault(); });
+    document.addEventListener(ev, function (e) { var t = e.target && e.target.closest && e.target.closest(".sel, .b-form"); if (!t) e.preventDefault(); });
   });
 
   /* ---------- arranque ---------- */
   if (q.get("alb") === "blanco") document.documentElement.classList.add("blanco");
   ["basica", "medio", "superior"].indexOf(NIVEL) >= 0 && document.documentElement.classList.add("nv-" + NIVEL);
+
+  /* ---------- BLOQUEO mientras está en desarrollo (contraseña: dualito) ---------- */
+  var BLOQUEADO = true, CLAVE = "dualito";
+  function iniciar() {
   estado("Alberto está escribiendo…", true);
   if (reg.chat && reg.chat.length) {
     repasando = true;
@@ -619,5 +623,26 @@
       txts.slice(0, -1).forEach(function (t) { alberto(t); });
       cuenta({ t: txts[txts.length - 1], tono: avisosHoy.some(function (a) { return a.tono === "apoyo"; }) ? "apoyo" : "info" });
     } else cuenta(elige());
+  }
+  }
+  var abierto = false;
+  try { abierto = localStorage.getItem("asistenteDesbloqueado") === "1"; } catch (e) {}
+  var capaB = document.getElementById("bloqueo");
+  if (!BLOQUEADO || abierto) { if (capaB) capaB.remove(); iniciar(); }
+  else {
+    document.documentElement.classList.add("bloqueado");
+    var DL = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"], ML = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    document.getElementById("bFecha").textContent = DL[hoy.getDay()] + ", " + hoy.getDate() + " de " + ML[hoy.getMonth()];
+    document.getElementById("bHola").textContent = nombre ? "Hola, " + nombre + "." : "¡Hola!";
+    var tuerca = document.getElementById("bTuerca"), form = document.getElementById("bForm"), pass = document.getElementById("bPass");
+    tuerca.onclick = function () { form.classList.toggle("on"); if (form.classList.contains("on")) setTimeout(function () { pass.focus(); }, 50); };
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      if (pass.value.trim().toLowerCase() === CLAVE) {
+        try { localStorage.setItem("asistenteDesbloqueado", "1"); } catch (er) {}
+        capaB.classList.add("fuera"); document.documentElement.classList.remove("bloqueado");
+        setTimeout(function () { capaB.remove(); }, 500); iniciar();
+      } else { pass.value = ""; form.classList.remove("mal"); void form.offsetWidth; form.classList.add("mal"); }
+    };
   }
 })();
