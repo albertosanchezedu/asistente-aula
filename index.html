@@ -13,7 +13,7 @@
     var n = (q.get("nivel") || r || "").toLowerCase();
     if (/^(basica|medio|superior)$/.test(n)) document.documentElement.className += " nv-" + n;
     // bloqueo en desarrollo: se decide antes de pintar nada (sin ver el chat ni un instante)
-    var abierto = false; try { abierto = localStorage.getItem("asistenteDesbloqueado") === "1"; } catch (e) {}
+    var abierto = false; try { abierto = localStorage.getItem("asistenteDesbloqueado2") === "1"; } catch (e) {}
     if (!abierto) document.documentElement.className += " bloqueado";
   })();
 </script>
