@@ -564,6 +564,12 @@
   });
   anillo.addEventListener("animationend", function (e) { if (/^(bien|mal|gana)$/.test(e.animationName)) anillo.classList.remove("bien", "mal", "gana"); });
 
+  /* tocar el nombre «Dualito»: se presenta (una vez por visita) */
+  var nomEl = document.querySelector(".nom"), yaPresento = false;
+  if (nomEl) nomEl.addEventListener("click", function () {
+    if (yaPresento || enJuego) return; yaPresento = true; alberto(azar(M.quienSoy));
+  });
+
   /* ---------- que no se copien las preguntas ---------- */
   ["copy", "cut", "contextmenu", "dragstart", "selectstart"].forEach(function (ev) {
     document.addEventListener(ev, function (e) { var t = e.target && e.target.closest && e.target.closest(".sel"); if (!t) e.preventDefault(); });

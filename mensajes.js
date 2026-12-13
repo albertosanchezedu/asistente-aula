@@ -562,7 +562,11 @@ window.MENSAJES = {
     "Con esta dedicación, el Proyecto intermodular lo terminabas mañana 😂",
     "Si estudiaras así, Alberto me preguntaría cuál es mi secreto 😎",
     "Diez clics en un minuto. Diez ejercicios en una hora y te invito a un Cola Cao ☕",
-    "Esa insistencia, en los apuntes. Te lo digo con cariño 😂"
+    "Esa insistencia, en los apuntes. Te lo digo con cariño 😂",
+    "Soy de vinilo, no de goma, ¿eh? Jajaja 😅",
+    "Acho, que se me van a mover los coloretes 😳",
+    "Colega, que me vas a dejar los ojos bizcos 😵",
+    "¡Eh! Que yo solo vengo a ayudar, no a hacer de cojín 😂"
   ],
   cabeza30: [
     "¿Y dale con la cabeza, eh? Déjala quieta, chiquillo 😂",
@@ -584,12 +588,21 @@ window.MENSAJES = {
     "Ya está bien, chiquillo 😂",
     "Récord desbloqueado: aplastacabezas oficial 🏅",
     "Acho, que me vas a dejar la cabeza como un palé 📦",
-    "Vale, me has encontrado el secreto. Ahora, ¡a trabajar! 😄"
+    "Vale, me has encontrado el secreto. Ahora, ¡a trabajar! 😄",
+    "Colega, me rindo: has ganado el récord de toques a Dualito 🏆",
+    "Treinta toques… si me descolorizo, se lo explicas tú a Alberto 😂",
+    "Voy a pedirle a Alberto que me ponga un casco 🪖😂"
   ],
   // la primera vez que alguien entra (en ese navegador), Dualito se presenta
   presentacion: [
     "Por cierto, soy Dualito, el asistente del aula virtual 👋 Te traigo avisos, fechas importantes y preguntas relámpago. Para hablar con Alberto, botón de Acciones.",
     "Encantado, soy Dualito, el asistente del aula virtual 🙂 Si algo es de clase, Alberto te lo resuelve en persona; si es urgente, le escribes desde Acciones."
+  ],
+  // tocar el nombre «Dualito» (una vez por visita): mini presentación
+  quienSoy: [
+    "¡Ese soy yo! Dualito, el asistente del aula virtual 😄 Ayudo a Alberto con avisos, fechas y preguntas relámpago. Lo de clase, siempre con él en persona.",
+    "Dualito, para servirte 🙌 Soy de vinilo, no duermo (bueno, cargo pilas 🔋) y vigilo el aula virtual mientras Alberto da clase.",
+    "Soy Dualito, el colega de Alberto en el aula virtual 😎 Te aviso de lo importante y te reto con preguntas relámpago. Las dudas de clase, a él en persona."
   ],
   // «Fechas importantes» (solo lo de los próximos 15 días)
   fechasPide: "¿Qué fechas importantes vienen? 📅",
@@ -628,14 +641,14 @@ window.MENSAJES = {
       "¿Te aburres en la otra clase? No se lo diré a nadie 🤐",
       "¿Has vuelto? Atiende un poquito, que luego me preguntas a mí 😄",
       "Mira quién ha vuelto en plena mañana 😎",
-      "¿Ya es la hora de la clase con Alberto o te has adelantado? ⏰",
+      "Shhh, que Alberto está dando clase y yo vigilo el aula virtual 🤫",
       "Mucho aula virtual y poco apuntar en la libreta, ¿no? 📝",
       "¿Estás buscando los apuntes? Están en el curso 😄",
       "Si suena el timbre, corre, ¿eh? 🔔",
       "¿Otra vez? Esto ya es amistad 🤝",
-      "Has recargado la página, ¿eh? Te he pillado 👀",
+      "Has recargado, ¿eh? Me has despertado del modo ahorro 🔋",
       "¿No tenías que estar haciendo un ejercicio? 📚",
-      "Me alegra verte… pero mira también la pizarra 😅",
+      "Me alegra verte, colega… pero mira también la pizarra 😅",
       "¿Te has perdido por el aula virtual? Tranquilo, pasa mucho 😅"
     ],
     tarde: [
@@ -653,11 +666,11 @@ window.MENSAJES = {
       "¿Has vuelto por las preguntas relámpago? 😎",
       "¿No estabas durmiendo la siesta? 😴",
       "¿Ya has terminado los deberes o me estás usando de excusa? 😏",
-      "¿Otra vez tú? Me alegra verte 😄",
+      "¡Eh, colega! ¿Otra vez por aquí? 😄",
       "¿Estudiando por la tarde? Eso me gusta 👏",
       "¿Te has escapado del sofá? 🛋️",
       "¿Y el entrenamiento? ¿Hoy no tocaba? ⚽",
-      "Mira quién ha vuelto 😎",
+      "Mira quién ha vuelto. Yo aquí, de guardia como siempre 😎",
       "¿Instagram se ha caído o qué? 😂"
     ],
     noche: [
@@ -675,9 +688,9 @@ window.MENSAJES = {
       "¿Cenaste ya? Primero la cena, luego el aula virtual 🍝",
       "Recargar a medianoche no da puntos extra, ¿eh? 😏",
       "Mañana te veo con ojeras, ya verás 👀",
-      "¿Te has desvelado? Respira y a la cama 🌙",
+      "¿Te has desvelado? Yo estaba en modo ahorro… Respira y a la cama 🌙",
       "¿Ultimando cosas para mañana? Muy bien, pero no te acuestes tarde 😉",
-      "¿Otra vez tú? Ni de noche me dejas descansar 😂",
+      "¿Otra vez? Ni de noche me dejas cargar las pilas 😂🔋",
       "La noche es para dormir… y tú lo sabes 😴",
       "¿Último vistazo antes de dormir? 🌙",
       "Venga, último vistazo y a descansar 💤"
@@ -693,7 +706,7 @@ window.MENSAJES = {
       "¿Hoy no hay partido? ⚽",
       "¿Estudiando sin clase? Me vas a hacer llorar de la emoción 🥲",
       "¿Te has perdido de camino al sofá? 🛋️",
-      "Un día libre y tú aquí. Respeto 🫡",
+      "Un día libre y tú aquí. Respeto, colega 🫡",
       "¿Ya has desayunado? 🥐",
       "¿No ibas de compras? Fíjate en los lineales 😉",
       "¿Otra vez tú? Hoy no hay clase, ¡disfruta! ☀️",
@@ -718,7 +731,7 @@ window.MENSAJES = {
       "¿Ya has hecho los deberes del finde o lo dejas para el domingo por la noche? 😏",
       "¿No estabas de compras? Cuéntame qué ofertas has visto 🛍️",
       "Mira quién ha vuelto un día sin clase 😎",
-      "¿Otra vez tú? Disfruta de la tarde, ¿eh? ☀️",
+      "¡Colega! Disfruta de la tarde, que yo me quedo vigilando ☀️",
       "¿Merendando con el aula virtual? 🥪",
       "¿Ya has visto todos los vídeos de YouTube de hoy? 📱",
       "Recargar en día libre no suma nota… pero mola 😄",
@@ -734,7 +747,7 @@ window.MENSAJES = {
       "¿Maratón de series y una pausa para verme? 📺",
       "¿Ultimando cosas para mañana? Muy bien 👏",
       "¿Otra vez tú? Ni en día libre me dejas descansar 😂",
-      "¿Te has desvelado? Respira y a la cama 🌙",
+      "¿Te has desvelado? Yo estaba en modo ahorro… Respira y a la cama 🌙",
       "¿Ya cenaste? 🍕",
       "Búho nocturno de fin de semana detectado 🦉",
       "Mucha pantalla a estas horas… 📱",
@@ -747,7 +760,7 @@ window.MENSAJES = {
       "¿Pizza y aula virtual? Plan curioso 🍕",
       "La noche es para dormir… y tú lo sabes 😴",
       "¿Ya has dejado la mochila preparada? 🎒",
-      "¿Otra vez? Me caes bien, pero ve a dormir 😄"
+      "Me caes genial, colega, pero ve a dormir 😄"
     ]
   },
   dichoEsto: "Dicho esto… ¿seguimos? 😉",

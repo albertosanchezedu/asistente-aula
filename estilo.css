@@ -341,3 +341,8 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .mi[data-a="racha"] i{background:#fff1e0;color:#e0582b}
 .mi[data-a="respira"] i{background:#eef2fb;color:var(--navy)}
 .mi[data-a="escribir"] i{background:#f1ebfb;color:#7b5cc4}
+
+/* el nombre reacciona al pasar el cursor, como la fecha (no parece botón) */
+.nom{cursor:default;transition:transform .3s cubic-bezier(.25,.8,.35,1)}
+.nom:hover{transform:scale(1.04)}
+.nom:active{transform:scale(.98)}
