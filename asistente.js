@@ -512,7 +512,7 @@
     alberto((eligioClase ? azarSinRepetir(M.cambioOpinion) : veces > 1 ? azarSinRepetir(M.otraVezEscribir) : azarSinRepetir(M.antesDeEscribir)) + noche);
     ofrece([
       { txt: M.respuestasDuda.clase, fn: function () { eligioClase = true; alberto(azarSinRepetir(M.mejorEnClaseVarias)); luego(); } },
-      { txt: M.respuestasDuda.escribir, fn: function () { alberto(azarSinRepetir(M.abroMensajes), { link: URL_MENSAJES, txt: "Abrir mis mensajes", top: true }); luego(); } }]);
+      { txt: M.respuestasDuda.escribir, fn: function () { alberto(azarSinRepetir(M.abroMensajes), { link: URL_MENSAJES, txt: "Abrir los mensajes", top: true }); luego(); } }]);
   }
 
   /* ---------- respiración: ocupa toda la tarjeta; el círculo no se mueve, el texto cambia suave ---------- */
@@ -541,7 +541,7 @@
       alberto(azarSinRepetir(T.dice));
       function cont() { if (estabaFin && luego === despues) termina(); else luego(); }
       ofrece([{ txt: azar(T.teBusco), fn: function () { alberto(azarSinRepetir(T.vale)); cont(); } },
-              { txt: azar(T.teEscribo), fn: function () { alberto(azarSinRepetir(M.abroMensajes), { link: URL_MENSAJES, txt: "Abrir mis mensajes", top: true }); cont(); } }]);
+              { txt: azar(T.teEscribo), fn: function () { alberto(azarSinRepetir(M.abroMensajes), { link: URL_MENSAJES, txt: "Abrir los mensajes", top: true }); cont(); } }]);
     }
     alberto(azarSinRepetir(T.pregunta));
     ofrece([{ txt: azar(T.si), fn: sigue }, { txt: azar(T.poco), fn: sigue }]);
