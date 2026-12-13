@@ -166,6 +166,13 @@
       lista.querySelectorAll(".q-actual").forEach(function (x) { x.classList.remove("q-actual"); }); li.classList.add("q-actual");
     }
     var b = document.createElement("div"); b.className = "bubble" + (/@\w/.test(texto) ? " sel" : ""); b.textContent = texto; li.appendChild(b);
+    var ordQ = !yo && M.ordinal.filter(function (o) { return texto.indexOf(o) === 0; })[0];
+    if (ordQ) {   // pregunta del juego: «Primera pregunta» como etiqueta + la pregunta
+      b.textContent = ""; var ojo = document.createElement("small"); ojo.className = "ojo"; ojo.textContent = ordQ.replace(/:$/, "");
+      var dp = document.createElement("span"); dp.className = "dp"; dp.textContent = ": ";
+      var qt = document.createElement("span"); qt.className = "qt"; qt.textContent = texto.slice(ordQ.length).trim();
+      b.appendChild(ojo); b.appendChild(dp); b.appendChild(qt); b.classList.add("preg");
+    }
     if (enlace) {
       var a = document.createElement("a"); a.className = "blink"; a.href = enlace.link;
       a.target = enlace.top ? "_top" : "_blank"; if (!enlace.top) a.rel = "noopener";
