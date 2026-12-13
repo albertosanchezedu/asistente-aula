@@ -366,3 +366,32 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .der.juego .op.test{min-height:34px;width:100%;justify-content:flex-start;font-size:13px;padding:4px 10px 4px 5px}
   .der.juego .op .le{width:22px;height:22px}
 }
+
+/* ---------- pregunta del juego ---------- */
+.bubble.preg .ojo{font:inherit}
+@media (max-width:620px){
+  /* Acciones: el menú ocupa todo el cuadro y los botones son grandes */
+  .menu.on{position:absolute;inset:0;pointer-events:none}
+  .menu.on .mbtn{position:absolute;top:8px;right:8px}
+  .menu.on .mpanel{position:absolute;top:52px;left:8px;right:8px;bottom:8px;width:auto;margin:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:6px;border-radius:18px}
+  .menu.on .mi{flex:1;padding:6px 12px;gap:12px;border-radius:14px}
+  .menu.on .mi i{width:36px;height:36px;border-radius:11px}
+  .menu.on .mi i svg{width:19px;height:19px}
+  .menu.on .mi b{font-size:15px}
+  .menu.on .mi small{font-size:12px}
+  .mpanel{transform-origin:top right}
+  /* juego: tarjeta de pregunta clara y respuestas grandes */
+  .der.juego .vp{background:#f6f5f1}
+  .der.juego .msgs{padding:46px 12px 8px;justify-content:center}
+  .der.juego .msg.q-actual{max-width:100%;width:100%;align-self:stretch}
+  .der.juego .msg.q-actual .bubble{width:100%;box-sizing:border-box;text-align:center;padding:12px 14px;border-radius:18px;background:#fff;border:1px solid #1c1c1f14;box-shadow:0 10px 24px -16px #1c1c1f66}
+  .der.juego .bubble.preg .ojo{display:block;font:700 10.5px/1 I,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--tc,#2fa36b);margin-bottom:6px}
+  .der.juego .bubble.preg .dp{display:none}
+  .der.juego .bubble.preg .qt{display:block;font:700 16.5px/1.3 B,sans-serif;letter-spacing:-.01em;color:var(--text)}
+  .der.juego .pie{padding:8px 10px 10px;background:#f6f5f1;border-top:0}
+  .der.juego .sug{gap:7px}
+  .der.juego .op.test{min-height:40px;border-radius:13px;background:#fff;border:1.5px solid #1c1c1f14;color:var(--text);font:600 14px/1.25 I,sans-serif;padding:6px 12px 6px 8px;gap:10px;box-shadow:0 4px 12px -8px #1c1c1f59}
+  .der.juego .op.test .le{width:26px;height:26px;border-radius:8px;background:#eef2fb;color:var(--navy);font-size:12.5px}
+  .der.juego .op.test:active,.der.juego .op.test.pulsado{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .der.juego .op.test.pulsado .le{background:#ffffff33;color:#fff}
+}
