@@ -208,7 +208,7 @@
   }
   function estado(txt, inmediato) { cambiaPie(function () { ph.textContent = txt || ""; pie.classList.toggle("vacio", !!txt); }, inmediato); }
   function ofrece(ops, alAparecer) {
-    pend = ops; estado("Alberto está escribiendo…");
+    pend = ops; estado("Dualito está escribiendo…");
     cola.then(function () {
       if (pend !== ops) return;
       cambiaPie(function () {
@@ -226,7 +226,7 @@
       });
     });
   }
-  function envia(o) { pend = null; estado(rapido ? "" : "Alberto está escribiendo…"); burbuja(o.txt, true); cola = cola.then(function () { return espera(rapido ? 350 : 500); }); o.fn(); }
+  function envia(o) { pend = null; estado(rapido ? "" : "Dualito está escribiendo…"); burbuja(o.txt, true); cola = cola.then(function () { return espera(rapido ? 350 : 500); }); o.fn(); }
   function dice(txtYo, fn) { pend = null; burbuja(txtYo, true); cola = cola.then(function () { return espera(400); }); fn(); }  // mensaje del alumno desde «Acciones»
   function pregunta(t, ops) { ultimo = { t: t, ops: ops }; alberto(t); ofrece(ops); }        // Alberto pregunta y espera respuesta
   function termina(txt) { fin = true; pend = null; ultimo = null; if (txt) alberto(txt); cola.then(function () { estado("Hasta aquí la charla de hoy 👋"); }); }
@@ -572,7 +572,7 @@
   /* ---------- arranque ---------- */
   if (q.get("alb") === "blanco") document.documentElement.classList.add("blanco");
   ["basica", "medio", "superior"].indexOf(NIVEL) >= 0 && document.documentElement.classList.add("nv-" + NIVEL);
-  estado("Alberto está escribiendo…", true);
+  estado("Dualito está escribiendo…", true);
   if (reg.chat && reg.chat.length) {
     repasando = true;
     reg.chat.forEach(function (c) { var li = burbuja(c[0], !!c[1], c[2] || null); });

@@ -48,7 +48,7 @@ window.MENSAJES = {
 
   /* ---------- Momentos del curso ---------- */
   primerDia: [
-    { t: "Soy Alberto, tu profe de Comercio y Marketing. Ojalá este año te vaya genial. Aquí me tienes para lo que necesites ❤️" }
+    { t: "Soy Dualito, el asistente de Alberto, tu profe de Comercio y Marketing. Ojalá este año te vaya genial. Aquí me tienes para lo que necesites ❤️" }
   ],
   vuelta: [      // primeros días tras unas vacaciones
     { t: "¡Bienvenido de vuelta! El primer día cuesta a todos. Empezamos de a poquitos 🙂" }
@@ -596,7 +596,7 @@ window.MENSAJES = {
   // reacción del alumno a un mensaje que no pide respuesta (según el tono)
   reaccionInfo: ["¡Apuntado! 📝", "Vale, gracias 👍", "¡Gracias por avisar! 🙌", "Me lo apunto 📝"],
   contestaInfo: ["Perfecto 👍", "Genial 😉", "Así no se te pasa 📝", "Bien hecho 🙂"],
-  reaccionApoyo: ["Gracias 🙂", "¡Gracias, Alberto!", "Lo intentaré 💪", "Vale 👍"],
+  reaccionApoyo: ["Gracias 🙂", "¡Gracias, Dualito!", "Lo intentaré 💪", "Vale 👍"],
   reaccionRisa: ["Jajaja 😂", "Jaja, tal cual 😄", "Jajaja, muy bueno 😂", "Jajajaja 🤣"],
   contestaApoyo: ["Así me gusta 💪", "Venga, que tú puedes", "💪", "Ánimo 🙂"],
   contestaRisa: ["😄", "Jeje", "A que sí 😄", "Pues eso 😂"],
