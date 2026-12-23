@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Dualito: 1 pregunta shortanswer. Sufijos *-SUF-* de menor a mayor porcentaje. Generado por tools/generar.py -->
+<quiz>
+  <question type="shortanswer">
+    <name><text>Ficha de turno Dualito</text></name>
+    <questiontext format="html"><text><![CDATA[<p>Pega aquí tu ficha de turno completa</p>]]></text></questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>1</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <usecase>0</usecase>
+    <answer fraction="0" format="plain_text">
+      <text>*-zuri-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-gude-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-tapi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-dita-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-viri-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-kavu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-zufa-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-nudu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-nuke-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-naba-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-nari-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-kami-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-kugu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-vamu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-paka-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-fide-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-bege-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="0" format="plain_text">
+      <text>*-bema-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-suna-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-depu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-gafa-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-mizu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-vesi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-tama-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-tifa-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-zeta-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-dane-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-mabu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-zaru-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-muku-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-sepa-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-pefu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="25" format="plain_text">
+      <text>*-dizi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-zeku-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-bina-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-rute-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-pida-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-kepe-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-dara-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-deri-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-kuza-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-nigu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-safe-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-made-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-mezi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-kage-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-gipe-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="50" format="plain_text">
+      <text>*-miba-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-kiga-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-gima-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-bigi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-teni-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-zeme-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-dime-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-pisi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-ridu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-nega-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-tave-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-bupi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-gibi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-vuka-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-nedi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="75" format="plain_text">
+      <text>*-kebu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-beti-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-vetu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-fabi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-kifu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-senu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-rize-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-pete-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-fuve-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-rada-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-temu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-deve-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-rusi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-saki-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-sugi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="90" format="plain_text">
+      <text>*-vefe-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-rede-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-tanu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-vupe-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-fake-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-zasa-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-paze-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-furu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-guva-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-fepi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-neze-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-remi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-piku-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-kipi-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-duki-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+    <answer fraction="100" format="plain_text">
+      <text>*-fazu-*</text>
+      <feedback format="html"><text></text></feedback>
+    </answer>
+  </question>
+</quiz>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dualito · Asistente del aula</title>
+<!-- Uso: dualito/index.html?nivel=basica|medio|superior&n={firstname}
+     Para probar: &fecha=2026-12-14&hora=9&rapido=1 -->
+<script>
+  // el color del nivel se pone antes de pintar nada (sin parpadeo)
+  (function () {
+    var q = new URLSearchParams(location.search), r = (location.pathname.match(/\/(basica|medio|superior)\/?$/) || [])[1];
+    var n = (q.get("nivel") || r || "").toLowerCase();
+    if (!/^(basica|medio|superior)$/.test(n)) n = "medio";
+    document.documentElement.className += " nv-" + n;
+  })();
+</script>
+<link rel="stylesheet" href="robot.css">
+<link rel="stylesheet" href="dualito.css">
+</head>
+<body>
+<section class="chat" id="chat" aria-label="Dualito, asistente del aula">
+  <aside class="alb" id="alb">
+    <div class="rob" id="rob"></div>
+    <div class="tx">
+      <p class="nom">Dualito</p>
+      <div class="bat" id="bat" role="img" aria-label="Energía de Dualito"><i></i><i></i><i></i><i></i></div>
+      <p class="frase" id="frase"></p>
+    </div>
+  </aside>
+
+  <div class="der" id="der">
+    <div class="vp" id="vp"><ol class="msgs" id="msgs" aria-live="polite"></ol></div>
+    <nav class="pie" id="pie" aria-label="Acciones de Dualito">
+      <button class="pb prin" type="button" data-a="aprender" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C7 4 9.5 4.3 12 6c2.5-1.7 5-2 8-.5V18c-3-1.5-5.5-1.2-8 .5-2.5-1.7-5-2-8-.5z"/><path d="M12 6v12.5"/></svg><span>Aprender</span></button>
+      <button class="pb" type="button" data-a="ayudar" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.2-7-9.5A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.5C19 15.8 12 20 12 20z"/></svg><span>Ayudar</span></button>
+      <button class="pb" type="button" data-a="preguntar" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Preguntar</span></button>
+      <button class="pb" type="button" data-a="dormir" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><span>Dormir</span></button>
+    </nav>
+    <div class="hoja" id="hoja" role="dialog" aria-modal="false" aria-labelledby="hojaT" hidden>
+      <h2 id="hojaT"></h2>
+      <div class="hcuerpo" id="hojaC"></div>
+      <div class="hbtns" id="hojaB"></div>
+    </div>
+  </div>
+
+  <div class="resp" id="resp" role="dialog" aria-label="Respirar" aria-hidden="true">
+    <button class="salir" id="salir" type="button">Salir</button>
+    <div class="circ" id="circ"></div>
+    <div class="txt"><p class="vu" id="vu"></p><p class="rt" id="rt" aria-live="polite"></p></div>
+  </div>
+</section>
+
+<script src="../calendario.js"></script>
+<script src="robot.js"></script>
+<script src="sufijos-tabla.js"></script>
+<script src="estado.js"></script>
+<script src="data/contenido-basica.js"></script>
+<script src="data/contenido-medio.js"></script>
+<script src="data/contenido-superior.js"></script>
+<script src="data/conocimiento.js"></script>
+<script src="frases.js"></script>
+<script src="preguntar.js"></script>
+<script src="dualito.js"></script>
+</body>
+</html>
