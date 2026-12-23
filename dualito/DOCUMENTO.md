@@ -6,8 +6,9 @@
 - **Personaje**: muñeco 3D en vivo (three.js) en `robot.js`, generado desde `tools/robot3d/`. Un único modelo con brazos articulados, visor hundido, cristal y objetos; no hay fotos de poses. Los movimientos usan muelles y no se repiten en bucle.
 - **Materiales**: cuerpo mate crema con la luz medida en la foto de la oficina; visor de cristal negro con reflejo que resbala al girarse; ojos de luz.
 - **Cámara** (`E` en `tools/robot3d/src.js`): zoom sobre toda la escena. Dualito no cambia de tamaño.
+- **Siempre recto**: el cuerpo no se inclina hacia los lados; solo gira un poco. La vida la dan ojos, brazos y rebote.
 - **Sin WebGL**: se muestra `img/dualito-fijo.webp`.
-- **Fondo**: `img/fondo-oficina.webp` (recorte de la foto de la oficina). Para usar otro: `r.fondo(url)` o la opción `fondo` de `mount`.
+- **Fondo**: gris claro liso. Para usar otro: `r.fondo(url|color)` o la opción `fondo` de `mount`.
 - **En reposo hace cosas** según el grado (`OCIO` en dualito.js): caja, portátil, catálogo.
 - **Avance**: tras dos tropiezos, el concepto cede el turno a otro y vuelve después (`tests/avance.test.js`).
 - **Pendiente**: fondos definitivos de Alberto; accesorios de temporada; probar en Educa Madrid con cuenta de alumno; revisión del contenido por Alberto.

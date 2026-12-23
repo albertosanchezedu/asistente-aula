@@ -9,18 +9,19 @@ const AZUL = "#CDE6FC", NARANJA = "#FFCF9A", HALO = ["#3F86F2", "#F2701C"], NOCH
 const E = {
   neutro: { ojos: "abiertos", z: 1.12, y: 1.42 }, habla: { ojos: "abiertos", z: 1.3, y: 1.6 }, feliz: { ojos: "arcos", z: 1.3, y: 1.6 }, guino: { ojos: "guino", z: 1.32, y: 1.6 },
   sorpresa: { ojos: "puntos", z: 1.62, y: 1.86 }, pensando: { ojos: "alternos", z: 1.4, y: 1.7 }, cansado: { ojos: "caidos", z: 1.05, y: 1.38 }, dormido: { ojos: "lineas", z: 1.05, y: 1.38 },
-  caja: { ojos: "abiertos", z: 1.08, y: 1.36, x: -.22, giro: -34, obj: "c" }, trabaja: { ojos: "abiertos", z: 1.02, y: 1.24, x: -.3, giro: -27, obj: "p" }, lee: { ojos: "abiertos", z: 1.14, y: 1.4, obj: "l" }, corazon: { ojos: "arcos", z: 1.14, y: 1.42, obj: "h" }
+  caja: { ojos: "abiertos", z: 1.04, y: 1.33, x: -.10, giro: -15, obj: "c" }, trabaja: { ojos: "abiertos", z: 1.02, y: 1.24, x: -.20, giro: -18, obj: "p" }, lee: { ojos: "abiertos", z: 1.14, y: 1.4, obj: "l" }, corazon: { ojos: "arcos", z: 1.14, y: 1.42, obj: "h" }
 };
 const IGUAL = { olvido: "pensando", curioso: "neutro", decidido: "corazon", despierta: "neutro" };
-// brazos: hombro, codo, antebrazo, mano (lado derecho; el otro es su espejo) + radios + aplastado
+// brazos con medidas fijas: S hombro, H mano, C hacia dónde apunta el codo (lado derecho, ejes x derecha · y arriba · z al frente)
+const LARGO = [.52, .56], REST = [.10, .178, .196, .160], HOLD = [.17, .180, .186, .164];
 const B = {
-  baja: { p: [[.80, .02, 1.60], [.98, .02, 1.36], [1.13, .02, 1.06], [1.20, .02, .78]], r: [.10, .182, .200, .158], f: 1.15 },
-  c: { p: [[.74, -.02, 1.52], [.99, -.40, 1.32], [.96, -.86, 1.10], [.74, -1.24, 1.02]], r: [.10, .160, .176, .160], f: 1.08 },
-  p: { p: [[.74, -.02, 1.50], [.99, -.38, 1.26], [.92, -.84, 1.05], [.48, -1.22, .95]], r: [.10, .160, .176, .152], f: 1.08 },
-  l: { p: [[.74, -.02, 1.52], [.99, -.38, 1.30], [.98, -.84, 1.08], [.80, -1.26, 1.03]], r: [.10, .158, .170, .152], f: 1.08 },
-  h: { p: [[.74, -.02, 1.52], [.99, -.38, 1.30], [.93, -.82, 1.11], [.52, -1.12, 1.12]], r: [.10, .158, .172, .155], f: 1.08 },
-  saluda: { p: [[.78, .02, 1.58], [1.06, -.04, 1.66], [1.30, -.08, 1.90], [1.40, -.10, 2.20]], r: [.10, .158, .182, .165], f: 1.2 },
-  piensa: { p: [[.74, -.02, 1.50], [.97, -.42, 1.28], [.78, -.92, 1.34], [.42, -1.06, 1.60]], r: [.10, .155, .166, .140], f: 1.1 }
+  baja: { S: [.80, 1.60, -.02], H: [1.17, .66, .04], C: [1, .1, .05], r: REST, f: 1.15 },
+  c: { S: [.64, 1.38, .34], H: [.80, .93, 1.36], C: [1, -.55, -.1], r: HOLD, f: 1.05 },
+  p: { S: [.64, 1.38, .34], H: [.36, 1.00, 1.34], C: [1, -.35, 0], r: HOLD, f: 1.05 },
+  l: { S: [.64, 1.38, .34], H: [.78, 1.02, 1.30], C: [1, -.6, -.1], r: HOLD, f: 1.05 },
+  h: { S: [.64, 1.38, .34], H: [.50, 1.10, 1.26], C: [1, -.55, 0], r: HOLD, f: 1.05 },
+  saluda: { S: [.74, 1.52, .04], H: [1.31, 2.27, .16], C: [.8, -.9, .1], r: HOLD, f: 1.12 },
+  piensa: { S: [.64, 1.36, .34], H: [.34, 1.55, 1.12], C: [.8, -1, .1], r: HOLD, f: 1.05 }
 };
 const dec = (s, A) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new A(u.buffer); };
 // Blender (z arriba, -y al frente) -> three (y arriba, z al frente)
@@ -79,7 +80,7 @@ function objetos(img) {
   });
   const caja = (w, d, h) => { const t = ["lado", "lado", "tapa", "lado", "frente", "lado"], dim = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]], tono = ["#c08f5c", "#d2a16c", "#e2b37c", "#a87a4a", "#d3a26d", "#b98a58"], g = new T.Group(), b = .012, m = t.map((x, i) => new T.MeshBasicMaterial({ color: tono[i], map: cara(dim[i][0], dim[i][1], x) }));
     const k = new T.Mesh(new T.BoxGeometry(w, h, d), m); g.add(k); g.mats = m; return g; };
-  G.c = caja(1.16, .86, .74);
+  G.c = caja(1.32, .90, .86);
   { // portátil sobre una caja grande
     const g = new T.Group(), k = caja(1.46, 1, .76); k.position.set(0, .38, 1.66); g.add(k); g.mats = k.mats; const al = mc("#e6dfd8", .22), te = mc("#4c4744"), pa = new T.MeshBasicMaterial({ color: "#dfe9ff" });
     const bs = placa(1.18, .80, .042, .075, al); bs.rotation.x = -PI / 2; bs.position.set(0, .785, 1.56); g.add(bs); const kg = new T.InstancedMesh(new T.BoxGeometry(.078, .078, .01), te, 44), mt = new T.Matrix4(); for (let f = 0; f < 4; f++) for (let c = 0; c < 11; c++) kg.setMatrixAt(f * 11 + c, mt.makeTranslation(-.47 + c * .094, .24 - f * .094, .024)); bs.add(kg);
@@ -93,8 +94,8 @@ function objetos(img) {
     const lo = new T.Mesh(new T.CylinderGeometry(.078, .078, H, 24, 1, false), cu); lo.scale.z = .5; lo.position.z = .02; g.add(lo); G.l = g; }
   G.h = new T.Mesh(geo(M.corazon), mc("#f0605c", .30));
   // sitio de cada objeto respecto a Dualito
-  const S = { c: [0, 1.02, 1.42, 0], p: [0, 0, 0, 0], l: [0, 1.17, 1.52, -.35], h: [0, 1.16, 1.22, 0] };
-  for (const k in S) { const g = new T.Group(); g.add(G[k]); g.position.set(S[k][0], S[k][1], S[k][2]); G[k].rotation.x = S[k][3] * -1; g.visible = false; g.k = 0; G[k] = g; } return G;
+  const S = { c: [0, .98, 1.46, 0], p: [0, 0, 0, 0], l: [0, 1.17, 1.52, -.35], h: [0, 1.16, 1.22, 0] };
+  for (const k in S) { const g = new T.Group(); g.add(G[k]); g.position.set(S[k][0], S[k][1], S[k][2]); G[k].rotation.x = S[k][3] * -1; g.visible = false; g.k = 0; g.sitio = S[k]; G[k] = g; } return G;
 }
 
 function mount(el, o) {
@@ -105,10 +106,10 @@ function mount(el, o) {
   const muneco = new T.Group(), torso = new T.Group(); sc.add(muneco); muneco.add(torso);
   let est = "neutro", vivo = true, raf = 0, t0 = 0, tEst = 0, finSal = 0, parp = 2600, finParp = -1, sigMir = 1400, mirX = 0, mirY = 0, mx = 0, my = 0, noche = 0, listo = false, obj = null, G, L, D, ojosM, sombra, fondoM, matG, mats = [];
   const v = { giro: 0, lean: 0, incl: 0, alto: 1, ox: 0, oy: 0, z: 1.12, cx: 0, cy: 1.42, ap: 1 }, vel = {}; for (const k in v) vel[k] = 0;
-  const bz = [-1, 1].map(() => ({ p: B.baja.p.map(pt), r: B.baja.r.slice(), f: B.baja.f, vp: B.baja.p.map(() => new V3()) }));
+  const bz = [-1, 1].map(() => ({ S: new V3(...B.baja.S), H: new V3(...B.baja.H), C: new V3(...B.baja.C), vH: new V3(), p: [0, 0, 0, 0].map(() => new V3()), r: B.baja.r.slice(), f: B.baja.f }));
   // ojos: se pintan en una textura que va pegada al cristal
   const OW = 640, OH = 512, oc = document.createElement("canvas"); oc.width = OW; oc.height = OH; const c = oc.getContext("2d"), ot = new T.CanvasTexture(oc); ot.colorSpace = T.SRGBColorSpace; ot.anisotropy = 4;
-  const ahora = () => performance.now();
+  const ahora = () => performance.now(), tq = new V3(), td = new V3(), te = new V3();
   // muelle amortiguado: movimientos con inercia, sin saltos
   function muelle(k, meta, dt, w = 9, zeta = .82) { const a = w * w * (meta - v[k]) - 2 * zeta * w * vel[k]; vel[k] += a * dt; v[k] += vel[k] * dt; }
 
@@ -145,23 +146,37 @@ function mount(el, o) {
   function paso(t, dt) {
     const C = E[est], s = (t - tEst) / 1000, viv = est === "dormido" ? 0 : est === "cansado" ? .35 : 1, sal = t < finSal && est !== "dormido" && !C.obj;
     if (t > sigMir) { const q = azar() < .34 ? 0 : 1; mirX = q * (azar() * 2 - 1); mirY = q * (azar() - .5); sigMir = t + 1300 + azar() * 3400; }
-    let giro = (C.giro || 0) + mx * 20 + viv * (5 * Math.sin(t / 2310) + 3 * Math.sin(t / 3770 + 1.3) + mirX * 9), lean = viv * (.9 * Math.sin(t / 2890 + .6) + .6 * Math.sin(t / 1730)), incl = -my * 3 + viv * mirY * 3, ox = mx * .03 + mirX * viv * .03, oy = -my * .025 + mirY * viv * .03, alto = 1;
+    let giro = (C.giro || 0) + mx * 11 + viv * (1.6 * Math.sin(t / 2310) + 1 * Math.sin(t / 3770 + 1.3) + mirX * 4), lean = 0, incl = -my * 1.2 + viv * mirY * 1.2, ox = mx * .045 + mirX * viv * .045, oy = -my * .025 + mirY * viv * .03, alto = 1;
     if (C.obj) { giro = C.giro || 0; giro += viv * (2.2 * Math.sin(t / 2310) + mx * 6 + mirX * 3); }
-    if (est === "pensando") { giro = 9 + 3 * Math.sin(t / 1900); lean = 4; ox = .045; oy = .05; } else if (est === "feliz" || est === "corazon") { lean = 4.5 * Math.sin(s * 7) * Math.exp(-s * .9) + lean; alto = 1 + .035 * Math.abs(Math.sin(s * 7)) * Math.exp(-s * .9); } else if (est === "sorpresa") { giro = mx * 6; lean = 0; incl = -4; ox = oy = 0; alto = 1 + .06 * Math.exp(-s * 3.2) * Math.cos(s * 14); }
-    else if (est === "cansado") { incl = 7; lean = 2.5; oy = -.05; ox = 0; giro *= .4; alto = .965; } else if (est === "dormido") { incl = 8; lean = 3; giro = -6; ox = oy = 0; alto = .955; } else if (est === "trabaja") { ox = Math.sin(t / 620) * .03; oy = -.05; incl = 4; } else if (est === "lee") { ox = ((t / 1900) % 1 - .5) * .09; oy = -.06; incl = 5; } else if (est === "habla") { incl = 1.5 * Math.sin(t / 260); }
-    if (sal) { lean = -5; giro = -7; }
+    if (est === "pensando") { giro = 4 + 1.5 * Math.sin(t / 1900); ox = .05; oy = .05; } else if (est === "feliz" || est === "corazon") { alto = 1 + .05 * Math.abs(Math.sin(s * 7)) * Math.exp(-s * .9); } else if (est === "sorpresa") { giro = mx * 5; incl = -1; ox = oy = 0; alto = 1 + .06 * Math.exp(-s * 3.2) * Math.cos(s * 14); }
+    else if (est === "cansado") { incl = 2.5; oy = -.05; ox = 0; giro *= .4; alto = .965; } else if (est === "dormido") { incl = 3; giro = 0; ox = oy = 0; alto = .955; } else if (est === "trabaja") { ox = Math.sin(t / 620) * .03; oy = -.05; incl = 2; } else if (est === "lee") { ox = ((t / 1900) % 1 - .5) * .09; oy = -.06; incl = 2; } else if (est === "habla") { incl = .7 * Math.sin(t / 260); }
+    if (sal) giro = -2;
     muelle("giro", giro, dt, 5.2, .9); muelle("lean", lean, dt, 8, .6); muelle("incl", incl, dt, 6, .8); muelle("alto", alto, dt, 14, .5); muelle("ox", ox, dt, 16, .95); muelle("oy", oy, dt, 16, .95);
     muelle("z", sal ? 1 : C.z, dt, 3.6, 1); muelle("cx", sal ? .16 : C.x || 0, dt, 3.6, 1); muelle("cy", sal ? 1.4 : C.y, dt, 3.6, 1);
-    if (t > parp && est !== "dormido") { finParp = t + 190; parp = t + 2600 + azar() * 3800; } v.ap = t < finParp ? Math.abs((finParp - t) / 95 - 1) : 1;
+    if (t > parp && est !== "dormido") { finParp = t + 190; parp = t + 2600 + azar() * 3800; } v.ap = t < finParp ? Math.min(1, Math.abs((finParp - t) / 95 - 1)) : 1;
     noche += ((est === "dormido" ? 1 : 0) - noche) * (1 - Math.exp(-dt * 2.4));
     // brazos: cada punto va con su muelle hacia la postura; con vida propia en reposo
     [-1, 1].forEach((lado, i) => {
       let P = C.obj ? B[C.obj] : B.baja; if (sal && lado > 0) P = B.saluda; if (est === "pensando" && lado > 0) P = B.piensa; const b = bz[i], w = C.obj ? 8 : 9.5, ka = 1 - Math.exp(-dt * 7);
-      P.p.forEach((a, k) => { const q = pt(a); if (P === B.baja) { const m = k / 3; q.x += m * m * (.035 * Math.sin(t / 1400 + i * 1.7) * viv + Math.max(0, v.lean * lado) * .012 + (est === "feliz" ? .22 * Math.abs(Math.sin(s * 7)) * Math.exp(-s * .9) : 0) + (est === "sorpresa" ? .30 * Math.exp(-s * 1.2) : 0)); q.z += m * .05 * Math.sin(t / 1900 + i * 2.2) * viv; q.y += est === "sorpresa" ? m * .22 * Math.exp(-s * 1.2) : 0; } if (P === B.saluda) { const m = k / 3, a2 = Math.sin(t / 165) * .30; q.x += m * m * a2 * .9; q.y -= m * m * Math.abs(a2) * .25; } if (P === B.p && k > 1) q.y += .018 * Math.sin(t / 95 + i * PI) * (k - 1);
-        const vp = b.vp[k], X = b.p[k]; vp.x += (w * w * (q.x - X.x) - 1.5 * w * vp.x) * dt; vp.y += (w * w * (q.y - X.y) - 1.5 * w * vp.y) * dt; vp.z += (w * w * (q.z - X.z) - 1.5 * w * vp.z) * dt; X.addScaledVector(vp, dt); });
+      const q = tq.set(...P.H), kS = 1 - Math.exp(-dt * 9);
+      if (P === B.baja) { q.x += .03 * Math.sin(t / 1400 + i * 1.7) * viv + (est === "feliz" ? .24 * Math.abs(Math.sin(s * 7)) * Math.exp(-s * .9) : 0) + (est === "sorpresa" ? .24 * Math.exp(-s * 1.2) : 0); q.z += .045 * Math.sin(t / 1900 + i * 2.2) * viv; q.y += est === "sorpresa" ? .20 * Math.exp(-s * 1.2) : est === "feliz" ? .14 * Math.abs(Math.sin(s * 7)) * Math.exp(-s * .9) : 0; }
+      if (P === B.saluda) { const a2 = Math.sin(t / 170); q.x += .17 * a2; q.y -= .05 * a2 * a2 + .03 * a2; }
+      if (P === B.piensa) q.y += .025 * Math.sin(t / 420);
+      if (C.obj && G) { const f = 1 - G[C.obj].k; if (C.obj === "c" || C.obj === "l") { q.x += .20 * f; q.y -= .34 * f; } if (C.obj === "p") { q.y += .16 * f; if (f < .2) q.y += .022 * Math.max(0, Math.sin(t / 88 + i * PI)); } if (C.obj === "h") q.x += .10 * f; }
+      const vp = b.vH, X = b.H; vp.x += (w * w * (q.x - X.x) - 1.75 * w * vp.x) * dt; vp.y += (w * w * (q.y - X.y) - 1.75 * w * vp.y) * dt; vp.z += (w * w * (q.z - X.z) - 1.75 * w * vp.z) * dt; X.addScaledVector(vp, dt); fuera(X, .15);
+      b.S.lerp(tq.set(...P.S), kS); b.C.lerp(tq.set(...P.C), kS); codo(b);
       P.r.forEach((r, k) => b.r[k] += (r - b.r[k]) * ka); b.f += (P.f - b.f) * ka;
     });
-    for (const k in G) { const g = G[k], m = C.obj === k && s > .12 ? 1 : 0; g.k += ((m ? 1 : 0) - g.k) * (1 - Math.exp(-dt * (m ? 7 : 13))); g.visible = g.k > .02; g.scale.setScalar(Math.max(.001, m ? g.k * (1 + .12 * Math.sin(Math.min(1, g.k) * PI)) : g.k)); }
+    for (const k in G) { const g = G[k], m = C.obj === k && s > .10 ? 1 : 0; g.v = (g.v || 0) + ((m ? 60 : 90) * (m - g.k) - (m ? 14.5 : 19) * (g.v || 0)) * dt; g.k = clamp(g.k + g.v * dt, 0, 1); g.visible = g.k > .015; const f = 1 - g.k, o = g.sitio;
+      g.position.set(o[0] + (k === "p" ? -3.4 * f : 0), o[1] - (k === "c" ? 1.9 : k === "l" ? 2.3 : 0) * f, o[2]); g.scale.setScalar(k === "h" ? Math.max(.001, g.k) : 1); }
+  }
+  // que ni la mano ni el codo atraviesen el cuerpo
+  function fuera(P, m) { const h = clamp(P.y / 2.9, 0, 1) * 23, k = Math.min(22, h | 0), R = lerp(M.perfil[k], M.perfil[k + 1], h - k) + m, q = Math.hypot(P.x, P.z * 1.163); if (q < R && q > .01) { P.x *= R / q; P.z *= R / q; } }
+  // codo: dos huesos de largo fijo entre hombro y mano
+  function codo(b) {
+    const d0 = td.copy(b.H).sub(b.S).length(), k = Math.max(1, d0 / (LARGO[0] + LARGO[1] - .015)), l1 = LARGO[0] * k, l2 = LARGO[1] * k; td.divideScalar(d0 || 1);
+    const a = (l1 * l1 - l2 * l2 + d0 * d0) / (2 * d0), h = Math.sqrt(Math.max(0, l1 * l1 - a * a)); te.copy(b.C).addScaledVector(td, -b.C.dot(td)).normalize();
+    b.p[0].copy(b.S); b.p[3].copy(b.H); b.p[1].copy(b.S).addScaledVector(td, a).addScaledVector(te, h * .76); fuera(b.p[1], .10); b.p[2].copy(b.p[1]).lerp(b.H, .52).addScaledVector(te, h * .10); fuera(b.p[2], .13);
   }
   const espejo = new V3();
   function pinta(t) {

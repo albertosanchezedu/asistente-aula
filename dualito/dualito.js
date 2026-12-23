@@ -638,7 +638,7 @@ var HACE = { pensando: "Pensando", feliz: "Lo apunta", cansado: "Batería baja",
   /* ============================ INICIO ============================ */
   function inicio() {
     var g = gen;
-    try { R = W.DualitoRobot.mount(robEl, { nivel: nivel, tam: "100%", fondo: "img/fondo-oficina.webp" }); } catch (e) { R = null; }
+    try { R = W.DualitoRobot.mount(robEl, { nivel: nivel, tam: "100%" }); } catch (e) { R = null; }
     if (E) {
       S = E.init({ nivel: nivel, nombre: nombreURL, data: DATA });
       var rec = S.recuerda();
