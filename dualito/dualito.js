@@ -42,7 +42,7 @@
   var gen = 0, cola = Promise.resolve(), CANCEL = { cancelado: true }, memTope = 0;
 
   // lo que cuenta la etiqueta del nombre en cada momento
-var HACE = { pensando: "Pensando", feliz: "Lo apunta", cansado: "Batería baja", olvido: "Intenta acordarse", dormido: "Fuera de turno", caja: "Coloca un pedido", trabaja: "Prepara un pedido", lee: "Lee el catálogo", decidido: "Gracias por la ayuda" };
+var HACE = { pensando: "Pensando", feliz: "Lo apunta", cansado: "Batería baja", olvido: "Intenta acordarse", dormido: "Fuera de turno", decidido: "Gracias por la ayuda" };
   function cuenta(t) { var c = $("tarj"); if (t) tip.textContent = t; c.classList.toggle("on", !!t); }
   function robot(e) { try { if (R) R.estado(e); } catch (x) {} if (e !== "habla") cuenta(HACE[e]); }
   var fijo = null;

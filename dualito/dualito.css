@@ -37,7 +37,7 @@ body{padding:6px 12px 22px}
 .bat.carga .bc svg{opacity:1;transform:none}.bat.gasta .bn{animation:gasta .7s}
 @keyframes gasta{30%{transform:translateY(3px);color:#b4500f}}
 /* pantalla de Dualito */
-.lienzo{position:relative;width:min(100%,calc(100vh - 160px));max-width:236px;filter:drop-shadow(0 10px 14px #0000002e)}
+.lienzo{position:relative;width:min(100%,calc(100vh - 156px));max-width:236px;filter:drop-shadow(0 10px 14px #0000002e)}
 .tocar{all:unset;display:block;width:100%;cursor:pointer;border-radius:17%}
 .tocar:focus-visible{outline:3px solid #1c1c1f;outline-offset:2px;box-shadow:none}
 .rob,.rob .dualito-robot{width:100%}
@@ -108,7 +108,7 @@ form.busca input:focus,.campo:focus{border-color:var(--acc)}
 
 /* ---------- botones de Dualito, bajo su pantalla ---------- */
 .dock{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.pb{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:15px;background:#ffffff2b;color:#fff;font:600 11.5px/1.1 I,sans-serif;position:relative;transition:background .2s,color .2s}
+.pb{all:unset;box-sizing:border-box;cursor:pointer;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:15px;background:#ffffff2b;color:#fff;font:500 10px/1.1 I,sans-serif;position:relative;transition:background .2s,color .2s}
 .pb svg{width:20px;height:20px}
 .pb:hover{background:#ffffff4d}.pb[aria-pressed="true"]{background:#fff;color:var(--accd)}
 .pb:focus-visible{outline:3px solid #1c1c1f;outline-offset:1px}
@@ -148,7 +148,7 @@ html .chat.hoja-on .pb.pide{background:#ffffff2b;color:#fff;animation:none}
 @media (min-width:640px) and (max-height:400px){.bubble{font-size:16.5px}.panel{padding:15px 16px 10px;gap:7px}.zona{gap:5px}}
 /* ---------- iframe bajo (300 px) ---------- */
 @media (min-width:640px) and (max-height:340px){
-  .escena{gap:4px;padding:8px 9px 8px}.cab>b{font-size:17px}.bat{height:23px}.pb{min-height:42px;gap:1px;font-size:11px}.pb svg{width:18px;height:18px}.lienzo{width:min(100%,calc(100vh - 138px))}
+  .escena{gap:4px;padding:8px 9px 8px}.cab>b{font-size:17px}.bat{height:23px}.pb{min-height:42px;gap:1px}.lienzo{width:min(100%,calc(100vh - 138px))}
   .panel{gap:7px;padding:12px 14px 9px}.burb{padding:7px 14px;min-height:36px}.bubble{font-size:15.5px;-webkit-line-clamp:3}
   .zona{gap:5px}.op{min-height:40px;padding:3px 14px;font-size:14px}.opc{gap:5px}.nota{font-size:13px;padding:4px 11px}.res{padding:6px 12px}.res .pq{font-size:13px}
 }
@@ -164,9 +164,17 @@ html .chat.hoja-on .pb.pide{background:#ffffff2b;color:#fff;animation:none}
 }
 @media (max-width:639px) and (max-height:420px){
   .chat{grid-template-columns:118px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
-  .escena{margin:6px 0 6px 6px;display:flex;padding:8px 7px;gap:5px}.cab>b{display:none}.cab{justify-content:center}.dock{gap:4px}.pb{min-height:44px;font-size:9.5px}
+  .escena{margin:6px 0 6px 6px;display:flex;padding:8px 7px;gap:5px}.cab>b{display:none}.cab{justify-content:center}.dock{gap:4px}.pb{min-height:44px;font-size:9px}
   .panel{padding:10px;gap:7px}.burb{padding:7px 12px}.bubble{font-size:15px;line-height:1.32}
   .op{min-height:42px;font-size:14px;padding:3px 12px}.nota{font-size:13px;padding:4px 10px}.hoja{top:6px;left:130px;padding:9px 12px}.hoja h2{font-size:16px}.hcuerpo .ficha-g{font-size:17px;padding:7px 4px}
 }
 
+/* con ratón: solo iconos; el nombre sale al acercarse o al llegar con el teclado */
+@media (hover:hover) and (pointer:fine){
+  .pb svg{width:22px;height:22px}.pb{min-height:44px}
+  .pb span{position:absolute;z-index:6;left:50%;bottom:calc(100% + 7px);transform:translate(-50%,4px);padding:6px 10px;border-radius:9px;background:#1c1c1f;color:#fff;font:600 12px/1 I,sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .2s}
+  .pb:hover span,.pb:focus-visible span{opacity:1;transform:translate(-50%,0)}
+  .dock{position:relative;z-index:3}
+  .pb:first-child span{left:0;transform:translate(0,4px)}.pb:first-child:hover span,.pb:first-child:focus-visible span{transform:none}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
