@@ -152,12 +152,12 @@
     S.conceptos = {};
     S.libreta = (saved && !nuevo && saved.libreta instanceof Array) ? saved.libreta : [];
     S.vistas = (saved && !nuevo && saved.vistas && typeof saved.vistas === 'object') ? saved.vistas : {};
-    S.sesion = { dia: diaEpoch(ahora()), dormido: false, previa: (saved && !nuevo && saved.sesion) ? { dia: saved.sesion.dia, dormido: !!saved.sesion.dormido, ficha: saved.sesion.ficha || null } : null, ficha: null };
+    S.sesion = { dia: diaEpoch(ahora()), dormido: false, hechos: (saved && !nuevo && saved.sesion && saved.sesion.hechos) || null, previa: (saved && !nuevo && saved.sesion) ? { dia: saved.sesion.dia, dormido: !!saved.sesion.dormido, ficha: saved.sesion.ficha || null } : null, ficha: null };
     S.sinGuardado = false;
     S.aviso = 'Tu partida no se guardar\u00e1: copia tu ficha';
     lista.forEach(function (c) {
       var g = (saved && !nuevo && saved.conceptos && saved.conceptos[c.id]) || {};
-      S.conceptos[c.id] = { e: g.e | 0, ay: g.ay ? 1 : 0, ok: g.ok | 0, ult: g.ult | 0, olv: !!g.olv };
+      S.conceptos[c.id] = { e: g.e | 0, ay: g.ay ? 1 : 0, n: g.n | 0, ok: g.ok | 0, ult: g.ult | 0, olv: !!g.olv };
     });
 
     function hoy() { return diaEpoch(ahora()); }
@@ -238,6 +238,17 @@
       return c.e;
     };
 
+    function hechosHoy() {
+      var h = S.sesion.hechos;
+      if (!h || h.dia !== hoy()) { h = S.sesion.hechos = { dia: hoy(), ids: [] }; }
+      return h.ids;
+    }
+    /* no repite hoy un encargo ya acertado, salvo que no queden otros */
+    function elige(es, k) {
+      var ids = hechosHoy(), cand = es.filter(function (e) { return ids.indexOf(e.id) < 0; });
+      if (!cand.length) { cand = es; }
+      return cand[k % cand.length];
+    }
     S.siguienteAprender = function () {
       var i, c, s, es;
       for (i = 0; i < lista.length; i++) {
@@ -246,7 +257,7 @@
         es = encPorC[c.id] || [];
         if (s.e === 0) { return { fase: 'visto', concepto: c, encargo: null }; }
         if (!es.length) { continue; }
-        if (s.e < 3) { return { fase: 'probado', concepto: c, encargo: es[s.ok % es.length] }; }
+        if (s.e < 3) { return { fase: 'probado', concepto: c, encargo: elige(es, s.ok + (s.n | 0)) }; }
         if (!enLibreta(c.id)) { return { fase: 'explicado', concepto: c, encargo: es[es.length - 1] }; }
       }
       return null;
@@ -293,9 +304,10 @@
         }
         S.gasta(GASTO_ENCARGO);
       } else { // fallo: devuelve la ayuda y baja un estado, sin coste
-        c.ay = 1; c.ok = 0; c.e = Math.max(1, c.e - 1);
+        c.ay = 1; c.ok = 0; c.n = (c.n | 0) + 1; c.e = Math.max(1, c.e - 1);
         S.guarda();
       }
+      if (ok && hechosHoy().indexOf(enc.id) < 0) { hechosHoy().push(enc.id); S.guarda(); }
       ent = { ok: ok, concepto: enc.concepto, estadoNuevo: c.e, energia: S.energia, ay: c.ay, correcta: S.resuelve(enc, enc.correcta), porque: S.resuelve(enc, enc.porque) };
       return ent;
     };

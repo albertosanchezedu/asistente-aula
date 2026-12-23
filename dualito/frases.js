@@ -1,5 +1,5 @@
 /* Dualito · frases. Tono: adulto, literal, 3-8 palabras, sin exclamaciones ni diminutivos.
-   La ironía, si la hay, es solo sobre sí mismo. Dualito es un programa con guion. */
+   La ironía, si la hay, es solo sobre sí mismo. Dualito es un programa. */
 (function () {
   function sd(a) { return a.replace(/\s+/g, " ").trim(); }
   function dia(d) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
@@ -27,9 +27,9 @@
     reyes: ["Reyes, {n}. Mañana, devoluciones.", "Víspera de Reyes. Turno largo.", "Reyes. Después vienen las rebajas."],
     rebajas: ["Rebajas, {n}. Las etiquetas cambian.", "Temporada de rebajas. Reetiquetando pasillo.", "Rebajas. Más rotación, menos huecos."],
     blackFriday: ["Black Friday, {n}. Stock en tensión.", "Black Friday. Pedidos subiendo, cajas también.", "Semana de Black Friday. Turno intenso."],
-    vuelta: ["Vuelta de vacaciones, {n}. Retomo el guion.", "Se vuelve al turno. Yo también.", "Vuelta al trabajo. Reviso mi guion."]
+    vuelta: ["Vuelta de vacaciones, {n}. Retomo el turno.", "Se vuelve al turno. Yo también.", "Vuelta al trabajo. Reviso el turno."]
   };
-  var ESPECIAL = ["Soy un programa, no una IA.", "Sigo un guion, no improviso.", "Programa con guion. Eso soy."];
+  var ESPECIAL = ["Hoy repasamos juntos.", "Tú me explicas, yo anoto.", "Turno tranquilo. Empezamos."];
 
   function franja(h) { return h < 6 ? "noche" : h < 14 ? "manana" : h < 21 ? "tarde" : "noche"; }
 
@@ -79,12 +79,12 @@
       for (k in TEMP) out = out.concat(TEMP[k]);
       return out.concat(ESPECIAL);
     },
-    bienvenida: ["Soy un programa. Sigo un guion.", "Soy Dualito. No soy IA, sigo un guion.", "Programa con guion. Sin IA, sin trucos.", "Empiezo el turno. Tú me enseñas.", "Hoy trabajamos juntos. Yo, con guion.", "Soy Dualito. Tú sabes más que yo."],
-    dormir: ["Sin tu ficha, nadie me enciende.", "Cierro turno. Guarda tu ficha.", "Apago el turno. Copia la ficha.", "Fin de turno. La ficha me despierta.", "Me apago. La ficha es la llave.", "Turno cerrado. Ficha a mano, por favor."],
-    despertar: ["Turno nuevo. Arranco con calma.", "Enciendo sistemas. Un momento.", "Ficha recibida. Retomo el turno.", "Despierto con la memoria justa.", "Vuelvo al turno. Cuéntame qué hicimos.", "Sistema encendido. Falta cargar recuerdos."],
+    bienvenida: ["Empiezo el turno. Tú me enseñas.", "Hoy trabajamos juntos.", "Soy Dualito. Tú sabes más que yo.", "Turno nuevo. Yo anoto, tú explicas.", "Aquí estoy. Empezamos cuando quieras.", "Listo para el turno. Contigo."],
+    dormir: ["Guarda tu ficha. Con ella me enciendes otro día."],
+    despertar: ["Turno nuevo. Arranco con calma.", "Enciendo sistemas. Un momento.", "Ficha recibida. Retomo el turno.", "Despierto con la memoria justa.", "Vuelvo al turno. Seguimos.", "Sistema encendido. Falta cargar recuerdos."],
     olvido: ["Se me ha ido un concepto.", "Perdí un dato. Ayúdame a recuperarlo.", "Mi memoria falla. Necesito tu ayuda.", "Se me ha borrado un apartado.", "Hay un hueco en mi guion.", "Ese concepto no lo encuentro."],
     ayuda: ["Con tu ayuda, lo recupero.", "Tú lo sabes mejor que yo.", "Dime cómo iba. Yo lo anoto.", "Necesito que me lo expliques.", "Adelante. Yo sigo tus pasos.", "Recuerdo recuperado. Gracias por el turno."],
-    fallo: ["Casi, mira la respuesta marcada.", "Casi, mira esta opción.", "Casi. Mira con calma la correcta.", "Casi, mira dónde cambia.", "Casi, mira la pista otra vez.", "Casi, mira. Puedes intentarlo de nuevo."],
+    fallo: ["Casi. Mira esta opción."],
     acierto: ["Eso encaja. Queda anotado.", "Correcto. Lo apunto en la libreta.", "Así es. Sigo con el turno.", "Confirmado. Tú lo tenías claro.", "Respuesta válida. Registrada.", "Eso es. Yo no lo sabía."],
     tope: ["Llego al tope de energía.", "Hoy no doy para más.", "Energía mínima. Mejor cerrar turno.", "Mi batería pide parar.", "Voy justo de energía.", "Un turno más y me apago."],
     sinRespuesta: ["Eso lo sabe tu profe.", "Eso no está en mi guion.", "No tengo esa respuesta. Pregunta al profe.", "Fuera de mi guion. Escribe al profe.", "Ahí no llego. Tu profe sí.", "Sin dato. Mejor preguntarle al profe."]

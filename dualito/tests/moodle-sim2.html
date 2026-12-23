@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sim Moodle Inicio</title>
+<style>
+body{margin:0;font:14px/1.4 Arial,sans-serif;background:#f4f4f4;color:#333}
+.nav{background:#fff;border-bottom:1px solid #ddd;padding:10px 16px}
+#page{margin:16px auto}
+.sec{background:#fff;border:1px solid #ddd;border-radius:6px;padding:12px}
+h3{margin:0 0 8px}
+</style></head><body>
+<div class="nav">Aula virtual · Curso simulado</div>
+<div id="page"><div class="sec"><h3>Inicio</h3>
+<div id="host"></div>
+<p>Texto de la sección bajo el banner.</p></div></div>
+<script>
+// ?w=360&q=nivel=medio%26n=Hugo&attrs=allow
+var p=new URLSearchParams(location.search),w=p.get('w')||'360';
+document.getElementById('page').style.width=(+w+26)+'px';
+var f=document.createElement('iframe');
+f.id='dv';f.src=(p.get('host')||'')+'/dualito/index.html?'+(p.get('q')||'nivel=medio&n=Hugo');
+f.setAttribute('style','display:block;width:100%;height:300px;border:0;overflow:hidden');
+f.setAttribute('scrolling','no');
+if(p.get('allow')==='clip')f.setAttribute('allow','clipboard-write');
+if(p.get('sandbox'))f.setAttribute('sandbox',p.get('sandbox'));
+document.getElementById('host').appendChild(f);
+</script></body></html>

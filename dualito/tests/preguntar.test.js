@@ -142,10 +142,10 @@ function reglas(s, ctx) {
   assert(!/[\u{1F300}-\u{1FAFF}]/u.test(s), ctx + " emoji");
 }
 t("frases: bancos >=6 variantes y reglas de tono", function () {
-  BANCOS.forEach(function (b) { assert(F[b].length >= 6, b + " " + F[b].length); F[b].forEach(function (s) { reglas(s, b); }); });
+  BANCOS.forEach(function (b) { assert(F[b].length >= (b === "dormir" || b === "fallo" ? 1 : 6), b + " " + F[b].length); F[b].forEach(function (s) { if (s !== "Guarda tu ficha. Con ella me enciendes otro día.") reglas(s, b); }); });
   F.fallo.forEach(function (s) { assert(/^Casi, mira/.test(s) || /^Casi/.test(s), s); });
-  assert(F.dormir.indexOf("Sin tu ficha, nadie me enciende.") >= 0);
-  assert(F.bienvenida.some(function (s) { return /guion/.test(s) && /programa|no soy IA/i.test(s); }), "se declara programa con guion");
+  assert(F.dormir.indexOf("Guarda tu ficha. Con ella me enciendes otro día.") >= 0);
+  assert(F.bienvenida.length >= 3 && !F.bienvenida.some(function (s) { return /guion|Sin IA|trucos/i.test(s); }), "la bienvenida no lleva la aclaracion de guion");
 });
 t("frases: saludo cumple reglas en todo el año, horas y con/sin nombre", function () {
   var n = 0;

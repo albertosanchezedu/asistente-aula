@@ -1,3 +1,10 @@
+# Estado a 23/12/2026 (manda sobre lo que contradiga más abajo)
+- **Interfaz**: mezcla del asistente de Alberto (marco y panel de color por nivel, tarjeta blanca, burbujas, menú «Acciones») con un compañero tipo Muse. Los 4 botones (Aprender, Ayudar, Preguntar, Dormir) viven dentro de «Acciones». La etiqueta «Dualito» se estira para decir qué hace («te escucha», «fuera de turno»). La energía es el aro de 4 tramos.
+- **Iframe recomendado**: `height:360px` (mínimo 300).
+- **Personaje**: render de Blender (`tools/blender/`) + ojos dibujados en vivo (`robot.js`). Reposo sin bucle visible: ondas sin periodo común y miradas al azar. Todo cambio de expresión ocurre dentro de un parpadeo.
+- **Expresiones**: neutro, feliz, sorpresa, pensando, decidido, cansado (energía baja), dormido, guiño, curioso, olvido, habla, saludo. Sin boca, sin lágrimas, sin dedos.
+- **Pendiente**: poses con objetos de la ficha (portátil, libro, caja, bombilla, corazón); accesorios de temporada; probar en Educa Madrid con cuenta de alumno; revisión del contenido por Alberto.
+
 # DOCUMENTO DE TRASPASO · Dualito v1
 
 Documento interno para el chat/agente que continúe el desarrollo. Fuente de verdad técnica: `dualito/SPEC.md`. Rama de trabajo: `dualito-by-agents-23dic`. Carpeta: `/home/claude/asistente-aula/dualito/`. Solo se edita dentro de `dualito/`; `../calendario.js`, `../mensajes.js`, `../asistente.js`, `../estilo.css`, `../preguntas*.js` e `../img/` se pueden leer, no tocar.
