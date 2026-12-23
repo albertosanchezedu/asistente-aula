@@ -1,8 +1,8 @@
 # Estado a 23/12/2026 (manda sobre lo que contradiga más abajo)
-- **Interfaz**: izquierda = Dualito en su pantalla cuadrada con redondeo normal (las esquinas continuas de Apple se descartaron), con su batería arriba (icono de móvil + %) y sus 4 botones debajo (Aprender, Recargar, Preguntar, Dormir). Derecha = solo la conversación. «Recargar» es el antiguo «Ayudar».
-- **Batería**: enseñar o trabajar la gasta. Por debajo del 40 % se pone naranja, Dualito se encoge, «Recargar» se enciende en amarillo y él lo pide. Recordarle un concepto suma 20 %.
-- **Botones**: con ratón, solo iconos y el nombre al acercarse o con el teclado; en táctil, icono con el nombre en pequeño. Las acciones en reposo (caja, portátil, libro) no llevan texto.
-- **Iframe recomendado**: `height:360px` (mínimo 300).
+- **Interfaz**: izquierda = Dualito en su pantalla cuadrada con redondeo normal (las esquinas continuas de Apple se descartaron), con su batería arriba (blanca con contorno y el % al lado, amarilla cuando está baja) y sus 4 botones debajo (Aprender, Recargar, Preguntar, Dormir). Derecha = solo la conversación. «Recargar» es el antiguo «Ayudar».
+- **Batería**: enseñar o trabajar la gasta. Por debajo del 40 % se pone amarilla, Dualito se encoge, «Recargar» se enciende en amarillo y él lo pide. Recordarle un concepto suma 20 %.
+- **Botones**: una sola barra; el activo, en blanco. Con ratón, solo iconos y el nombre al acercarse o con el teclado; en táctil, icono con el nombre en pequeño. Las acciones en reposo (caja, portátil, libro) no llevan texto.
+- **Iframe recomendado**: `height:420px` (mínimo 300).
 - **Personaje**: Blender (`tools/blender/`) + ojos LED en vivo (`robot.js`). Reposo sin bucle visible.
 - **Transición**: parpadeo (110 ms cerrar, 170 ms abrir). Si cambia de postura, funde al fondo con los ojos cerrados y entra la nueva; nunca se mezclan dos.
 - **Cámara** (`E` en robot.js): zoom sobre toda la escena, 1,1 s. Dualito no cambia de tamaño.

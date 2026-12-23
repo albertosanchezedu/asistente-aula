@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dualito · Asistente del aula</title>
-<!-- Iframe recomendado en Moodle: <iframe src=".../dualito/index.html?nivel=medio&n={firstname}" style="width:100%;height:360px;border:0" allow="clipboard-write" title="Dualito"></iframe>
-     Diseñado para 360 px de alto (ancho 360-1100); en 300 px también cabe. Con alto <=340 px funciona en modo compacto.
+<!-- Iframe recomendado en Moodle: <iframe src=".../dualito/index.html?nivel=medio&n={firstname}" style="width:100%;height:420px;border:0" allow="clipboard-write" title="Dualito"></iframe>
+     Diseñado para 420 px de alto (ancho 360-1100); en 300 px también cabe. Con alto <=340 px funciona en modo compacto.
      Uso: dualito/index.html?nivel=basica|medio|superior&n={firstname}
      Para probar: &fecha=2026-12-14&hora=9&rapido=1 -->
 <script>
@@ -24,7 +24,7 @@
 <section class="chat" id="chat" aria-label="Dualito, asistente del aula">
   <div class="escena" id="escena">
     <div class="cab"><b>Dualito</b>
-      <div class="bat" id="bat" role="img" aria-label="Batería de Dualito"><span class="bn" id="batN">100 %</span><span class="bc"><i id="batR"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8.5-11h-6z"/></svg></span></div>
+      <div class="bat" id="bat" role="img" aria-label="Batería de Dualito"><b id="batN">100 %</b><span class="bc"><i id="batR"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 13.5h6L10 21l8.5-11h-6z"/></svg></span></div>
     </div>
     <div class="lienzo"><button class="tocar" id="tocar" type="button" aria-label="Dualito. Tócalo para saludar"><div class="rob" id="rob"></div></button>
       <div class="tarj" id="tarj" aria-hidden="true"><span id="tip"></span></div></div>

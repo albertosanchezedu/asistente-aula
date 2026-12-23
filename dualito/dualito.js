@@ -61,7 +61,7 @@ var HACE = { pensando: "Pensando", feliz: "Lo apunta", cansado: "Batería baja",
 
   function pintaEnergia() {
     var n = S ? Math.round(S.energia) : 100, r0 = $("batR"), antes = bat._n == null ? n : bat._n; bat._n = n;
-    r0.style.width = Math.max(6, n) + "%"; $("batN").textContent = n + " %";
+    r0.style.width = Math.max(8, n) + "%"; $("batN").textContent = n + " %";
     bat.classList.toggle("baja", n < 40); bat.classList.toggle("media", n >= 40 && n < 65);
     bat.setAttribute("aria-label", "Batería de Dualito: " + n + " por ciento" + (n < 40 ? ". Baja. Pulsa Recargar" : ""));
     var cl = n > antes ? "carga" : n < antes ? "gasta" : "";
