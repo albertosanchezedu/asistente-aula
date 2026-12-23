@@ -65,11 +65,15 @@ lin=lambda c:tuple(((u/255+.055)/1.055)**2.4 for u in c)+(1,)
 def pbr(name,c,rough,spec=.4,sss=0):
     m=bpy.data.materials.new(name); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value=lin(c); b.inputs['Roughness'].default_value=rough; b.inputs['Specular IOR Level'].default_value=spec
-    if sss: b.inputs['Subsurface Weight'].default_value=sss; b.inputs['Subsurface Radius'].default_value=(1,.55,.28); b.inputs['Subsurface Scale'].default_value=.07
+    if sss: b.inputs['Subsurface Weight'].default_value=sss; b.inputs['Subsurface Radius'].default_value=(1,.55,.28); b.inputs['Subsurface Scale'].default_value=.11
     return m,b
-CREMA=(241,232,214); crema,_=pbr('crema',CREMA,.62,.28,.25)
-cuerpo,b1=pbr('cuerpo',CREMA,.62,.28,.25); nt=cuerpo.node_tree
-b2=nt.nodes.new('ShaderNodeBsdfPrincipled'); b2.inputs['Base Color'].default_value=lin((60,56,49)); b2.inputs['Roughness'].default_value=.62; b2.inputs['Specular IOR Level'].default_value=.22
+CREMA=(238,223,199)
+def calido(m,b):
+    nt=m.node_tree; lw=nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.5; cr=nt.nodes.new('ShaderNodeValToRGB'); e=cr.color_ramp.elements
+    e[0].position=.30; e[0].color=lin(CREMA); e[1].position=1; e[1].color=lin((218,196,160)); k=e.new(.72); k.color=lin((233,217,190)); nt.links.new(lw.outputs['Facing'],cr.inputs[0]); nt.links.new(cr.outputs[0],b.inputs['Base Color'])
+crema,_b=pbr('crema',CREMA,.68,.22,.3)
+calido(crema,_b); cuerpo,b1=pbr('cuerpo',CREMA,.68,.22,.3); calido(cuerpo,b1); nt=cuerpo.node_tree
+b2=nt.nodes.new('ShaderNodeBsdfPrincipled'); b2.inputs['Base Color'].default_value=lin((9,9,10)); b2.inputs['Roughness'].default_value=.13; b2.inputs['Specular IOR Level'].default_value=.75;
 # mascara nitida del visor proyectada de frente
 N=2048; u=np.linspace(-.65,.65,N); gx,gz=np.meshgrid(u,np.linspace(1.6,2.9,N)); ms=np.clip(.5-visor_sd(gx.ravel(),gz.ravel()).reshape(N,N)/.004,0,1).astype(np.float32)
 im=bpy.data.images.new('visor',N,N,float_buffer=True); im.colorspace_settings.name='Non-Color'; px=np.ones((N,N,4),np.float32); px[...,:3]=ms[...,None]; im.pixels.foreach_set(px.ravel())
@@ -79,8 +83,23 @@ def mr(i,a,b):
 co=nt.nodes.new('ShaderNodeCombineXYZ'); L(mr(0,-.65,.65),co.inputs[0]); L(mr(2,1.6,2.9),co.inputs[1])
 tx=nt.nodes.new('ShaderNodeTexImage'); tx.image=im; tx.extension='CLIP'; L(co.outputs[0],tx.inputs[0])
 fr=nt.nodes.new('ShaderNodeMath'); fr.operation='LESS_THAN'; fr.inputs[1].default_value=0; L(sep.outputs[1],fr.inputs[0])
+cn=nt.nodes.new('ShaderNodeCombineXYZ'); cn.inputs[1].default_value=-1
+for i_,cen,kk in((0,0,.9),(2,2.22,.95)):
+    a_=nt.nodes.new('ShaderNodeMath'); a_.operation='SUBTRACT'; a_.inputs[1].default_value=cen; L(sep.outputs[i_],a_.inputs[0]); b_=nt.nodes.new('ShaderNodeMath'); b_.operation='MULTIPLY'; b_.inputs[1].default_value=kk; L(a_.outputs[0],b_.inputs[0]); L(b_.outputs[0],cn.inputs[i_])
+no=nt.nodes.new('ShaderNodeVectorMath'); no.operation='NORMALIZE'; L(cn.outputs[0],no.inputs[0]); vt=nt.nodes.new('ShaderNodeVectorTransform'); vt.vector_type='NORMAL'; vt.convert_from='OBJECT'; vt.convert_to='WORLD'; L(no.outputs[0],vt.inputs[0]); L(vt.outputs[0],b2.inputs['Normal'])
 mu=nt.nodes.new('ShaderNodeMath'); mu.operation='MULTIPLY'; L(tx.outputs[0],mu.inputs[0]); L(fr.outputs[0],mu.inputs[1])
-mx=nt.nodes.new('ShaderNodeMixShader'); L(mu.outputs[0],mx.inputs[0]); L(b1.outputs[0],mx.inputs[1]); L(b2.outputs[0],mx.inputs[2]); L(mx.outputs[0],nt.nodes['Material Output'].inputs[0])
+# cristal: negro cálido, banda de luz suave arriba, filo a la izquierda y junta negra (copiado de la foto de la oficina)
+LS=lambda c:((np.array(c)/255+.055)/1.055)**2.4
+sm=lambda v,a,b:(lambda t:t*t*(3-2*t))(np.clip((v-a)/(b-a),0,1))
+sdv=visor_sd(gx.ravel(),gz.ravel()).reshape(N,N)
+arr=sm(gz,2.27+.05*np.cos(gx*3)+.05*gx,2.47+.05*np.cos(gx*3)+.05*gx)*(1-.62*sm(gx,-.05,.42))*(1-.35*sm(gz,2.46,2.62))
+izq=(1-sm(gx,-.52,-.40))*(1-sm(gz,2.15,2.45))*.55
+k_=np.clip(arr+izq,0,1)*.8; k_=nd.gaussian_filter(k_,22)
+base_=LS((33,28,24))*(1-.25*sm(-gz,-2.2,-1.85))[...,None]; tex=base_+(LS((104,97,89))-LS((33,28,24)))*k_[...,None]
+jun=sm(sdv,-.030,-.010)[...,None]; tex=tex*(1-jun)+LS((9,7,6))*jun
+iv=bpy.data.images.new('cristal',N,N,float_buffer=True); iv.colorspace_settings.name='Non-Color'; px2=np.ones((N,N,4),np.float32); px2[...,:3]=tex; iv.pixels.foreach_set(px2.ravel())
+tv=nt.nodes.new('ShaderNodeTexImage'); tv.image=iv; tv.extension='EXTEND'; L(co.outputs[0],tv.inputs[0]); ev=nt.nodes.new('ShaderNodeEmission'); L(tv.outputs[0],ev.inputs[0])
+mx=nt.nodes.new('ShaderNodeMixShader'); L(mu.outputs[0],mx.inputs[0]); L(b1.outputs[0],mx.inputs[1]); L(ev.outputs[0],mx.inputs[2]); L(mx.outputs[0],nt.nodes['Material Output'].inputs[0])
 V,T=malla('pie'); body=obj('cuerpo',V,T[:,::-1],cuerpo,14); DE_PIE=body
 # ---- aletas: barrido liso, sin dedos
 ctl=np.array([(650,-318,30),(680,-343,47),(720,-376,57),(786,-416,64),(864,-451,66),(942,-471,62),(1000,-481,55),(1030,-483,48)],float)
@@ -100,8 +119,17 @@ bpy.ops.mesh.primitive_plane_add(size=40); suelo=bpy.context.object; suelo.is_sh
 from mathutils import Vector
 def area(loc,e,size,col):
     bpy.ops.object.light_add(type='AREA',location=loc); l=bpy.context.object; l.data.energy=e; l.data.size=size; l.data.color=col; l.rotation_euler=(Vector((0,0,1.4))-Vector(loc)).to_track_quat('-Z','Y').to_euler()
-area((5.0,-5.6,5.4),318,4.6,(1,.985,.96)); area((-5.5,-5.0,2.8),46,5.5,(1,.96,.92)); area((-2.5,3.6,4.6),40,3.5,(1,.95,.9)); area((0,-1,7.5),45,5,(1,1,1))
-w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(1,.985,.96,1); w.node_tree.nodes['Background'].inputs[1].default_value=.52
+area((-1.8,-1.4,7.0),290,4.0,(.96,.985,1)); area((-5.6,-2.2,3.4),78,3.6,(1,.98,.96)); area((0,-10,3.0),96,7,(1,.97,.93)); area((4.8,-2.4,1.0),36,2.6,(1,.74,.48)); area((3.2,3.2,3.4),44,2.6,(1,.90,.78))
+
+for l in [o for o in sc.objects if o.type=='LIGHT']:
+    l.visible_glossy=False
+def carta(loc,w_,h_,e,col):                       # ventanas suaves que solo se ven reflejadas en el cristal
+    m=bpy.data.materials.new('carta'); m.use_nodes=True; nt_=m.node_tree; nt_.nodes.clear(); o_=nt_.nodes.new('ShaderNodeOutputMaterial'); em=nt_.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value=(*col,1)
+    tc=nt_.nodes.new('ShaderNodeTexCoord'); mp=nt_.nodes.new('ShaderNodeMapping'); mp.inputs['Location'].default_value=(-1,-1,0); mp.inputs['Scale'].default_value=(2,2,2); g=nt_.nodes.new('ShaderNodeTexGradient'); g.gradient_type='SPHERICAL'; mu_=nt_.nodes.new('ShaderNodeMath'); mu_.operation='MULTIPLY'; mu_.inputs[1].default_value=e
+    nt_.links.new(tc.outputs['UV'],mp.inputs[0]); nt_.links.new(mp.outputs[0],g.inputs[0]); nt_.links.new(g.outputs[1],mu_.inputs[0]); nt_.links.new(mu_.outputs[0],em.inputs[1]); nt_.links.new(em.outputs[0],o_.inputs[0])
+    bpy.ops.mesh.primitive_plane_add(size=1,location=loc); p=bpy.context.object; p.scale=(w_,h_,1); p.data.materials.append(m); p.rotation_euler=(Vector((0,-.8,2.2))-Vector(loc)).to_track_quat('Z','Y').to_euler(); p.visible_camera=False; p.visible_diffuse=False; p.visible_shadow=False; p.visible_transmission=False
+carta((-6.0,-5.4,6.3),7.0,7.6,17,(1,.985,.96)); carta((6.8,-6.2,2.6),3.4,8,7,(1,.94,.88)); carta((0,-6.2,9.0),9,3.2,5,(1,1,1))
+w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(1,.985,.96,1); w.node_tree.nodes['Background'].inputs[1].default_value=.17
 W_PX=1560 # recuadro de la referencia que se renderiza: 1300x1300 px centrado
 from bpy_extras.object_utils import world_to_camera_view
 bpy.ops.object.camera_add(); cam=bpy.context.object; sc.camera=cam

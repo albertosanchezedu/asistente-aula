@@ -60,8 +60,8 @@ var HACE = { pensando: "Pensando", feliz: "Lo apunta", cansado: "Batería baja",
   function limpia() { zona.textContent = ""; zona.scrollTop = 0; chat.classList.remove("resp-on"); }
 
   function pintaEnergia() {
-    var n = S ? Math.round(S.energia) : 100, r0 = $("batR"), antes = bat._n == null ? n : bat._n; bat._n = n;
-    r0.style.width = Math.max(8, n) + "%"; $("batN").textContent = n + " %";
+    var n = S ? Math.round(S.energia) : 100, antes = bat._n == null ? n : bat._n; bat._n = n;
+    $("batR").style.width = Math.max(9, n) + "%"; $("batN").textContent = n + " %";
     bat.classList.toggle("baja", n < 40); bat.classList.toggle("media", n >= 40 && n < 65);
     bat.setAttribute("aria-label", "Batería de Dualito: " + n + " por ciento" + (n < 40 ? ". Baja. Pulsa Recargar" : ""));
     var cl = n > antes ? "carga" : n < antes ? "gasta" : "";
@@ -638,7 +638,7 @@ var HACE = { pensando: "Pensando", feliz: "Lo apunta", cansado: "Batería baja",
   /* ============================ INICIO ============================ */
   function inicio() {
     var g = gen;
-    try { R = W.DualitoRobot.mount(robEl, { nivel: nivel, tam: "100%" }); } catch (e) { R = null; }
+    try { R = W.DualitoRobot.mount(robEl, { nivel: nivel, tam: "100%", fondo: "img/fondo-oficina.webp" }); } catch (e) { R = null; }
     if (E) {
       S = E.init({ nivel: nivel, nombre: nombreURL, data: DATA });
       var rec = S.recuerda();

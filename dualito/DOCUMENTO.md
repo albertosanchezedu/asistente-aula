@@ -2,12 +2,12 @@
 - **Interfaz**: izquierda = Dualito en su pantalla cuadrada con redondeo normal (las esquinas continuas de Apple se descartaron), con su batería arriba (blanca con contorno y el % al lado, amarilla cuando está baja) y sus 4 botones debajo (Aprender, Recargar, Preguntar, Dormir). Derecha = solo la conversación. «Recargar» es el antiguo «Ayudar».
 - **Batería**: enseñar o trabajar la gasta. Por debajo del 40 % se pone amarilla, Dualito se encoge, «Recargar» se enciende en amarillo y él lo pide. Recordarle un concepto suma 20 %.
 - **Botones**: una sola barra; el activo, en blanco. Con ratón, solo iconos y el nombre al acercarse o con el teclado; en táctil, icono con el nombre en pequeño. Las acciones en reposo (caja, portátil, libro) no llevan texto.
-- **Iframe recomendado**: `height:420px` (mínimo 300).
-- **Personaje**: Blender (`tools/blender/`) + ojos LED en vivo (`robot.js`). Reposo sin bucle visible.
-- **Transición**: parpadeo (110 ms cerrar, 170 ms abrir). Si cambia de postura, funde al fondo con los ojos cerrados y entra la nueva; nunca se mezclan dos.
-- **Cámara** (`E` en robot.js): zoom sobre toda la escena, 1,1 s. Dualito no cambia de tamaño.
-- **Expresiones**: neutro, habla, feliz, guiño, sorpresa, pensando (ojos que se encienden y apagan por turnos), batería baja, dormido. Se quitaron curioso, olvido y decidido por confundirse.
-- **Fondo**: gris de estudio neutro. Para usar otro: `DualitoRobot.mount(el,{fondo:'img/fondo.jpg'})` o `r.fondo(url)`.
+- **Iframe recomendado**: `height:clamp(430px,calc(1100px - 110vw),660px)` (se adapta al ancho; mínimo 300).
+- **Personaje**: muñeco 3D en vivo (three.js) en `robot.js`, generado desde `tools/robot3d/`. Un único modelo con brazos articulados, visor hundido, cristal y objetos; no hay fotos de poses. Los movimientos usan muelles y no se repiten en bucle.
+- **Materiales**: cuerpo mate crema con la luz medida en la foto de la oficina; visor de cristal negro con reflejo que resbala al girarse; ojos de luz.
+- **Cámara** (`E` en `tools/robot3d/src.js`): zoom sobre toda la escena. Dualito no cambia de tamaño.
+- **Sin WebGL**: se muestra `img/dualito-fijo.webp`.
+- **Fondo**: `img/fondo-oficina.webp` (recorte de la foto de la oficina). Para usar otro: `r.fondo(url)` o la opción `fondo` de `mount`.
 - **En reposo hace cosas** según el grado (`OCIO` en dualito.js): caja, portátil, catálogo.
 - **Avance**: tras dos tropiezos, el concepto cede el turno a otro y vuelve después (`tests/avance.test.js`).
 - **Pendiente**: fondos definitivos de Alberto; accesorios de temporada; probar en Educa Madrid con cuenta de alumno; revisión del contenido por Alberto.
@@ -91,7 +91,7 @@ Dualito propone una solución equivocada, que se muestra tachada en gris. El alu
 | Archivo | Qué es |
 |---|---|
 | `index.html`, `dualito.css`, `dualito.js` | UI + flujos |
-| `robot.js`, `robot.css` | Componente Dualito (SVG) |
+| `robot.js`, `robot.css` | Dualito en 3D (compilado desde `tools/robot3d/`) |
 | `estado.js` | Estado, energía, estados de concepto, ficha, guardado |
 | `sufijos-tabla.js` | Tabla de sufijos (generada por `tools/`) |
 | `data/contenido-basica.js`, `-medio.js`, `-superior.js` | Conceptos y encargos por nivel |
