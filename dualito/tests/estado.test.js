@@ -68,9 +68,10 @@ test('regla de 2 aciertos seguidos: un fallo reinicia la cuenta, devuelve ayuda 
   var en = S.energia;
   S.responde(s.encargo.id, idxMal(S, s.encargo, 'probado'), 'probado'); // reintento infinito sin coste
   assert.strictEqual(S.energia, en); assert.strictEqual(S.conceptos.b01.e, 1);
-  assert.strictEqual(aciertaSig(S).estadoNuevo, 2);
-  assert.strictEqual(S.conceptos.b01.e, 2);        // 1 acierto no basta
-  assert.strictEqual(aciertaSig(S).estadoNuevo, 3);
+  assert.notStrictEqual(S.siguienteAprender().concepto.id, 'b01'); // tras dos tropiezos cede el turno a otro concepto
+  var otra = function () { return S.responde(s.encargo.id, idxOk(S, s.encargo, 'probado'), 'probado'); };
+  assert.strictEqual(otra().estadoNuevo, 2);       // 1 acierto no basta
+  assert.strictEqual(otra().estadoNuevo, 3);
 });
 
 test('fallo en Explicado: baja a 2 y devuelve la ayuda', function () {

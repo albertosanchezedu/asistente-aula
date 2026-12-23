@@ -250,17 +250,19 @@
       return cand[k % cand.length];
     }
     S.siguienteAprender = function () {
-      var i, c, s, es;
+      // cada dos tropiezos el concepto cede el turno a los demás y vuelve más tarde
+      var i, c, s, es, mejor = null, rm = 1e9, r;
       for (i = 0; i < lista.length; i++) {
         c = lista[i]; s = S.conceptos[c.id];
         if (s.olv) { continue; }
-        es = encPorC[c.id] || [];
-        if (s.e === 0) { return { fase: 'visto', concepto: c, encargo: null }; }
+        es = encPorC[c.id] || []; r = Math.floor((s.n | 0) / 2);
+        if (r >= rm) { continue; }
+        if (s.e === 0) { rm = r; mejor = { fase: 'visto', concepto: c, encargo: null }; continue; }
         if (!es.length) { continue; }
-        if (s.e < 3) { return { fase: 'probado', concepto: c, encargo: elige(es, s.ok + (s.n | 0)) }; }
-        if (!enLibreta(c.id)) { return { fase: 'explicado', concepto: c, encargo: es[es.length - 1] }; }
+        if (s.e < 3) { rm = r; mejor = { fase: 'probado', concepto: c, encargo: elige(es, s.ok + (s.n | 0)) }; continue; }
+        if (!enLibreta(c.id)) { rm = r; mejor = { fase: 'explicado', concepto: c, encargo: es[es.length - 1] }; }
       }
-      return null;
+      return mejor;
     };
 
     S.siguienteAyudar = function () {

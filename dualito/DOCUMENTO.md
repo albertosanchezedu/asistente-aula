@@ -1,9 +1,13 @@
 # Estado a 23/12/2026 (manda sobre lo que contradiga más abajo)
-- **Interfaz**: mezcla del asistente de Alberto (marco y panel de color por nivel, tarjeta blanca, burbujas, menú «Acciones») con un compañero tipo Muse. Los 4 botones (Aprender, Ayudar, Preguntar, Dormir) viven dentro de «Acciones». La etiqueta «Dualito» se estira para decir qué hace («te escucha», «fuera de turno»). La energía es el aro de 4 tramos.
+- **Interfaz**: izquierda = Dualito en su pantalla cuadrada de esquina continua (superelipse), con su batería arriba (icono de móvil + %) y sus 4 botones debajo (Aprender, Recargar, Preguntar, Dormir). Derecha = solo la conversación. «Recargar» es el antiguo «Ayudar».
+- **Batería**: enseñar o trabajar la gasta. Por debajo del 40 % se pone naranja, Dualito se encoge, «Recargar» se enciende en amarillo y él lo pide. Recordarle un concepto suma 20 %.
 - **Iframe recomendado**: `height:360px` (mínimo 300).
-- **Personaje**: render de Blender (`tools/blender/`) + ojos dibujados en vivo (`robot.js`). Reposo sin bucle visible: ondas sin periodo común y miradas al azar. Todo cambio de expresión ocurre dentro de un parpadeo.
-- **Expresiones**: neutro, feliz, sorpresa, pensando, decidido, cansado (energía baja), dormido, guiño, curioso, olvido, habla, saludo. Sin boca, sin lágrimas, sin dedos.
-- **Pendiente**: poses con objetos de la ficha (portátil, libro, caja, bombilla, corazón); accesorios de temporada; probar en Educa Madrid con cuenta de alumno; revisión del contenido por Alberto.
+- **Personaje**: Blender (`tools/blender/`) + ojos LED en vivo (`robot.js`). Reposo sin bucle visible.
+- **Transición**: 170 ms cierra ojos y baja; con los ojos cerrados cambia postura y encuadre; 250 ms los abre con la forma nueva.
+- **Encuadres** (`CAM` en robot.js): cada estado tiene su zoom y su punto de mira.
+- **En reposo hace cosas** según el grado (`OCIO` en dualito.js): caja, portátil, catálogo.
+- **Avance**: tras dos tropiezos, el concepto cede el turno a otro y vuelve después (`tests/avance.test.js`).
+- **Pendiente**: poses con bombilla y corazón; accesorios de temporada; probar en Educa Madrid con cuenta de alumno; revisión del contenido por Alberto.
 
 # DOCUMENTO DE TRASPASO · Dualito v1
 

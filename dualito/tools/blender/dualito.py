@@ -54,10 +54,10 @@ def pbr(name,c,rough,spec=.4,sss=0):
     m=bpy.data.materials.new(name); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value=lin(c); b.inputs['Roughness'].default_value=rough; b.inputs['Specular IOR Level'].default_value=spec
     if sss: b.inputs['Subsurface Weight'].default_value=sss; b.inputs['Subsurface Radius'].default_value=(1,.55,.28); b.inputs['Subsurface Scale'].default_value=.07
-    if sss: b.inputs['Coat Weight'].default_value=.28; b.inputs['Coat Roughness'].default_value=.38; b.inputs['Sheen Weight'].default_value=.12; b.inputs['Sheen Roughness'].default_value=.5
+    if sss: b.inputs['Coat Weight'].default_value=.24; b.inputs['Coat Roughness'].default_value=.33; b.inputs['Sheen Weight'].default_value=.12; b.inputs['Sheen Roughness'].default_value=.5
     return m,b
-CREMA=(236,224,203); crema,_=pbr('crema',CREMA,.46,.45,.4)
-cuerpo,b1=pbr('cuerpo',CREMA,.46,.45,.4); nt=cuerpo.node_tree
+CREMA=(240,223,194); crema,_=pbr('crema',CREMA,.42,.45,.3)
+cuerpo,b1=pbr('cuerpo',CREMA,.42,.45,.3); nt=cuerpo.node_tree
 b2=nt.nodes.new('ShaderNodeBsdfPrincipled'); b2.inputs['Base Color'].default_value=lin((58,53,44)); b2.inputs['Roughness'].default_value=.3; b2.inputs['Specular IOR Level'].default_value=.42
 # mascara nitida del visor proyectada de frente
 N=2048; u=np.linspace(-.65,.65,N); gx,gz=np.meshgrid(u,np.linspace(1.6,2.9,N)); ms=np.clip(.5-visor_sd(gx.ravel(),gz.ravel()).reshape(N,N)/.004,0,1).astype(np.float32)
@@ -89,14 +89,13 @@ bpy.ops.mesh.primitive_plane_add(size=40); suelo=bpy.context.object; suelo.is_sh
 from mathutils import Vector
 def area(loc,e,size,col):
     bpy.ops.object.light_add(type='AREA',location=loc); l=bpy.context.object; l.data.energy=e; l.data.size=size; l.data.color=col; l.rotation_euler=(Vector((0,0,1.4))-Vector(loc)).to_track_quat('-Z','Y').to_euler()
-area((3.4,-5.6,5.2),232,3.0,(1,.975,.94))      # principal: softbox alta
-area((-4.6,-5.2,2.6),34,5,(1,.965,.93))         # relleno envolvente
-area((-3.6,3.4,3.6),30,2.2,(1,.93,.84)); area((3.8,3.2,3.2),34,2.2,(.93,.96,1))  # contras: recorte cálido y frío
-area((0,-.8,7),55,3.5,(1,1,1))
-w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(1,.985,.96,1); w.node_tree.nodes['Background'].inputs[1].default_value=.40
+area((3.0,-4.6,5.6),270,1.7,(1,.965,.91))      # principal alta y compacta: brillo definido
+area((-5.2,-3.6,1.8),46,4,(1,.90,.80))           # relleno cálido lateral
+area((-3.4,3.0,3.8),55,1.8,(1,.86,.70)); area((3.9,2.8,2.6),38,1.8,(.86,.92,1))
+w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; w.node_tree.nodes['Background'].inputs[0].default_value=(1,.985,.96,1); w.node_tree.nodes['Background'].inputs[1].default_value=.30
 W_PX=1300 if len(sys.argv)<4 else 1560 # recuadro de la referencia que se renderiza: 1300x1300 px centrado
 bpy.ops.object.camera_add(location=(0,-12,Z(760)),rotation=(math.pi/2,0,0)); cam=bpy.context.object; cam.data.type='ORTHO'; cam.data.ortho_scale=W_PX/S; sc.camera=cam
-r=sc.render; r.engine='CYCLES'; sc.cycles.samples=SAMP; sc.cycles.use_denoising=True; r.resolution_x=r.resolution_y=RES; r.film_transparent=True; r.use_persistent_data=True; sc.cycles.max_bounces=5; r.image_settings.color_mode='RGBA'; sc.view_settings.view_transform='Standard'
+r=sc.render; r.engine='CYCLES'; sc.cycles.samples=SAMP; sc.cycles.use_denoising=True; r.resolution_x=r.resolution_y=RES; r.film_transparent=True; r.use_persistent_data=True; sc.cycles.max_bounces=4; r.image_settings.color_mode='RGBA'; sc.view_settings.view_transform='Standard'
 os.makedirs(HERE+'/out',exist_ok=True)
 def go(n): r.filepath=f'{HERE}/out/{n}.png'; bpy.ops.render.render(write_still=True)
 
@@ -114,6 +113,33 @@ def pose(giro=0,alza=0,cierra=0):
     for x,y,n,z in SUP:
         q=R@Vector((x,y,z)); m=R.to_3x3()@n; e.append([round((q.x*S+W_PX/2)/W_PX*100,2),round((Y0-q.z*S-760+W_PX/2)/W_PX*100,2),round(max(.2,abs(m.y)),3)])
     return e
+
+def bloque(n,dim,pos,rot,col,rough=.55,bev=.03):
+    m,_=pbr(n,col,rough,.35); bpy.ops.mesh.primitive_cube_add(size=1); o=bpy.context.object; o.name=n; o.scale=dim; bpy.ops.object.transform_apply(scale=True)
+    b=o.modifiers.new('b','BEVEL'); b.width=min(bev,min(dim)*.45); b.segments=5; o.data.polygons.foreach_set('use_smooth',[True]*len(o.data.polygons)); w=o.modifiers.new('w','WEIGHTED_NORMAL')
+    o.data.materials.append(m); o.matrix_world=Matrix.Translation(pos)@Matrix.Rotation(math.radians(rot[2]),4,'Z')@Matrix.Rotation(math.radians(rot[0]),4,'X')@Matrix.Rotation(math.radians(rot[1]),4,'Y'); return o
+def utiles():
+    C=(201,152,98); T=(168,118,70)
+    return {
+     'c':[bloque('caja',(1.12,.72,.80),(0,-1.28,.98),(0,0,0),C,.75,.035),bloque('cinta',(.2,.73,.81),(0,-1.283,.983),(0,0,0),T,.5,.03),bloque('etiq',(.30,.01,.20),(.36,-1.645,.80),(0,0,0),(248,246,240),.6,.004)]+[bloque('b%d'%k,(.014+.012*(k%3==0),.01,.10),(.255+k*.03,-1.652,.80),(0,0,0),(40,38,36),.6,.001) for k in range(8)],
+     'p':[bloque('mesa',(5,1.5,.62),(0,-1.75,.31),(0,0,0),(226,214,194),.6,.05),bloque('tapa',(1.30,.05,.84),(0,-1.62,1.06),(14,0,0),(47,79,163),.35,.05),bloque('base',(1.30,.85,.05),(0,-1.25,.645),(0,0,0),(42,68,140),.4,.03)],
+     'l':[x for t in(-1,1) for x in(bloque('tapaL%d'%t,(.60,.05,.74),(t*.29,-1.40,1.02),(-24,0,-t*20),(232,118,43),.5,.03),bloque('hoja%d'%t,(.56,.13,.72),(t*.275,-1.31,1.075),(-24,0,-t*20),(252,248,238),.7,.02),bloque('banda%d'%t,(.34,.012,.05),(t*.30,-1.455,1.18),(-24,0,-t*20),(255,240,222),.6,.004),bloque('banda2%d'%t,(.22,.012,.035),(t*.30,-1.43,1.08),(-24,0,-t*20),(255,240,222),.6,.004))]}
+def brazos(giro,abre,frente,dentro):
+    R=Matrix.Rotation(math.radians(giro),4,'Z')
+    for o,s in((AL,-1),(AR,1)):
+        p=Vector((s*HB[0],HB[1],HB[2])); o.matrix_world=R@Matrix.Translation(p)@Matrix.Rotation(math.radians(s*dentro),4,'Z')@Matrix.Rotation(math.radians(-frente),4,'X')@Matrix.Rotation(math.radians(s*abre),4,'Y')@Matrix.Translation(-p)
+if len(sys.argv)>3 and sys.argv[3]=='utiles':
+    suelo.hide_render=True; U=utiles(); J=json.load(open(HERE+'/out/ojos.json')) if os.path.exists(HERE+'/out/ojos.json') else {}
+    todo=[(k+str(t),-4+4*t,0,cfg) for t in(1,0,2) for k,cfg in(('c',(20,62,-22)),('p',(20,58,-24)),('l',(20,66,-30)))]
+    todo=todo[:3]+[('g4',0,0,None),('s5',-9,112,None)]+todo[3:]+[('g%d'%i,-12+3*i,0,None) for i in(0,8,2,6,1,3,5,7)]+[('s%d'%i,-9*(i+1)/6,112*(i+1)/6,None) for i in(2,4,0,1,3)]
+    if len(sys.argv)>4: todo=[q for q in todo if q[0][0] in sys.argv[4]]
+    for n,g,al,cfg in todo:
+        J[n]=pose(g,al)
+        if cfg: brazos(g,*cfg)
+        for kk,os_ in U.items():
+            for o in os_: o.hide_render=not(cfg and kk==n[0])
+        json.dump(J,open(HERE+'/out/ojos.json','w')); go(n)
+    print('FIN'); sys.exit()
 if len(sys.argv)<4: pose(); go('completo')
 else:
     J={}; ini=int(sys.argv[4]) if len(sys.argv)>4 else 0; paso=int(sys.argv[5]) if len(sys.argv)>5 else 1

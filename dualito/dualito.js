@@ -42,12 +42,17 @@
   var gen = 0, cola = Promise.resolve(), CANCEL = { cancelado: true }, memTope = 0;
 
   // lo que cuenta la etiqueta del nombre en cada momento
-  var HACE = { pensando: "está pensando", curioso: "te escucha", feliz: "lo ha apuntado", cansado: "va justo de memoria", olvido: "intenta acordarse", dormido: "fuera de turno", despierta: "empieza turno" };
+var HACE = { pensando: "Pensando", curioso: "Te escucha", feliz: "Lo apunta", cansado: "Batería baja", olvido: "No se acuerda", dormido: "Fuera de turno", despierta: "Empieza turno", caja: "Mueve cajas", trabaja: "Hace pedidos", lee: "Lee el catálogo", decidido: "A por ello", sorpresa: "Vaya" };
   function cuenta(t) { var c = $("tarj"); if (t) tip.textContent = t; c.classList.toggle("on", !!t); }
   function robot(e) { try { if (R) R.estado(e); } catch (x) {} if (e !== "habla") cuenta(HACE[e]); }
   var fijo = null;
-  function base() { robot(fijo || (S && S.energia < 40 ? "cansado" : "neutro")); }
-  function breve(e) { robot(e); setTimeout(function () { base(); }, 1600); }
+  // en reposo hace sus cosas: mueve cajas, prepara pedidos o lee, según el grado
+  var OCIO = { basica: ["caja", "lee", "caja"], medio: ["lee", "caja", "trabaja"], superior: ["trabaja", "lee", "caja"] }[nivel] || ["lee"], nOcio = 0, tOcio = 0;
+  function base() {
+    clearTimeout(tOcio); var b = fijo || (S && S.energia < 40 ? "cansado" : "neutro"); robot(b);
+    if (b === "neutro" && !reduce) tOcio = setTimeout(function () { if (fijo) return; robot(OCIO[nOcio++ % OCIO.length]); tOcio = setTimeout(base, 9000); }, 5200);
+  }
+  function breve(e) { clearTimeout(tOcio); clearTimeout(tHab); robot(e); setTimeout(function () { base(); }, 2000); }
   function tituloDe(id) { var t = id; (DATA.conceptos || []).forEach(function (c) { if (c.id === id) t = c.titulo; }); return t; }
   function azar(l) { return l && l.length ? l[Math.floor(Math.random() * l.length)] : ""; }
   function espera(ms) { return new Promise(function (r) { setTimeout(r, reduce || rapido ? 0 : ms); }); }
@@ -55,11 +60,14 @@
   function limpia() { zona.textContent = ""; zona.scrollTop = 0; chat.classList.remove("resp-on"); }
 
   function pintaEnergia() {
-    var s = S ? S.energiaSeg() : 4;
-    [].forEach.call(bat.querySelectorAll(".seg"), function (i, k) { i.setAttribute("class", "seg" + (k < s ? " on" : "")); });
-    bat.setAttribute("aria-label", "Energía de Dualito: " + s + " de 4");
-    try { if (R) R.energia(s); } catch (x) {}
-    var pd = !!(S && S.olvidados().length); pbs.ayudar.classList.toggle("pide", pd); pie.classList.toggle("pide", pd);
+    var n = S ? Math.round(S.energia) : 100, r0 = $("batR"), antes = bat._n == null ? n : bat._n; bat._n = n;
+    r0.style.width = Math.max(6, n) + "%"; $("batN").textContent = n + " %";
+    bat.classList.toggle("baja", n < 40); bat.classList.toggle("media", n >= 40 && n < 65);
+    bat.setAttribute("aria-label", "Batería de Dualito: " + n + " por ciento" + (n < 40 ? ". Baja. Pulsa Recargar" : ""));
+    var cl = n > antes ? "carga" : n < antes ? "gasta" : "";
+    if (cl) { bat.classList.remove("carga", "gasta"); void bat.offsetWidth; bat.classList.add(cl); setTimeout(function () { bat.classList.remove(cl); }, 1900); }
+    try { if (R) R.energia(n); } catch (x) {}
+    var pd = !!(S && (S.olvidados().length || n < 40)); pbs.ayudar.classList.toggle("pide", pd); pie.classList.toggle("pide", pd);
   }
 
   /* ---------- cola de mensajes y cancelación ---------- */
@@ -74,6 +82,7 @@
     return gen;
   }
 
+  var tHab = 0;
   /* burbuja ACTUAL de Dualito: la anterior se desvanece; no hay historial */
   function burbuja(contenido, cls) {
     [].forEach.call(burb.querySelectorAll(".bubble:not(.sale)"), function (o) {
@@ -88,12 +97,12 @@
   /* di(g, texto|fn(bubble), cls, enlace) -> promesa con la burbuja. El enlace va en la zona. */
   function di(g, contenido, cls, enlace) {
     return enq(g, function () {
-      robot("habla"); mira(0.7, 0);
+      clearTimeout(tOcio); robot("habla"); mira(0.7, 0);
       return espera(220).then(function () {
         if (g !== gen) throw CANCEL;
         var b = burbuja(contenido, cls);
         if (enlace) zona.appendChild(enlaceEl(enlace));
-        base(); setTimeout(function () { mira(ultX, ultY); }, 900);
+        clearTimeout(tHab); tHab = setTimeout(function () { if (g !== gen) return; if (cls === "enc" && !fijo) { robot("pensando"); tHab = setTimeout(function () { if (g === gen) base(); }, 4200); } else base(); }, rapido ? 0 : 1300); setTimeout(function () { mira(ultX, ultY); }, 900);
         return b;
       });
     });
@@ -256,7 +265,7 @@
       if (S.energia < 40 && !avisoCansado) {
         avisoCansado = true; robot("cansado"); limpia();
         return di(g, "Me quedo sin memoria. ¿Me ayudas?").then(function () {
-          return elige(g, [{ txt: "Ayudar", cls: "prim" }, { txt: "Sigo con esto", cls: "sec" }], {});
+          return elige(g, [{ txt: "Recargar", cls: "prim" }, { txt: "Sigo con esto", cls: "sec" }], {});
         }).then(function (r) { if (r.i === 0) { ir("ayudar"); throw CANCEL; } return paso2(g, chips); });
       }
       return paso2(g, chips);
@@ -315,9 +324,9 @@
       var np = el("p", "nota"); np.appendChild(el("span", "lb", "Dualito propone:")); np.appendChild(el("s", "tach", S.error(e))); zona.appendChild(np);
       if (fase === "probado" && e.pista) zona.appendChild(el("p", "nota pista", "Pista: " + S.pista(e)));
       ctl = itemsEncargo(opts, e, fase, {
-        ok: function (i, intentos) { if (intentos === 0) S.responde(e.id, i, fase); },
+        ok: function (i, intentos) { if (intentos === 0) S.responde(e.id, i, fase); else S.gasta(6); },
         mal: function (i, intentos) { if (intentos === 1) S.responde(e.id, i, fase); pintaEnergia(); },
-        aviso: function (oo) { avisoAntes(oo, "Casi. Mira esta opción."); breve("curioso"); }
+        aviso: function (oo) { avisoAntes(oo, "Casi. Mira esta opción."); breve("sorpresa"); }
       });
       fin(elige(g, ctl.items, ctl.oo));
       return ctl.prom;
@@ -362,7 +371,8 @@
   function ayudar(g) {
     var n = S.siguienteAyudar();
     if (!n) {
-      return di(g, "Hoy no hace falta. Sigue con Aprender.").then(function () {
+      var poca = S.energia < 65; if (poca) { S.recarga(25); pintaEnergia(); }
+      return di(g, poca ? "No he olvidado nada. Me recargo solo." : "Tengo batería de sobra. Sigue con Aprender.").then(function () {
         return elige(g, [{ txt: "Aprender", cls: "prim" }, LIB], {});
       }).then(function () { ir("aprender"); });
     }
@@ -373,7 +383,7 @@
     var corr = ""; opts.forEach(function (o) { if (o.ok) corr = o.txt; });
     fijo = "olvido"; robot("olvido"); limpia();
     return di(g, S.situacion(e), "enc").then(function () {
-      zona.appendChild(el("p", "nota", "Se me ha ido «" + c.titulo + "». Ayúdame a recordarlo."));
+      zona.appendChild(el("p", "nota", "Se me ha ido «" + c.titulo + "». Si me lo recuerdas, recargo 20 %."));
       ctl = itemsEncargo(opts, e, "ayudar", {
         ok: function (i) { ok_ = S.responde(e.id, i, "ayudar"); },
         mal: function () {},
@@ -399,7 +409,7 @@
   }
   function iluminar(g) {
     escena.classList.remove("ilumina"); void escena.offsetWidth; escena.classList.add("ilumina");
-    fijo = null; breve("feliz"); pintaEnergia(); limpia();
+    fijo = null; breve("decidido"); pintaEnergia(); limpia();
     return di(g, "Ya me acuerdo de todo. Gracias por el turno.").then(function () {
       return elige(g, [{ txt: "Aprender", cls: "prim" }, LIB], {});
     }).then(function () { ir("aprender"); });
@@ -659,10 +669,11 @@
       });
     } else {
       pbs.aprender.classList.add("sug");
+      var baja = S.energia < 40; if (baja) saludo = (alias ? "Hola, " + alias + ". " : "Hola. ") + "Voy al " + Math.round(S.energia) + " %. Recuérdame algo y me recargo.";
       p = di(g, saludo).then(function () {
         if (S.sinGuardado) zona.appendChild(el("p", "nota", S.aviso + "."));
-        return elige(g, [{ txt: "Preguntar", cls: "sec" }, { txt: "Aprender", cls: "prim" }], { sinFoco: true });
-      }).then(function (r) { ir(r.i ? "aprender" : "preguntar"); });
+        return elige(g, baja ? [{ txt: "Aprender", cls: "sec" }, { txt: "Recargar", cls: "prim" }] : [{ txt: "Preguntar", cls: "sec" }, { txt: "Aprender", cls: "prim" }], { sinFoco: true });
+      }).then(function (r) { ir({ Aprender: "aprender", Recargar: "ayudar", Preguntar: "preguntar" }[r.item.txt]); });
     }
     fin(p);
   }
@@ -682,17 +693,10 @@
   }
   var TOQUES = ["Aquí estoy.", "Dime.", "Sigo de turno.", "Te escucho."], nT = 0, tTip = 0;
   tocar.addEventListener("click", function () {
-    robot("guino"); setTimeout(function () { try { R.estado(fijo || (S.energia < 40 ? "cansado" : "neutro")); } catch (e) {} }, 1300);
+    robot("guino"); setTimeout(function () { try { base(); } catch (e) {} }, 1700);
     var tq = TOQUES[nT++ % TOQUES.length]; cuenta(tq);
     clearTimeout(tTip); tTip = setTimeout(function () { if (tip.textContent === tq) cuenta(""); }, 2200);
   });
-
-  /* ---------- menú «Acciones» ---------- */
-  var mb = $("mbtn");
-  function menu(v) { pie.classList.toggle("on", v); mb.setAttribute("aria-expanded", v ? "true" : "false"); if (v) { try { R.estado("curioso"); } catch (e) {} } }
-  mb.addEventListener("click", function () { menu(!pie.classList.contains("on")); });
-  doc.addEventListener("click", function (e) { if (!pie.contains(e.target) || e.target.closest(".pb")) menu(false); });
-  doc.addEventListener("keydown", function (e) { if (e.key === "Escape" && pie.classList.contains("on")) { menu(false); mb.focus(); } });
 
   W.__dualito = { estado: function () { return S; }, gen: function () { return gen; } };
   inicio();
