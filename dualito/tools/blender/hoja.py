@@ -2,20 +2,15 @@
 import json,os,numpy as np
 from PIL import Image
 A=os.path.dirname(os.path.abspath(__file__)); D=os.environ.get('DESTINO') or os.path.join(A,'..','..','img'); J=json.load(open(A+'/out/ojos.json'))
-N=['g%d'%i for i in range(9)]+['s%d'%i for i in range(6)]+[k+str(i) for k in 'cpl' for i in range(3)]; px=600; cols=6
+N=['g%d'%i for i in range(9)]+['s%d'%i for i in range(6)]+list('cplh'); px=680; cols=5
 have=[n for n in N if os.path.exists(f'{A}/out/{n}.png')]
-near={n:n if n in have else min([h for h in have if h[0]==n[0]] or ['g4'],key=lambda h:abs(int(h[1])-int(n[1]))) for n in N}
+near={n:n if n in have else (min([h for h in have if h[0]==n[0] and len(h)>1] or ['g4'],key=lambda h:abs(int(h[1])-int(n[1]))) if len(n)>1 else 'g4') for n in N}
+borde=np.minimum(1,np.minimum.outer(*[np.minimum(np.arange(px),px-1-np.arange(px))/(px*.09)]*2))   # la sombra se desvanece antes del borde
+def limpia(im):
+    a=np.asarray(im.convert('RGBA').resize((px,px),Image.LANCZOS)).astype(np.float32); al=a[...,3]/255; som=(a[...,:3].max(-1)<70)&(al<.93)
+    al=np.where(som,al*.72*borde,al); a[...,3]=al*255; return Image.fromarray(a.astype(np.uint8))
 H=Image.new('RGBA',(cols*px,4*px))
-def color(im):                                   # etalonaje: más luz y calidez, sin quemar
-    a=np.asarray(im.convert('RGBA')).astype(np.float32); c=a[...,:3]/255*[1.19,1.185,1.20]; c=np.where(c>.8,.8+.2*np.tanh((c-.8)/.2),c)
-    g=c.mean(-1,keepdims=True); c=np.clip(g+(c-g)*1.08,0,1); a[...,:3]=c*255; return Image.fromarray(a.astype(np.uint8))
-def marca(im,n):                                 # dos «ojos» de Dualito en la tapa del portátil
-    if n[0]!='p': return im
-    from PIL import ImageDraw
-    k=4; o=Image.new('RGBA',(im.width*k,im.height*k)); d=ImageDraw.Draw(o); W=im.width*k
-    for x,c in((.488,(169,203,255,255)),(.512,(255,176,107,255))): d.rounded_rectangle([W*(x-.0055),W*.575,W*(x+.0055),W*.607],W*.0055,c)
-    return Image.alpha_composite(im,o.resize(im.size,Image.LANCZOS))
-for k,n in enumerate(N): H.paste(marca(color(Image.open(f'{A}/out/{near[n]}.png').resize((px,px),Image.LANCZOS)),n),(k%cols*px,k//cols*px))
-H.save(D+'/dualito-poses.webp',quality=86,method=5)
-open(D+'/dualito-poses.js','w').write('window.DUALITO_POSES='+json.dumps(dict(px=px,cols=cols,g=[0,9],s=[9,6],c=[15,3],p=[18,3],l=[21,3],max=12,suelo=round((1310-760+780)/1560*100,2),ojos=[J.get(near[n]) for n in N]),separators=(',',':'))+';\n')
+for k,n in enumerate(N): H.paste(limpia(Image.open(f'{A}/out/{near[n]}.png')),(k%cols*px,k//cols*px))
+H.save(D+'/dualito-poses.webp',quality=88,method=5)
+open(D+'/dualito-poses.js','w').write('window.DUALITO_POSES='+json.dumps(dict(px=px,cols=cols,g=[0,9],s=[9,6],c=[15,1],p=[16,1],l=[17,1],h=[18,1],max=12,suelo=85,ojos=[J[near[n]] for n in N]),separators=(',',':'))+';\n')
 print(os.path.getsize(D+'/dualito-poses.webp')//1024,'KB',len(have),'de',len(N))

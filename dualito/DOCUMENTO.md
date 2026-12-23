@@ -1,13 +1,15 @@
 # Estado a 23/12/2026 (manda sobre lo que contradiga más abajo)
-- **Interfaz**: izquierda = Dualito en su pantalla cuadrada de esquina continua (superelipse), con su batería arriba (icono de móvil + %) y sus 4 botones debajo (Aprender, Recargar, Preguntar, Dormir). Derecha = solo la conversación. «Recargar» es el antiguo «Ayudar».
+- **Interfaz**: izquierda = Dualito en su pantalla cuadrada con redondeo normal (las esquinas continuas de Apple se descartaron), con su batería arriba (icono de móvil + %) y sus 4 botones debajo (Aprender, Recargar, Preguntar, Dormir). Derecha = solo la conversación. «Recargar» es el antiguo «Ayudar».
 - **Batería**: enseñar o trabajar la gasta. Por debajo del 40 % se pone naranja, Dualito se encoge, «Recargar» se enciende en amarillo y él lo pide. Recordarle un concepto suma 20 %.
 - **Iframe recomendado**: `height:360px` (mínimo 300).
 - **Personaje**: Blender (`tools/blender/`) + ojos LED en vivo (`robot.js`). Reposo sin bucle visible.
-- **Transición**: 170 ms cierra ojos y baja; con los ojos cerrados cambia postura y encuadre; 250 ms los abre con la forma nueva.
-- **Encuadres** (`CAM` en robot.js): cada estado tiene su zoom y su punto de mira.
+- **Transición**: parpadeo (110 ms cerrar, 170 ms abrir). Si cambia de postura, funde al fondo con los ojos cerrados y entra la nueva; nunca se mezclan dos.
+- **Cámara** (`E` en robot.js): zoom sobre toda la escena, 1,1 s. Dualito no cambia de tamaño.
+- **Expresiones**: neutro, habla, feliz, guiño, sorpresa, pensando (ojos que se encienden y apagan por turnos), batería baja, dormido. Se quitaron curioso, olvido y decidido por confundirse.
+- **Fondo**: gris de estudio neutro. Para usar otro: `DualitoRobot.mount(el,{fondo:'img/fondo.jpg'})` o `r.fondo(url)`.
 - **En reposo hace cosas** según el grado (`OCIO` en dualito.js): caja, portátil, catálogo.
 - **Avance**: tras dos tropiezos, el concepto cede el turno a otro y vuelve después (`tests/avance.test.js`).
-- **Pendiente**: poses con bombilla y corazón; accesorios de temporada; probar en Educa Madrid con cuenta de alumno; revisión del contenido por Alberto.
+- **Pendiente**: fondos definitivos de Alberto; accesorios de temporada; probar en Educa Madrid con cuenta de alumno; revisión del contenido por Alberto.
 
 # DOCUMENTO DE TRASPASO · Dualito v1
 

@@ -42,7 +42,7 @@
   var gen = 0, cola = Promise.resolve(), CANCEL = { cancelado: true }, memTope = 0;
 
   // lo que cuenta la etiqueta del nombre en cada momento
-var HACE = { pensando: "Pensando", curioso: "Te escucha", feliz: "Lo apunta", cansado: "Batería baja", olvido: "No se acuerda", dormido: "Fuera de turno", despierta: "Empieza turno", caja: "Mueve cajas", trabaja: "Hace pedidos", lee: "Lee el catálogo", decidido: "A por ello", sorpresa: "Vaya" };
+var HACE = { pensando: "Pensando", feliz: "Lo apunta", cansado: "Batería baja", olvido: "Intenta acordarse", dormido: "Fuera de turno", caja: "Coloca un pedido", trabaja: "Prepara un pedido", lee: "Lee el catálogo", decidido: "Gracias por la ayuda" };
   function cuenta(t) { var c = $("tarj"); if (t) tip.textContent = t; c.classList.toggle("on", !!t); }
   function robot(e) { try { if (R) R.estado(e); } catch (x) {} if (e !== "habla") cuenta(HACE[e]); }
   var fijo = null;
@@ -409,7 +409,7 @@ var HACE = { pensando: "Pensando", curioso: "Te escucha", feliz: "Lo apunta", ca
   }
   function iluminar(g) {
     escena.classList.remove("ilumina"); void escena.offsetWidth; escena.classList.add("ilumina");
-    fijo = null; breve("decidido"); pintaEnergia(); limpia();
+    fijo = null; robot("decidido"); clearTimeout(tHab); clearTimeout(tOcio); setTimeout(base, 4500); pintaEnergia(); limpia();
     return di(g, "Ya me acuerdo de todo. Gracias por el turno.").then(function () {
       return elige(g, [{ txt: "Aprender", cls: "prim" }, LIB], {});
     }).then(function () { ir("aprender"); });
@@ -648,7 +648,7 @@ var HACE = { pensando: "Pensando", curioso: "Te escucha", feliz: "Lo apunta", ca
       }
     }
     pintaEnergia(); base();
-    try { if (R && R.saluda && !reduce) R.saluda(); } catch (e) {}
+    try { if (R && R.saluda && !reduce && S.energia >= 40) R.saluda(); } catch (e) {}
 
     var rec2 = S.recuerda(), pregunta = !nombreURL && rec2;
     if (nombreURL) alias = nombreURL;

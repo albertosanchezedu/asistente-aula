@@ -38,7 +38,7 @@ body{padding:6px 12px 22px}
 @keyframes gasta{30%{transform:translateY(3px);color:#b4500f}}
 /* pantalla de Dualito */
 .lienzo{position:relative;width:min(100%,calc(100vh - 160px));max-width:236px;filter:drop-shadow(0 10px 14px #0000002e)}
-.tocar{all:unset;display:block;width:100%;cursor:pointer;border-radius:26%}
+.tocar{all:unset;display:block;width:100%;cursor:pointer;border-radius:17%}
 .tocar:focus-visible{outline:3px solid #1c1c1f;outline-offset:2px;box-shadow:none}
 .rob,.rob .dualito-robot{width:100%}
 .tarj{position:absolute;left:50%;bottom:6.5%;transform:translate(-50%,6px);padding:5px 11px;border-radius:99px;background:#fffffff0;color:var(--text);font:600 12px/1.15 I,sans-serif;white-space:nowrap;opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.22,1,.36,1);pointer-events:none;box-shadow:0 4px 12px -6px #00000059}
@@ -169,9 +169,4 @@ html .chat.hoja-on .pb.pide{background:#ffffff2b;color:#fff;animation:none}
   .op{min-height:42px;font-size:14px;padding:3px 12px}.nota{font-size:13px;padding:4px 10px}.hoja{top:6px;left:130px;padding:9px 12px}.hoja h2{font-size:16px}.hcuerpo .ficha-g{font-size:17px;padding:7px 4px}
 }
 
-/* esquina continua tipo Apple donde el navegador la admite (necesita más radio para verse igual de suave) */
-@supports (corner-shape:squircle){
-  .chat{corner-shape:squircle;border-radius:46px}.escena,.panel,.hoja{corner-shape:squircle;border-radius:36px}
-  .pb{corner-shape:squircle;border-radius:24px}.op:not(.cen):not(.chip){corner-shape:squircle;border-radius:24px}
-}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
