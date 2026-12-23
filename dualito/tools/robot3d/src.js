@@ -9,19 +9,19 @@ const AZUL = "#CDE6FC", NARANJA = "#FFCF9A", HALO = ["#3F86F2", "#F2701C"], NOCH
 const E = {
   neutro: { ojos: "abiertos", z: 1.12, y: 1.42 }, habla: { ojos: "abiertos", z: 1.3, y: 1.6 }, feliz: { ojos: "arcos", z: 1.3, y: 1.6 }, guino: { ojos: "guino", z: 1.32, y: 1.6 },
   sorpresa: { ojos: "puntos", z: 1.62, y: 1.86 }, pensando: { ojos: "alternos", z: 1.4, y: 1.7 }, cansado: { ojos: "caidos", z: 1.05, y: 1.38 }, dormido: { ojos: "lineas", z: 1.05, y: 1.38 },
-  caja: { ojos: "abiertos", z: 1.04, y: 1.33, x: -.10, giro: -15, obj: "c" }, trabaja: { ojos: "abiertos", z: 1.02, y: 1.24, x: -.20, giro: -18, obj: "p" }, lee: { ojos: "abiertos", z: 1.14, y: 1.4, obj: "l" }, corazon: { ojos: "arcos", z: 1.14, y: 1.42, obj: "h" }
+  caja: { ojos: "abiertos", z: 1.04, y: 1.33, x: -.14, giro: -22, obj: "c" }, trabaja: { ojos: "abiertos", z: 1.02, y: 1.24, x: -.20, giro: -18, obj: "p" }, lee: { ojos: "abiertos", z: 1.14, y: 1.4, obj: "l" }, corazon: { ojos: "arcos", z: 1.14, y: 1.42, obj: "h" }
 };
 const IGUAL = { olvido: "pensando", curioso: "neutro", decidido: "corazon", despierta: "neutro" };
-// brazos con medidas fijas: S hombro, H mano, C hacia dónde apunta el codo (lado derecho, ejes x derecha · y arriba · z al frente)
-const LARGO = [.52, .56], REST = [.10, .178, .196, .160], HOLD = [.17, .180, .186, .164];
+// brazos (lado derecho; el otro es su espejo): cuatro puntos del hombro a la punta [x derecha, y arriba, z al frente], grosor en cada uno y aplastado
+const ABRAZO = [.18, .176, .182, .168];
 const B = {
-  baja: { S: [.80, 1.60, -.02], H: [1.17, .66, .04], C: [1, .1, .05], r: REST, f: 1.15 },
-  c: { S: [.64, 1.38, .34], H: [.80, .93, 1.36], C: [1, -.55, -.1], r: HOLD, f: 1.05 },
-  p: { S: [.64, 1.38, .34], H: [.36, 1.00, 1.34], C: [1, -.35, 0], r: HOLD, f: 1.05 },
-  l: { S: [.64, 1.38, .34], H: [.78, 1.02, 1.30], C: [1, -.6, -.1], r: HOLD, f: 1.05 },
-  h: { S: [.64, 1.38, .34], H: [.50, 1.10, 1.26], C: [1, -.55, 0], r: HOLD, f: 1.05 },
-  saluda: { S: [.74, 1.52, .04], H: [1.31, 2.27, .16], C: [.8, -.9, .1], r: HOLD, f: 1.12 },
-  piensa: { S: [.64, 1.36, .34], H: [.34, 1.55, 1.12], C: [.8, -1, .1], r: HOLD, f: 1.05 }
+  baja: { p: [[.74, 1.63, -.02], [.93, 1.40, .01], [1.065, 1.16, .03], [1.15, .93, .04]], r: [.09, .162, .194, .200], f: 1.12, e: 1.95 },
+  c: { p: [[.70, 1.48, .06], [1.00, 1.26, .46], [1.01, 1.05, .92], [.80, .98, 1.32]], r: ABRAZO, f: 1.05, e: 1.3 },
+  p: { p: [[.70, 1.48, .06], [.99, 1.24, .44], [.90, 1.05, .88], [.46, 1.00, 1.26]], r: ABRAZO, f: 1.05, e: 1.3 },
+  l: { p: [[.70, 1.48, .06], [1.00, 1.26, .42], [1.00, 1.06, .86], [.78, 1.02, 1.26]], r: ABRAZO, f: 1.05, e: 1.3 },
+  h: { p: [[.70, 1.48, .06], [1.00, 1.27, .42], [.93, 1.11, .84], [.50, 1.10, 1.17]], r: ABRAZO, f: 1.05, e: 1.3 },
+  saluda: { p: [[.74, 1.48, .02], [.98, 1.56, .05], [1.17, 1.77, .08], [1.27, 1.99, .11]], r: [.15, .180, .202, .206], f: 1.12, e: 1.6 },
+  piensa: { p: [[.70, 1.50, .06], [.97, 1.28, .42], [.82, 1.30, .88], [.54, 1.48, 1.04]], r: [.18, .172, .182, .176], f: 1.05, e: 1.6 }
 };
 const dec = (s, A) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new A(u.buffer); };
 // Blender (z arriba, -y al frente) -> three (y arriba, z al frente)
@@ -49,20 +49,20 @@ function recursos(fn) { if (RECURSOS) return fn(RECURSOS); PEND.push(fn); if (PE
 function tinte(img, hex, brillo = 0) { return lienzo(256, 256, (c, w) => { c.filter = "grayscale(1) brightness(1.42)"; c.drawImage(img, 0, 0, w, w); c.filter = "none"; c.globalCompositeOperation = "multiply"; c.fillStyle = hex; c.fillRect(0, 0, w, w); if (brillo) { c.globalCompositeOperation = "screen"; const g = c.createRadialGradient(w * .36, w * .26, 0, w * .36, w * .26, w * .34); g.addColorStop(0, `rgba(255,255,255,${brillo})`); g.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = g; c.fillRect(0, 0, w, w); } }); }
 
 function brazo(mat) {
-  const L = 46, R = 26, g = new T.BufferGeometry(), P = new Float32Array(L * R * 3), N = new Float32Array(L * R * 3), I = [];
+  const L = 54, R = 26, g = new T.BufferGeometry(), P = new Float32Array(L * R * 3), N = new Float32Array(L * R * 3), I = [];
   for (let i = 0; i < L - 1; i++) for (let j = 0; j < R; j++) { const a = i * R + j, b = i * R + (j + 1) % R; I.push(a, b, a + R, b, b + R, a + R); }
   g.setIndex(I); g.setAttribute("position", new T.BufferAttribute(P, 3).setUsage(T.DynamicDrawUsage)); g.setAttribute("normal", new T.BufferAttribute(N, 3).setUsage(T.DynamicDrawUsage)); g.boundingSphere = new T.Sphere(new V3(0, 1.4, 0), 4);
-  const m = new T.Mesh(g, mat), cv = new T.CatmullRomCurve3([0, 0, 0, 0].map(() => new V3()), false, "centripetal"), C = new V3(), D = new V3(), n = new V3(), b = new V3(), q = new T.Quaternion(), pD = new V3(), t1 = new V3();
-  m.pon = (pts, rad, fl, esp) => {
-    pts.forEach((p, i) => cv.points[i].copy(p)); const tapa = 9, cuerpo = L - 2 * tapa;
+  const m = new T.Mesh(g, mat), cv = new T.CatmullRomCurve3([0, 0, 0, 0].map(() => new V3()), false, "centripetal"), C = new V3(), D = new V3(), n = new V3(), b = new V3(), q = new T.Quaternion(), pD = new V3(), t1 = new V3(), t2 = new V3();
+  m.pon = (pts, rad, fl, esp, ext) => {
+    pts.forEach((p, i) => cv.points[i].copy(p)); const tapa = 12, cuerpo = L - 2 * tapa;
     for (let i = 0; i < L; i++) {
       let u, e = 0; if (i < tapa) { u = 0; e = -(1 - i / tapa) * PI / 2; } else if (i >= L - tapa) { u = 1; e = (i - (L - tapa) + 1) / tapa * PI / 2; } else u = (i - tapa) / (cuerpo - 1);
       cv.getPoint(u, C); cv.getTangent(u, D); if (i === 0) { n.set(1, 0, 0).addScaledVector(D, -D.x).normalize(); if (esp < 0) n.negate(); } else { q.setFromUnitVectors(pD, D); n.applyQuaternion(q).normalize(); } pD.copy(D); b.crossVectors(D, n);
-      const x = u * 3, k = Math.min(2, Math.floor(x)), f = x - k, s = f * f * (3 - 2 * f), r = lerp(rad[k], rad[k + 1], s), ce = Math.cos(e), se = Math.sin(e), dr = u > 0 && u < 1 ? (rad[k + 1] - rad[k]) * 6 * f * (1 - f) * .9 : 0;
-      C.addScaledVector(D, r * se * 1.45);
+      const x = u * 3, k = Math.min(2, Math.floor(x)), f = x - k, r0 = rad[Math.max(0, k - 1)], r3 = k < 2 ? rad[k + 2] : rad[3] + (rad[3] - rad[2]) * .3, A3 = -r0 + 3 * rad[k] - 3 * rad[k + 1] + r3, A2 = 2 * r0 - 5 * rad[k] + 4 * rad[k + 1] - r3, A1 = rad[k + 1] - r0, r = rad[k] + .5 * f * (A1 + f * (A2 + f * A3)), ce = Math.cos(e), se = Math.sin(e), dr = .5 * (A1 + f * (2 * A2 + 3 * f * A3)) * (i < tapa ? 0 : 1) * 2.2;
+      C.addScaledVector(D, r * se * (i < tapa ? 1 : ext));
       for (let j = 0; j < R; j++) { const a = j / R * PI * 2, ca = Math.cos(a), sa = Math.sin(a), o = (i * R + j) * 3, rr = Math.max(r * ce, 1e-4);
         P[o] = C.x + n.x * rr * ca + b.x * rr * fl * sa; P[o + 1] = C.y + n.y * rr * ca + b.y * rr * fl * sa; P[o + 2] = C.z + n.z * rr * ca + b.z * rr * fl * sa;
-        t1.copy(n).multiplyScalar(ca * ce).addScaledVector(b, sa * ce / fl).addScaledVector(D, se / 1.45 - dr * ce).normalize(); N[o] = t1.x; N[o + 1] = t1.y; N[o + 2] = t1.z; }
+        t1.copy(n).multiplyScalar(ca * ce).addScaledVector(b, sa * ce / fl).addScaledVector(D, se / (i < tapa ? 1 : ext) - dr * ce).normalize(); if (u < .5) { const X = P[o], Y = P[o + 1], Z = P[o + 2], hh = clamp(Y / 2.9, 0, 1) * 23, kk = Math.min(22, hh | 0), R0 = M.perfil[kk], R1 = M.perfil[kk + 1], q0 = Math.hypot(X, Z * 1.163), dd = q0 - lerp(R0, R1, hh - kk), g0 = clamp(1 - dd / .17, 0, 1), g1 = clamp((.5 - u) / .25, 0, 1), pe = g0 * g0 * (3 - 2 * g0) * g1; if (pe > 0) { t2.set(X / q0, (R0 - R1) / .126, Z * 1.35 / q0).normalize(); t1.lerp(t2, pe).normalize(); } } N[o] = t1.x; N[o + 1] = t1.y; N[o + 2] = t1.z; }
     }
     g.attributes.position.needsUpdate = g.attributes.normal.needsUpdate = true;
   }; m.curva = cv; m.frustumCulled = false; return m;
@@ -106,7 +106,7 @@ function mount(el, o) {
   const muneco = new T.Group(), torso = new T.Group(); sc.add(muneco); muneco.add(torso);
   let est = "neutro", vivo = true, raf = 0, t0 = 0, tEst = 0, finSal = 0, parp = 2600, finParp = -1, sigMir = 1400, mirX = 0, mirY = 0, mx = 0, my = 0, noche = 0, listo = false, obj = null, G, L, D, ojosM, sombra, fondoM, matG, mats = [];
   const v = { giro: 0, lean: 0, incl: 0, alto: 1, ox: 0, oy: 0, z: 1.12, cx: 0, cy: 1.42, ap: 1 }, vel = {}; for (const k in v) vel[k] = 0;
-  const bz = [-1, 1].map(() => ({ S: new V3(...B.baja.S), H: new V3(...B.baja.H), C: new V3(...B.baja.C), vH: new V3(), p: [0, 0, 0, 0].map(() => new V3()), r: B.baja.r.slice(), f: B.baja.f }));
+  const bz = [-1, 1].map(() => { const P = B.baja.p.map(a => new V3(...a)); return { p: P, q: P.map(a => a.clone()), d: [1, 2, 3].map(k => P[k].clone().sub(P[k - 1]).normalize()), v: [0, 0, 0].map(() => new V3()), l: [1, 2, 3].map(k => P[k].distanceTo(P[k - 1])), r: B.baja.r.slice(), f: B.baja.f, e: B.baja.e }; });
   // ojos: se pintan en una textura que va pegada al cristal
   const OW = 640, OH = 512, oc = document.createElement("canvas"); oc.width = OW; oc.height = OH; const c = oc.getContext("2d"), ot = new T.CanvasTexture(oc); ot.colorSpace = T.SRGBColorSpace; ot.anisotropy = 4;
   const ahora = () => performance.now(), tq = new V3(), td = new V3(), te = new V3();
@@ -119,7 +119,7 @@ function mount(el, o) {
     const sdT = new T.Texture(RS.sd); sdT.flipY = false; sdT.needsUpdate = true; sdT.generateMipmaps = false; sdT.minFilter = T.LinearFilter;
     const U = { sdT: { value: sdT }, perf: { value: M.perfil }, bA: { value: [0, 1, 2, 3, 4, 5, 6, 7].map(() => new T.Vector4(0, -9, 0, .1)) } };
     pinta.U = U.bA; const parche = (m, cuerpo) => { m.customProgramCacheKey = () => cuerpo ? "cuerpo" : "brazo"; m.onBeforeCompile = s => { Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace("#include <common>", `#include <common>\n${cuerpo ? "attribute float ao; varying float vAo;" : ""} varying vec3 vP;`).replace("#include <begin_vertex>", `#include <begin_vertex>\n vP=position; ${cuerpo ? "vAo=ao;" : ""}`);
-      s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\n${cuerpo ? "varying float vAo;" : ""} varying vec3 vP; uniform vec4 bA[8]; uniform sampler2D sdT; uniform float perf[24];`).replace("#include <opaque_fragment>", cuerpo ? `float s=vAo; for(int i=0;i<8;i++){ float d=distance(vP,bA[i].xyz)-bA[i].w; s*=1.-.42*smoothstep(.20,-.02,d);} outgoingLight=mix(outgoingLight*vec3(.50,.36,.24),outgoingLight,clamp(s,0.,1.)); if(vP.z>.2){ float d=(texture2D(sdT,vec2(vP.x/1.5+.5,(vP.y-1.55)/1.25)).r-.5)*.4, w=max(fwidth(d),.0015); outgoingLight=mix(vec3(.0030,.0022,.0018),outgoingLight,smoothstep(.014-w,.014+w,d)); outgoingLight*=1.-.30*smoothstep(.055,.014,d); }\n#include <opaque_fragment>` : `float h=clamp(vP.y/2.9,0.,1.)*23.; int k=int(min(h,22.)); float R=0.; for(int i=0;i<23;i++){ if(i==k) R=mix(perf[i],perf[i+1],h-float(k)); } float q=length(vP.xz*vec2(1.,1.163))-R; float s=smoothstep(-.03,.15,q); outgoingLight=mix(outgoingLight*vec3(.66,.52,.40),outgoingLight,s);\n#include <opaque_fragment>`); }; };
+      s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>\n${cuerpo ? "varying float vAo;" : ""} varying vec3 vP; uniform vec4 bA[8]; uniform sampler2D sdT; uniform float perf[24];`).replace("#include <opaque_fragment>", cuerpo ? `float s=vAo; for(int i=0;i<8;i++){ float d=distance(vP,bA[i].xyz)-bA[i].w; s*=1.-.42*smoothstep(.20,-.02,d);} outgoingLight=mix(outgoingLight*vec3(.50,.36,.24),outgoingLight,clamp(s,0.,1.)); if(vP.z>.2){ float d=(texture2D(sdT,vec2(vP.x/1.5+.5,(vP.y-1.55)/1.25)).r-.5)*.4, w=max(fwidth(d),.0015); outgoingLight=mix(vec3(.0030,.0022,.0018),outgoingLight,smoothstep(.014-w,.014+w,d)); outgoingLight*=1.-.30*smoothstep(.055,.014,d); }\n#include <opaque_fragment>` : `float h=clamp(vP.y/2.9,0.,1.)*23.; int k=int(min(h,22.)); float R=0.; for(int i=0;i<23;i++){ if(i==k) R=mix(perf[i],perf[i+1],h-float(k)); } float q=length(vP.xz*vec2(1.,1.163))-R; float s=smoothstep(-.03,.15,q); outgoingLight=mix(outgoingLight*vec3(.90,.86,.80),outgoingLight,s);\n#include <opaque_fragment>`); }; };
     const mc = matG.clone(); parche(mc, true); const g = geo(M.cuerpo); g.setAttribute("ao", new T.BufferAttribute(dec(M.cuerpo.ao, Uint8Array), 1, true)); torso.add(new T.Mesh(g, mc));
     const mb = matG.clone(); parche(mb, false); L = brazo(mb); D = brazo(mb); torso.add(L, D); mats.push(mc, mb);
     const gl = geo(M.lente), u = dec(M.lente.uv, Uint16Array), uv = new Float32Array(u.length); for (let i = 0; i < u.length; i++) uv[i] = u[i] / 65535; gl.setAttribute("uv", new T.BufferAttribute(uv, 2));
@@ -158,32 +158,30 @@ function mount(el, o) {
     // brazos: cada punto va con su muelle hacia la postura; con vida propia en reposo
     [-1, 1].forEach((lado, i) => {
       let P = C.obj ? B[C.obj] : B.baja; if (sal && lado > 0) P = B.saluda; if (est === "pensando" && lado > 0) P = B.piensa; const b = bz[i], w = C.obj ? 8 : 9.5, ka = 1 - Math.exp(-dt * 7);
-      const q = tq.set(...P.H), kS = 1 - Math.exp(-dt * 9);
-      if (P === B.baja) { q.x += .03 * Math.sin(t / 1400 + i * 1.7) * viv + (est === "feliz" ? .24 * Math.abs(Math.sin(s * 7)) * Math.exp(-s * .9) : 0) + (est === "sorpresa" ? .24 * Math.exp(-s * 1.2) : 0); q.z += .045 * Math.sin(t / 1900 + i * 2.2) * viv; q.y += est === "sorpresa" ? .20 * Math.exp(-s * 1.2) : est === "feliz" ? .14 * Math.abs(Math.sin(s * 7)) * Math.exp(-s * .9) : 0; }
-      if (P === B.saluda) { const a2 = Math.sin(t / 170); q.x += .17 * a2; q.y -= .05 * a2 * a2 + .03 * a2; }
-      if (P === B.piensa) q.y += .025 * Math.sin(t / 420);
-      if (C.obj && G) { const f = 1 - G[C.obj].k; if (C.obj === "c" || C.obj === "l") { q.x += .20 * f; q.y -= .34 * f; } if (C.obj === "p") { q.y += .16 * f; if (f < .2) q.y += .022 * Math.max(0, Math.sin(t / 88 + i * PI)); } if (C.obj === "h") q.x += .10 * f; }
-      const vp = b.vH, X = b.H; vp.x += (w * w * (q.x - X.x) - 1.75 * w * vp.x) * dt; vp.y += (w * w * (q.y - X.y) - 1.75 * w * vp.y) * dt; vp.z += (w * w * (q.z - X.z) - 1.75 * w * vp.z) * dt; X.addScaledVector(vp, dt); fuera(X, .15);
-      b.S.lerp(tq.set(...P.S), kS); b.C.lerp(tq.set(...P.C), kS); codo(b);
-      P.r.forEach((r, k) => b.r[k] += (r - b.r[k]) * ka); b.f += (P.f - b.f) * ka;
+      const Q = b.q; P.p.forEach((a, k) => Q[k].set(...a)); const O = C.obj && G ? 1 - G[C.obj].k : 0;
+      for (let k = 1; k < 4; k++) { const q = Q[k], m = k * k / 9;
+        if (P === B.baja) { const br = est === "feliz" ? Math.abs(Math.sin(s * 7)) * Math.exp(-s * .9) : est === "sorpresa" ? Math.exp(-s * 1.2) : 0; q.x += m * (.03 * Math.sin(t / 1400 + i * 1.7) * viv + .30 * br); q.y += m * .20 * br; q.z += m * .04 * Math.sin(t / 1900 + i * 2.2) * viv; }
+        if (P === B.saluda) { const a2 = Math.sin(t / 175) * .24 * k / 3, dx = q.x - Q[0].x, dy = q.y - Q[0].y, co = Math.cos(a2), se = Math.sin(a2); q.x = Q[0].x + dx * co + dy * se; q.y = Q[0].y + dy * co - dx * se; }
+        if (P === B.piensa) q.y += m * .025 * Math.sin(t / 420);
+        if (C.obj === "c" || C.obj === "l") { q.x += .16 * m * O; q.y -= .32 * m * O; } else if (C.obj === "h") q.x += .10 * m * O; else if (C.obj === "p") { q.y += .14 * m * O; if (O < .2) q.y += m * .02 * Math.max(0, Math.sin(t / 88 + i * PI)); }
+      }
+      // cada tramo gira hacia su dirección (con un punto de inercia) y conserva el largo: el brazo nunca se encoge al moverse
+      b.p[0].lerp(Q[0], 1 - Math.exp(-dt * 9));
+      for (let k = 0; k < 3; k++) { const w2 = w * (1.12 - k * .1), D0 = td.copy(Q[k + 1]).sub(Q[k]), L0 = D0.length(), d = b.d[k], vv = b.v[k]; D0.divideScalar(L0); vv.x += (w2 * w2 * (D0.x - d.x) - 1.7 * w2 * vv.x) * dt; vv.y += (w2 * w2 * (D0.y - d.y) - 1.7 * w2 * vv.y) * dt; vv.z += (w2 * w2 * (D0.z - d.z) - 1.7 * w2 * vv.z) * dt; d.addScaledVector(vv, dt); b.l[k] += (L0 - b.l[k]) * (1 - Math.exp(-dt * 9)); b.p[k + 1].copy(b.p[k]).addScaledVector(te.copy(d).normalize(), b.l[k]); }
+      for (let k = 2; k < 4; k++) fuera(b.p[k], .03);
+      P.r.forEach((r, k) => b.r[k] += (r - b.r[k]) * ka); b.f += (P.f - b.f) * ka; b.e += (P.e - b.e) * ka;
     });
     for (const k in G) { const g = G[k], m = C.obj === k && s > .10 ? 1 : 0; g.v = (g.v || 0) + ((m ? 60 : 90) * (m - g.k) - (m ? 14.5 : 19) * (g.v || 0)) * dt; g.k = clamp(g.k + g.v * dt, 0, 1); g.visible = g.k > .015; const f = 1 - g.k, o = g.sitio;
       g.position.set(o[0] + (k === "p" ? -3.4 * f : 0), o[1] - (k === "c" ? 1.9 : k === "l" ? 2.3 : 0) * f, o[2]); g.scale.setScalar(k === "h" ? Math.max(.001, g.k) : 1); }
   }
   // que ni la mano ni el codo atraviesen el cuerpo
   function fuera(P, m) { const h = clamp(P.y / 2.9, 0, 1) * 23, k = Math.min(22, h | 0), R = lerp(M.perfil[k], M.perfil[k + 1], h - k) + m, q = Math.hypot(P.x, P.z * 1.163); if (q < R && q > .01) { P.x *= R / q; P.z *= R / q; } }
-  // codo: dos huesos de largo fijo entre hombro y mano
-  function codo(b) {
-    const d0 = td.copy(b.H).sub(b.S).length(), k = Math.max(1, d0 / (LARGO[0] + LARGO[1] - .015)), l1 = LARGO[0] * k, l2 = LARGO[1] * k; td.divideScalar(d0 || 1);
-    const a = (l1 * l1 - l2 * l2 + d0 * d0) / (2 * d0), h = Math.sqrt(Math.max(0, l1 * l1 - a * a)); te.copy(b.C).addScaledVector(td, -b.C.dot(td)).normalize();
-    b.p[0].copy(b.S); b.p[3].copy(b.H); b.p[1].copy(b.S).addScaledVector(td, a).addScaledVector(te, h * .76); fuera(b.p[1], .10); b.p[2].copy(b.p[1]).lerp(b.H, .52).addScaledVector(te, h * .10); fuera(b.p[2], .13);
-  }
   const espejo = new V3();
   function pinta(t) {
     if (!listo) return; const resp = quieto ? 0 : Math.sin(t / (est === "dormido" ? 1250 : 1600)) * (est === "dormido" ? .014 : .006), g = PI / 180;
     muneco.rotation.y = v.giro * g; const h = v.alto + resp, an2 = 1 / Math.sqrt(h); torso.matrixAutoUpdate = false; torso.matrix.set(an2, v.lean * g * h, 0, 0, 0, h, 0, 0, 0, v.incl * g * .55 * h, an2, 0, 0, 0, 0, 1);
-    [L, D].forEach((m, i) => { const b = bz[i], e = i ? 1 : -1; m.pon(b.p.map(p => new V3(p.x * e, p.y, p.z)), b.r, b.f, e); });
-    [L, D].forEach((m, i) => [.18, .42, .68, .95].forEach((q, k) => { const x = Math.min(2, Math.floor(q * 3)); m.curva.getPoint(q, espejo); pinta.U && pinta.U.value[i * 4 + k].set(espejo.x, espejo.y, espejo.z, bz[i].r[x + 1]); }));
+    [L, D].forEach((m, i) => { const b = bz[i], e = i ? 1 : -1; m.pon(b.p.map(p => new V3(p.x * e, p.y, p.z)), b.r, b.f, e, b.e); });
+    [L, D].forEach((m, i) => [.45, .62, .8, .97].forEach((q, k) => { const x = Math.min(2, Math.floor(q * 3)); m.curva.getPoint(q, espejo); pinta.U && pinta.U.value[i * 4 + k].set(espejo.x, espejo.y, espejo.z, bz[i].r[x + 1]); }));
     pintaOjos(t); luz.copy(DIA).lerp(NOCHE, noche); mats.forEach(m => m.color.copy(m.base).multiply(luz)); if (fondoM) fondoM.material.color.copy(fondoM.base || (fondoM.base = fondoM.material.color.clone())).multiply(luz); sombra.material.opacity = 1 - .3 * noche; sombra.scale.x = 3.1 + (E[est].obj === "p" ? .9 : 0);
     const an = cam.aspect, dist = 15, alto = 3.42 / v.z / Math.min(1, an), e = 5 * g; cam.fov = 2 * Math.atan(alto / 2 / dist) / g; cam.position.set(v.cx, v.cy + dist * Math.sin(e), dist * Math.cos(e)); cam.lookAt(v.cx, v.cy, 0); cam.updateProjectionMatrix(); ren.render(sc, cam);
   }
