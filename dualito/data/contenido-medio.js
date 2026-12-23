@@ -12,7 +12,7 @@ window.DUALITO_DATA.medio = {
     { id: "m07", orden: 7, icono: "🏷️", titulo: "Promociones", visto: "Una promoción es una oferta limitada en el tiempo. Hay que comunicarla con claridad." },
     { id: "m08", orden: 8, icono: "🎶", titulo: "Animación del punto de venta", visto: "Ambiente, decoración y acciones como degustaciones. Hacen la visita más agradable." },
     { id: "m09", orden: 9, icono: "🗺️", titulo: "Implantación", visto: "Es la distribución de secciones y productos en la tienda. Se piensa desde el recorrido del cliente." },
-    { id: "m10", orden: 10, icono: "🤝", titulo: "Fases de la venta", visto: "Preparación, contacto, detección de necesidades, argumentación, objeciones, cierre y postventa. Se siguen en ese orden." },
+    { id: "m10", orden: 10, icono: "🤝", titulo: "Fases de la venta", visto: "Preparación, contacto, detección de necesidades, argumentación, objeciones, cierre y postventa. Suelen seguir ese orden; las objeciones pueden surgir antes." },
     { id: "m11", orden: 11, icono: "🔄", titulo: "Rotación del lineal: FIFO y FEFO", visto: "FIFO: sale antes lo que entró antes. FEFO: sale antes lo que antes caduca." },
     { id: "m12", orden: 12, icono: "📦", titulo: "Punto de pedido", visto: "Es el nivel de existencias que dispara el pedido. Incluye el stock de seguridad." }
   ],
@@ -48,9 +48,9 @@ window.DUALITO_DATA.medio = {
       porque: "La P de distribución decide dónde y cómo llega el producto." },
 
     { id: "m-e05", concepto: "m03",
-      situacion: "Súper Vecinos tiene golosinas de impulso. Dualito las coloca al fondo, en zona fría.",
-      error: "Al fondo, en la zona fría de la tienda.",
-      correcta: "Cerca de la entrada o de la caja.",
+      situacion: "Súper Vecinos tiene golosinas de impulso. Dualito las coloca en un rincón con poco paso.",
+      error: "En un rincón con poco paso de clientes.",
+      correcta: "Cerca de la caja, donde pasa mucha gente.",
       distractoras: ["Detrás del mostrador, fuera de vista.", "En el almacén hasta que las pidan."],
       pista: "¿Dónde pasa más gente?",
       porque: "La zona caliente tiene más tránsito y favorece la compra por impulso." },
@@ -176,8 +176,8 @@ window.DUALITO_DATA.medio = {
       porque: "FIFO: lo que entró antes sale antes, y el género no envejece." },
 
     { id: "m-e22", concepto: "m12",
-      situacion: "Súper Vecinos controla el stock de leche. Dualito espera a que el estante quede vacío.",
-      error: "Pedir solo cuando el estante esté vacío.",
+      situacion: "Súper Vecinos controla el stock de leche. Dualito espera a que se agote.",
+      error: "Pedir solo cuando se haya agotado.",
       correcta: "Pedir al llegar al punto de pedido.",
       distractoras: ["Pedir cuando llame el proveedor.", "Pedir una sola vez al año."],
       pista: "El pedido tarda en llegar.",
@@ -193,7 +193,7 @@ window.DUALITO_DATA.medio = {
   recuerdo: {
     m01: "Escaparate: pocos productos, tema claro, buena luz",
     m02: "Marketing mix: producto, precio, distribución, promoción",
-    m03: "Zona caliente: cerca de entrada o caja; la fría se puede animar",
+    m03: "Zona caliente: donde pasa más gente; la fría se puede animar",
     m04: "Producto estrella a nivel de ojos; más frentes visibles",
     m05: "Amplitud = líneas; profundidad = referencias por línea",
     m06: "PLV: junto al producto, clara y sin taparlo",
@@ -202,6 +202,6 @@ window.DUALITO_DATA.medio = {
     m09: "Implantación: secciones por familias y recorrido",
     m10: "Fases: saludar y detectar necesidades antes de argumentar",
     m11: "FEFO: delante lo que caduca antes; FIFO: lo que entró antes",
-    m12: "Punto de pedido: pedir al llegarlo, con stock de seguridad"
+    m12: "Punto de pedido: pedir al llegar a ese nivel, con el stock de seguridad incluido"
   }
 };

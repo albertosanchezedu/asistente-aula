@@ -9,7 +9,7 @@ window.DUALITO_DATA.basica = {
     { id: "b04", titulo: "Guardar archivo con nombre claro", visto: "Dale un nombre claro. Por ejemplo, Pedidos_enero.", icono: "💾", orden: 4 },
     { id: "b05", titulo: "Copiar y pegar (Ctrl+C / Ctrl+V)", visto: "Ctrl+C copia. Ctrl+V pega.", icono: "📋", orden: 5 },
     { id: "b06", titulo: "Etiquetar (nombre y código visibles)", visto: "Nombre y código, bien visibles. Así se encuentra todo.", icono: "🏷️", orden: 6 },
-    { id: "b07", titulo: "Ubicación (cada caja en su estantería)", visto: "Cada caja tiene su estantería. Cada una, en su sitio.", icono: "🗄️", orden: 7 },
+    { id: "b07", titulo: "Ubicación (cada caja en su estantería)", visto: "Cada caja tiene su estantería. Se guarda ahí.", icono: "🗄️", orden: 7 },
     { id: "b08", titulo: "Manipulación manual de cargas", visto: "Rodillas dobladas, espalda recta. Carga pegada al cuerpo.", icono: "📦", orden: 8 },
     { id: "b09", titulo: "FIFO", visto: "Lo primero que entra es lo primero que sale.", icono: "🔄", orden: 9 },
     { id: "b10", titulo: "Recepción de mercancía", visto: "Cuenta las cajas. Compáralas con el albarán.", icono: "🚚", orden: 10 },
@@ -30,13 +30,13 @@ window.DUALITO_DATA.basica = {
       error: "Contestar antes de que termine.",
       correcta: "Escuchar hasta el final y luego responder.",
       distractoras: ["Mirar el móvil mientras habla.", "Decirle que pregunte a otro."],
-      pista: "¿Quién habla primero?",
+      pista: "¿Cuándo debes responder?",
       porque: "Escuchar bien evita errores en lo que pide." },
 
     /* b02 Orden y limpieza */
     { id: "b-e03", concepto: "b02",
       situacion: "Hay cajas vacías en el pasillo. Viene el jefe.",
-      error: "Dejarlas ahí, ya pasaré.",
+      error: "Dejarlas ahí, ya las recogeré.",
       correcta: "Apartarlas y dejar el pasillo libre.",
       distractoras: ["Apilarlas en la puerta.", "Taparlas con un plástico."],
       pista: "¿Por dónde pasa la gente?",
@@ -63,7 +63,7 @@ window.DUALITO_DATA.basica = {
       correcta: "Llevar calzado de seguridad.",
       distractoras: ["Llevar sandalias abiertas.", "Llevar zapatos de vestir."],
       pista: "¿Qué protege si cae una caja?",
-      porque: "El calzado de seguridad protege los pies." },
+      porque: "Protege los pies si cae una caja." },
 
     /* b04 Guardar archivo */
     { id: "b-e07", concepto: "b04",
@@ -151,7 +151,7 @@ window.DUALITO_DATA.basica = {
       error: "Ponerlas delante, es más cómodo.",
       correcta: "Ponerlas detrás; salen antes las antiguas.",
       distractoras: ["Mezclarlas con las antiguas al azar.", "Quitar las antiguas y dejar solo nuevas."],
-      pista: "¿Qué entró antes debe salir primero?",
+      pista: "¿Qué cajas llegaron primero?",
       porque: "Lo que llegó antes debe salir primero." },
 
     /* b10 Recepción */
@@ -175,7 +175,7 @@ window.DUALITO_DATA.basica = {
       situacion: "Van a descargar un camión. Hay cosas por el suelo.",
       error: "Descargar y despejar después.",
       correcta: "Despejar la zona antes de descargar.",
-      distractoras: ["Descargar con cuidado entre las cosas.", "Pedir al conductor que espere un rato."],
+      distractoras: ["Descargar con cuidado entre las cosas.", "Descargar rápido para ahorrar tiempo."],
       pista: "¿Qué hay que quitar antes?",
       porque: "Una zona despejada evita tropiezos y golpes." },
 
